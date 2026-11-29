@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T11:54:33+08:00",
+  "signal_count": 2,
+  "signals": [
+    {
+      "signal_id": "SIG-20261129-001",
+      "date": "2026-11-29",
+      "title": "開源權重把音影片生成拉到前沿水準，刊例價差十倍",
+      "summary": "Sand.ai 11 月 25 日宣佈 480B 總參數的 MAGI-2 音影片統一模型計劃儘快開源全量權重，1080P 官方 API 刊例價每秒 0.5 元，不到 Seedance 2.5 同規格的十分之一，本地私有化部署可再降綜合成本。同領域的可靈 Kling 3.0、阿里 Wan 3.0、MiniMax H3 仍以其為參考基準。",
+      "why_it_matters": "影片生成的計價基準可能從能力排序轉向單位成本，模型層收入被迫往部署、調校與工作流整合移動。",
+      "interpretation": "閉源廠商先摸到能力上限並定義基準，一款足夠強的開源權重模型緊接在後，把能力與價格一起拉平，這是文生圖已經走過的路徑在影片領域重演。",
+      "unknowns": "全量權重的實際釋出時程與範圍未明；已開放權重的同業仍有部分能力未開放，私有化部署的總成本與品控難度尚無公開資料。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "開放權重壓低單位成本的機制此前已出現在語言與 agent 領域，本期首次推進到音影片統一模型與影片生成，並伴隨十倍刊例價差。",
+      "source_ids": [
+        "S11"
+      ],
+      "evidence_keys": [
+        "4af9b9e96a3aab980d002e55b0b3ad10858f5bbd53e0306865babc80f599c1c1"
+      ],
+      "sources": [
+        {
+          "source_id": "S11",
+          "article_key": "4af9b9e96a3aab980d002e55b0b3ad10858f5bbd53e0306865babc80f599c1c1",
+          "title": "成本低九成、開源權重：MAGI-2 帶動影片模型進入大掀桌時代",
+          "canonical_url": "http://www.geekpark.net/news/374532",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-11-29T11:54:33+08:00",
+      "asset_potential": "價值落在可下載的權重本身，以及把生成結果送進生產管線的部署與整合層。"
+    },
+    {
+      "signal_id": "SIG-20261129-002",
+      "date": "2026-11-29",
+      "title": "生成結果的工具從畫素轉為程式碼，可編輯性成為採購維度",
+      "summary": "Simon Willison 觀察 2026 下半年前沿語言模型視覺推理與設計能力明顯進步，只輸出文字的模型已能產出可用的 2D 影像與 3D 模型；他以 Gemini 4 Neon 做出 1970 年代風格的 Kakapo 保育 SVG 海報，指出程式碼定義讓後續修改不必承受影像模型反覆迭代的走樣。另有開發者花 715 美元 Fable 5.2 token 以程式碼完成一幅畫。",
+      "why_it_matters": "生成服務的競爭維度從一次成圖品質，擴大到改到第幾版仍可控，計費單位也從張數轉向 token。",
+      "interpretation": "成品以程式碼存在時，修改成本由模型能力決定而非抽樣運氣，成本因此與迭代次數直接相關。",
+      "unknowns": "這類產出在實際生產流程的適用範圍與品質穩定性仍待驗證；高 token 消耗案例顯示成本可能隨迭代次數膨脹。",
+      "novelty": "NEW",
+      "novelty_basis": "近 30 天最接近的訊號是生成式影片把控制層從渲染層剝離，本期不同之處在於產出工具直接變成程式碼，且由通用語言模型而非專用影像模型完成。",
+      "source_ids": [
+        "S05",
+        "S09"
+      ],
+      "evidence_keys": [
+        "dd05f6b63cb654859afd28303c40982726d9342603a9ae68bbfe306c5573651a",
+        "8df6212b34d0adb6eee23f4f1015341fce5a2d7992d38ddf1e80996125bb3034"
+      ],
+      "sources": [
+        {
+          "source_id": "S05",
+          "article_key": "dd05f6b63cb654859afd28303c40982726d9342603a9ae68bbfe306c5573651a",
+          "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+          "canonical_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "source_name": "Simon Willison (AI實戰筆記)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S09",
+          "article_key": "8df6212b34d0adb6eee23f4f1015341fce5a2d7992d38ddf1e80996125bb3034",
+          "title": "Show HN: I spent $715 on Fable 5.2 tokens to make this painting from code",
+          "canonical_url": "https://elliotbonneville.com/a-715-painting/",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-11-29T11:54:33+08:00",
+      "asset_potential": "價值落在可重跑、可區域性修改的程式碼資產，以及模型對程式碼的正確性。"
+    }
+  ]
+}

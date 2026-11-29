@@ -1,58 +1,56 @@
-> 出刊時間：2026-11-28 12:51 ｜ 本期精選：5 則
+> 出刊時間：2026-11-29 11:54 ｜ 本期精選：4 則
 
 ---
 
-# AI 的錢先流向獨佔資料與自有算力，人頭排在後面
+# 當生成能力被開源權重攤平，定價權往可編輯的一端移動
 
-訓練資料的獨佔權開始有溢價，同一批資料若別家實驗室也買得到，價格就得打折[¹](https://latent.space/p/ainews-inside-the-exploding-coding-data-market/)[²](https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/)。微軟執行長納德拉在播客上承認應屆生招聘放慢，並說 AI 原生公司從一筆 AI 預算和一個人起步，預算用滿才加人[³](http://www.geekpark.net/news/374601)。阿里旗下平頭哥在衝刺港股 IPO 之際被專業投資機構喊出 200 至 300 億美元估值，AI 晶片累計出貨突破 56 萬片[⁴](https://www.woshipm.com/ai/6502037.html)。三件事落在資料、人力與晶片，指向同一個變化：AI 預算正在重新排序，能壟斷供給的投入要素被當成資產計價，單純出售模型能力的位置被壓在中央。
+11 月 25 日，Sand.ai 宣佈 480B 參數的 MAGI-2 音影片統一模型將儘快開源全量權重，1080P 的 API 刊例價每秒 0.5 元，不到 Seedance 2.5 同規格的十分之一[¹](http://www.geekpark.net/news/374532)。同一週，Simon Willison 記錄前沿語言模型已能直接寫出可用的 2D 設計稿，成品以程式碼定義，後續修改不必再靠與模型反覆來回[²](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)。極客公園年末檢討 AI 創作，題目已從產能與成本轉向辨識度與商業模式[³](http://www.geekpark.net/news/374584)。三則訊息指向同一件事：生成能力正被攤平，定價權往掌握可編輯工作流與品控的一端移動。
 
-### 獨佔權被寫進資料合約裡
+### 基準線被寫進每一張成績頁之後
 
-資料市場的計價方式，在 G2i 創辦人 Gabe Greenberg 的說明裡變得很直接。他在 AI Engineer CODE 的訪談中指出，前沿實驗室可以為自己獨佔保留的訓練資料付更高的價格，也可以對另一家實驗室同樣買得到的資料要求折扣，採購決策就是在這兩者之間取捨，而小額的試單會逐步變成更大的訂單[²](https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/)。Latent Space 在 11 月 27 日的 AINews 以程式碼資料市場為題，寫的正是前沿實驗室如何買訓練資料[¹](https://latent.space/p/ainews-inside-the-exploding-coding-data-market/)。
+2026 年的影片模型圈有一個固定動作：不論哪家推出新模型，成績頁上都會留一行和 Seedance 2.5 的參考資料[¹](http://www.geekpark.net/news/374532)。快手可靈 Kling 3.0 上線，比的是鏡頭控制與生成時長；阿里 Wan 3.0 主打同畫質下的價效比；MiniMax 的 H3 系列也要在 AA 榜上標清與 Seedance 的 Elo 分差[¹](http://www.geekpark.net/news/374532)。排位刷了一輪又一輪，產業底色卻沒變：頂尖能力始終握在閉源廠商手裡，靠雲端 API 與創作平臺對外輸出[¹](http://www.geekpark.net/news/374532)。
 
-這條計價規則把資料的價格從「有多少」改成「有沒有人跟你一樣有」。如果模型在公開評測上的差距縮小到客戶難以分辨，實驗室能買到的差異就只剩別人拿不到的語料，這意味著排他性本身成為一種可交易的權利，而不是合約裡的附帶條款。試單之所以能長成大單，也因為資料的價值要進入訓練流程之後才看得出來，買方得先用小量驗證，再為獨佔權一次付清。
+11 月 25 日，Sand.ai 改寫了這個結構的定價基礎。公司宣佈旗下 480B 總參數的 MAGI-2 音影片統一模型計劃儘快開源全量權重，把 Seedance 2.5 級別的生成能力直接交到全球開發者手上；1080P 下官方 API 刊例價為每秒 0.5 元，不到 Seedance 2.5 同規格的十分之一，若改走本地私有化部署，綜合生成成本還能再降一步[¹](http://www.geekpark.net/news/374532)。**影片生成的計價基準，正從誰的能力最強，換成誰能把單位成本壓到最低。** 這條路文生圖走過一次：2022 年 7 月 Midjourney V3 把畫質拉到專業門檻，一個月後 Stable Diffusion 開源[¹](http://www.geekpark.net/news/374532)。
 
-如果這個溢價結構穩定下來，資料供應商的位置會從一次性外包，變成需要長期配合交付品質的夥伴，議價權往能壟斷供給的一方移動。對模型公司而言，訓練資料從當期成本變成必須提前鎖定的資產；手上只有公開可得語料的中間層，則可能最先被擠出這張採購清單。
+開源並不等於整條系統外放。即便是已開放基礎模型權重的 MiniMax H3，完整生成系統中仍有部分能力未開放[¹](http://www.geekpark.net/news/374532)。這意味著模型層的分化會更細，權重、雲端服務與生成結果的後段處理各自被定價。如果權重可以下載，模型公司的收入就得從授權呼叫，移向部署、調校，以及把生成結果送進既有生產管線的那一段。
 
-### 一筆 AI 預算排在人頭前面
+### 一張圖變成一段程式碼之後
 
-微軟的說法把同一套排序寫進了人力計畫。納德拉在 The Pragmatic Engineer 播客上承認微軟應屆生招聘確實放慢，還說很多公司都這樣，他的解釋是眼下首要任務是把內部所有人都調整到合適位置，先把人與 AI 分工寫軟體的軟體工廠模式建立起來，第二步才是把 AI 預算花滿[³](http://www.geekpark.net/news/374601)。十個月前的 1 月達沃斯，他受訪時說的還是他非常相信校園招聘，因為 AI 是幫新人更快上手的導師[³](http://www.geekpark.net/news/374601)。
+與價格同步變化的，是生成結果的形式。Simon Willison 觀察，2026 年下半年發布的前沿語言模型在視覺推理與創意設計上明顯強於前代，請這些只輸出文字的模型做一張 2D 圖，甚至一個 3D 模型，多半能得到有用結果，有些還相當耐看[²](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)。他實際用 Gemini 4 Neon 做了一張推廣 Kakapo 保育計畫的 SVG 海報，指定 1970 年代的圖形設計風格，而 Gemini 4 Neon 的 2D 設計能力近期正引起討論[²](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)。
 
-財報數字支援這個轉向。微軟目前全職員工約 22.3 萬人，一年少了約 5000 人，同期營收成長 18%，這是 2016 年收尾諾基亞手機業務以來首次年度員工下降；減得最多的是產品研發，從 8 萬人降到 7.7 萬人，連續第二年下降，淨減少的人裡每五個就有三個出自研發[³](http://www.geekpark.net/news/374601)。
+他認為關鍵差別不在畫面，而在工具。因為影像以程式碼定義，使用者或模型都能繼續修改，不必承受以文字輸入、以影像輸出的模型在反覆迭代時出現的那種走樣[²](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)。這給生成服務多加了一個競爭維度：除了第一次出圖的品質，還要看改到第五版、第十版是否仍然可控。成本結構也隨之改變，從按張計費變成按 token 計費，而消耗與迭代次數相關；社群裡有人為一幅以程式碼畫成的畫，花掉 715 美元的 Fable 5.2 token[⁴](https://elliotbonneville.com/a-715-painting/)。
 
-**企業的產出擴張不再按舊比例加工程師，而是先加算力與資料支出。** 生意在漲、人數在降，中間被替換掉的是那個原本用來換算產能的單價。這意味著如果軟體工廠模式成立，人力在產品成本結構裡的比重會往下走，算力與資料的比重往上走，這與資料獨佔權的溢價其實是同一件事的兩端。承壓的是以人頭計價的初階職缺，受益的是把算力與資料賣給這些公司的一方。
+如果可編輯性成為採購條件，模型層的差異化就會從畫面風格，轉向程式碼的正確性與可重跑性，而這正好是通用語言模型與程式碼代理的既有強項。專用影像模型失去的不是畫質，而是與工作流對接的那個介面。
 
-### 自有晶片與十幾年的內容庫被重新算價
+### 產能拉平之後，剩下品控與敘事判斷
 
-平頭哥 2018 年由阿里收購的中天微與達摩院晶片研發業務合併成立，八年後的年化營收突破 100 億元，AI 晶片累計出貨突破 56 萬片，透過阿里雲服務超過 650 家企業客戶，千問已在使用平頭哥晶片訓練下一代大模型，新一代 AI 晶片真武 V900 計畫明年第一季量產[⁴](https://www.woshipm.com/ai/6502037.html)。IDC 的資料顯示，2026 年上半年中國資料中心 AI 加速晶片市場，輝達佔 34%、華為 28%、平頭哥 7%、寒武紀 5%、百度崑崙芯 4%、海光 3%，按出貨量計算平頭哥在中國市場排第三、國產廠商第二[⁴](https://www.woshipm.com/ai/6502037.html)。
+生產現場的變化已經看得見。2026 年以來，以即夢為代表的 AI 創作工具陸續落地 4K 畫質、分鐘級長鏡頭、人物一致性與區域性精修能力，基礎畫質與敘事流暢度都上了一個臺階[³](http://www.geekpark.net/news/374584)。極客公園聯合即夢在 IF 2027 創新大會準備的 AI 創作專場，把題目從產能與成本，改成怎麼做出有辨識度的好內容、怎麼跑通健康的商業模式，以及線性內容之外還有哪些新形態[³](http://www.geekpark.net/news/374584)。
 
-平頭哥的價值不只在晶片本身，而在阿里同時握有自己的雲平臺、自己的大模型、龐大的電商業務與大量企業客戶，晶片研發出來就有使用場景，還能透過阿里雲規模化落地[⁴](https://www.woshipm.com/ai/6502037.html)。這意味著在算力緊張的環境裡，自製晶片的回報不必先靠外部市佔證明，而是靠自家場景把出貨量跑起來，再回頭支撐自家模型與雲的毛利。
+三組與談者站在不同位置。OST 傳媒這類頭部 MCN 從真人內容全面轉向 AIGC，建構工業化生產管線並摸索 IP 化路徑；《持械入宋》這樣的小團隊作品零投流跑出百億播放；耀客傳媒這類成熟影視公司入局，帶進的是累積多年的編劇邏輯、鏡頭語言與品控體系[³](http://www.geekpark.net/news/374584)。當製作門檻被工具拉平，能拉開差距的變成品控與敘事判斷，而不是生成速度。
 
-下游的資產也在被重新算價。B 站 2026 年第三季總營收 83.2 億元、同比增 8%，調整後淨利 8.3 億元，日均活躍使用者 1.24 億、月均 3.94 億，日均使用時長首度突破兩小時、達 121 分鐘，其中 AI 知識內容消費時長同比成長 108%[⁵](http://www.geekpark.net/news/374593)。9 月 16 日上線的 AI 無限競技場由 UP 主自主出題實測，第三季大模型真實場景實測投稿超過 1.3 萬條，涉及 100 多個模型版本[⁵](http://www.geekpark.net/news/374593)。**當模型能力可以從外部採購，差異化就回到自有場景與自有供給。** 一家在上游自給算力，一家在下游握住受眾與評測場景，被重估的是這兩端，被壓薄的是中間單純以能力計價的那一層。
+這意味著內容產業的利潤池會從純製作端，往握有 IP、品控體系與分發能力的一端移動。靠產能差價存在的中間層，同時被開源權重與工業化管線從兩側擠壓，而工具廠商的價值則要重新證明，在模型能力外移之後自己還掌握著什麼。
 
-把資料、人力與晶片三條線放在一起，AI 產業的價值分配正在往兩端移動：一端是能壟斷供給的投入要素，一端是握有場景與受眾的平臺。中間那層以模型能力計價的位置，會隨能力差距縮小而持續被壓薄。這不是模型公司失去價值，而是獲利點被迫從出售能力，轉向控制投入要素與自有場景。
+生成能力的商品化不是單一事件，而是每條 AIGC 領域重演過的劇本[¹](http://www.geekpark.net/news/374532)。當權重可以下載、價格可以砍到十分之一，模型層能換到的主要是分發；**真正被反覆定價的，是把生成結果變成可交付成品的那段工作流。** 影片生成走到這一步，只是把同一件事又做了一遍。
 
 ---
 
 ## 今日其他值得一讀
 
-- [AI 硬體競爭白熱化，OpenAI 反訴蘋果竊密；iPhone 18 量產再度推遲；王興回應美團與小微試點合作](http://www.geekpark.net/news/374621) · 極客公園
-  OpenAI 在聖何塞聯邦法院反訴蘋果竊取商業機密、阻撓其與硬體供應商合作，iPhone 18 量產時程再延至 2027 年元旦前後。
-- [萊雅40個品牌僅3個自創。解密全球美妝龍頭併購術：買下品牌，卻不讓它變成另一個萊雅](https://www.bnext.com.tw/article/93245/loreal-takami-acquisition-strategy) · 數位時代
-  萊雅旗下 40 個品牌只有 3 個自創，收購日本 TAKAMI 後營收成長至 4 倍，並反向學走對方的訂閱制理念。
-- [Diverse Alternative Reasoning Traces for Hard Math Problems](https://arxiv.org/abs/2611.34928v1) · arXiv (跨界前沿論文)
-  DART 從被拒絕的推理軌跡中拆解步驟再生成替代候選，在 DeepMath-103K 上比蒙特卡羅取樣多救回 37% 題目。
+- [SHEIN開始像一家普通零售商了](https://www.woshipm.com/share/6502182.html) · 人人都是產品經理
+  SHEIN 上市後首份財報與 FTC 一億美元和解同日出現，流量與政策紅利減弱後，履約、客服與合規成本回到自己身上。
+- [谷歌改版，取消標誌性搜尋按鈕；馬斯克：特斯拉FSD 將推出「點到即走」；《GTA 6》首周收入 47億美元](http://www.geekpark.net/news/374627) · 極客公園
+  特斯拉為 Optimus 擬收購德國機床廠 EMAG，把跳動小於 5 微米的齒輪量產精度放進自有供應鏈。
+- [$μ$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents](https://arxiv.org/abs/2611.34920v1) · arXiv (跨界前沿論文)
+  μ-Bench 以 800 個案例檢驗共享空間語音代理能否同時滿足多人目標、隱私邊界與未授權工具呼叫的禁令。
 
 ---
 
-1. [[AINews] Inside the exploding Coding Data Market](https://latent.space/p/ainews-inside-the-exploding-coding-data-market/) · Latent Space (AI產品落地)
+1. [成本低九成、開源權重：MAGI-2 帶動影片模型進入大掀桌時代](http://www.geekpark.net/news/374532) · 極客公園
 
-2. [Inside the AI Training Data Market — Gabe Greenberg, G2i](https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/) · Latent Space (AI產品落地)
+2. [Code-driven AI illustrations are more useful than images from dedicated image models](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/) · Simon Willison (AI實戰筆記)
 
-3. [大廠的應屆生名額，正在先讓給 AI 預算](http://www.geekpark.net/news/374601) · 極客公園
+3. [AI 創作，走過產能競速之後](http://www.geekpark.net/news/374584) · 極客公園
 
-4. [✨ 馬雲又孵化出一家1500億估值的公司？](https://www.woshipm.com/ai/6502037.html) · 人人都是產品經理
-
-5. [B 站十幾年的家底，在 AI 時代「升值」](http://www.geekpark.net/news/374593) · 極客公園
+4. [Show HN: I spent $715 on Fable 5.2 tokens to make this painting from code](https://elliotbonneville.com/a-715-painting/) · Hacker News (Show HN)
 
 ---
