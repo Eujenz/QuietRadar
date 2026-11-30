@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T12:25:00+08:00",
+  "signal_count": 2,
+  "signals": [
+    {
+      "signal_id": "SIG-20261130-001",
+      "date": "2026-11-30",
+      "title": "外殼成為 agent 表現的獨立變數，換殼的影響接近換模型",
+      "summary": "OpenClaw 基金會 11 月 24 日發布 ShellBench，12 個模型裝進 5 種外殼跑同一批 100 道題、共判定 53,100 次；最強 5 個模型裡換模型差 15.2 分、換外殼差 9.9 分。同期 Simon Willison 在播客中稱工程師唯一消退的能力是把程式碼打出來。",
+      "why_it_matters": "模型能力商品化後，agent 的實際產出由外層迴圈、工具與許可權決定，價值與議價點往工作流與入口移動，模型公司單賣權重的報價基礎被削弱。",
+      "interpretation": "前沿模型之間的差距收斂到會被外殼實作差異吃掉的程度，外殼因此從工程細節變成可量測、可採購的變項，客戶開始為兌現率而非模型名稱付費。",
+      "unknowns": "ShellBench 由做 OpenClaw 的基金會發布，與被測外殼存在利益關係；題目雖源自真實使用記錄，能否代表企業實際部署與長期維護成本仍不明。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "近 30 天已追蹤「競爭點從模型能力移到系統授權與 harness」（11/27）與「差異化外移到入口與授權」（11/25），本期新增跨五種外殼、可量測的評測資料，把既有訊號推進為可比較的量化證據。",
+      "source_ids": [
+        "S12",
+        "S04"
+      ],
+      "evidence_keys": [
+        "d081e0bf9c1f61d2094e8216dce0d920fa947e8971102c2c384ff2eedb77570d",
+        "e7e8cb3d14ff0aaf1fc5ea387da241e3fd84463d498fd1bd4a3aef1465517874"
+      ],
+      "sources": [
+        {
+          "source_id": "S12",
+          "article_key": "d081e0bf9c1f61d2094e8216dce0d920fa947e8971102c2c384ff2eedb77570d",
+          "title": "一行程式碼沒寫做出100萬行：大廠都在聊的Harness是啥",
+          "canonical_url": "https://www.woshipm.com/ai/6502667.html",
+          "source_name": "人人都是產品經理",
+          "is_serendipity": true
+        },
+        {
+          "source_id": "S04",
+          "article_key": "e7e8cb3d14ff0aaf1fc5ea387da241e3fd84463d498fd1bd4a3aef1465517874",
+          "title": "Lennys Podcast: Coding is solved—now what do we do? - Simon Willison",
+          "canonical_url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+          "source_name": "Simon Willison (AI實戰筆記)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-11-30T12:25:00+08:00",
+      "asset_potential": "價值落在工作流與入口層，以及評測基準的定義權；權重本身則走向可替換的投入項。"
+    },
+    {
+      "signal_id": "SIG-20261130-002",
+      "date": "2026-11-30",
+      "title": "資料持有者築牆，把訓練素材從流量思維推向授權採購",
+      "summary": "面對資料被 AI 免費抓取，資料商 Statista 選擇加蓋註冊牆，寧可放棄近 8 成搜尋流量；此後 AI 巨頭主動上門洽談授權，帶動 API 服務使用量暴增 30 倍，收入來源從搜尋導流移向授權與 API。",
+      "why_it_matters": "資料在模型與外殼的成本表上從零元變成逐筆議價的採購項，成本門檻上移，具獨佔資料的一方取得定價權，中間層的通用能力提供者承壓。",
+      "interpretation": "抓取的邊際成本近乎零使資料長期被當成公共財；持有者關門後稀缺性回到資料本身，定價權由持有者掌握，並反向逼出付費授權的談判。",
+      "unknowns": "放棄近 8 成搜尋流量能否長期承受、30 倍 API 用量能否轉為穩定營收、其他資料商是否跟進築牆，都尚未明朗。",
+      "novelty": "NEW",
+      "novelty_basis": "近 30 天已追蹤的是買方視角，即前沿實驗室為獨佔保留的訓練資料付更高價（11/28）；本期是賣方主動築牆並以 API 用量兌現授權收入，方向相反，屬新訊號。",
+      "source_ids": [
+        "S14"
+      ],
+      "evidence_keys": [
+        "93b62a34640b31985a4c47c5018ba11c47ff186d823366654e907971df010f84"
+      ],
+      "sources": [
+        {
+          "source_id": "S14",
+          "article_key": "93b62a34640b31985a4c47c5018ba11c47ff186d823366654e907971df010f84",
+          "title": "不給AI免費用。資料巨頭Statista加蓋「註冊牆」掉8成搜尋流量，為何反而賺到30倍API用量？",
+          "canonical_url": "https://www.bnext.com.tw/article/93265/statista-ai-crawlers-registration-wall-data-licensing",
+          "source_name": "數位時代",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2026-11-30T12:25:00+08:00",
+      "asset_potential": "價值落在高品質或獨佔資料的持有層，以及能把資料收成 API 與授權費的計費基礎設施。"
+    }
+  ]
+}
