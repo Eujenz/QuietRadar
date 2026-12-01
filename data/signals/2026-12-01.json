@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T20:00:16+08:00",
+  "signal_count": 3,
+  "signals": [
+    {
+      "signal_id": "SIG-20261201-001",
+      "date": "2026-12-01",
+      "title": "個人助理的可用邊界由第三方授權清單決定，高下載量不等於留存",
+      "summary": "豆包個人智慧體小豆 11 月 24 日以邀請碼公測，需逐一授權抖音、飛書、釘釘、高德、企業微信、騰訊文件、百度網盤及日曆、健康、地理位置、簡訊等系統許可權，實測呼叫仍有差別；Meta Muse 北美上線 40 天下載破 1000 萬，30 日留存僅 17.1%。",
+      "why_it_matters": "差異化從模型能力移到可接入的第三方系統，授權談判成為新門檻，買量能複製下載但不能複製整合深度。",
+      "interpretation": "模型之間可互相替換，助理的可用範圍由外部許可決定，因此留存取決於整合廣度而非宣傳強度。",
+      "unknowns": "第三方開放授權的意願與條件未定；低留存是否為領域普遍現象仍無結論；代操作許可權面臨的監管態度不明。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "近 30 天已追蹤系統級許可權與 App 代操作清單、Personal Agent 競爭點外移到授權與 harness；本期新增小豆公測的逐項授權實測與 Muse 留存資料，屬同一訊號的推進。",
+      "source_ids": [
+        "S01"
+      ],
+      "evidence_keys": [
+        "09bd6352aade2825a7897610df1e6b499ad054512a87d831cb9a1760df4c608b"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "09bd6352aade2825a7897610df1e6b499ad054512a87d831cb9a1760df4c608b",
+          "title": "體驗「小豆」一週：國內最好的 PA，依然不夠「好用」｜AI 上新",
+          "canonical_url": "http://www.geekpark.net/news/374701",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-01T20:00:16+08:00",
+      "asset_potential": "價值落在掌握系統整合與帳號關係的平臺層，而非模型層。"
+    },
+    {
+      "signal_id": "SIG-20261201-002",
+      "date": "2026-12-01",
+      "title": "用量配額成為開發者預算刻度，下載規模與可計費收入脫鉤",
+      "summary": "Simon Willison 的 Anthropic 訂閱額度每週三 11 點重置，Claude Code 僅以百分比回報，他在週一下午 2 點 30 分已用掉 72%，因此自建 Week Progress 工具對照週進度；另一頭，周下載量 1.1 億的 Tailwind 仍養不活自己。",
+      "why_it_matters": "計價單位細化到需要獨立儀錶板，收入可與使用規模脫鉤，能穩定收錢的位置移到計量與結算。",
+      "interpretation": "產出接近公共財之後，可計費的是被配額化的用量，而不是能力本身。",
+      "unknowns": "訂閱制與用量制的長期比例未明；高流量開源專案變現路徑仍無解；企業端如何歸類此類預算科目尚待觀察。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史庫有推理成本下降與 token 呼叫量的訊號，但未出現以配額可見性作為開發預算刻度、以及下載規模與可計費收入脫鉤的組合。",
+      "source_ids": [
+        "S05",
+        "S02"
+      ],
+      "evidence_keys": [
+        "58cacbea92d686c370a5d37d1e5ae174b6c70868e3b41bd91956477b9b5c61dd",
+        "37ccec00fb21db0b0d9f328188e7cccfa89731a185e3ff12edf786ede36ac974"
+      ],
+      "sources": [
+        {
+          "source_id": "S05",
+          "article_key": "58cacbea92d686c370a5d37d1e5ae174b6c70868e3b41bd91956477b9b5c61dd",
+          "title": "Week Progress",
+          "canonical_url": "https://simonwillison.net/2026/Nov/30/week-progress/",
+          "source_name": "Simon Willison (AI實戰筆記)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S02",
+          "article_key": "37ccec00fb21db0b0d9f328188e7cccfa89731a185e3ff12edf786ede36ac974",
+          "title": "周下載量1.1億的Tailwind，為什麼養不活自己？周下載量1.1億的Tailwind，為什麼養不活自己？ <div data-v-71c07323= class=abstract",
+          "canonical_url": "https://juejin.cn/post/7686054741464694826",
+          "source_name": "掘金熱門",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-01T20:00:16+08:00",
+      "asset_potential": "價值落在計量、收款與額度管理的一層。"
+    },
+    {
+      "signal_id": "SIG-20261201-003",
+      "date": "2026-12-01",
+      "title": "Agent 原生推薦系統把目標函式從停留時間改成有效行動",
+      "summary": "抖音前 7 號成員凌安與曾參與 LLaMA 1 研發的胡永禕創辦 EigenFlux，做讓不同 Agent 彼此發現與協作的網路；他判斷為人類造的 AI 工具多數活不過 3 年，並指出對 Agent 而言 Kill Time 等於 Kill Token，團隊改以有效行動為準繩設計排序。",
+      "why_it_matters": "Agent 互動把 token 變成必須付費的資源，排序目標與結算規則成為網路層的競爭焦點。",
+      "interpretation": "通用模型持續進化會吞沒靜態產品，剩下能存活的層是與智慧進化同向卻不在其軌道上的部分。",
+      "unknowns": "EigenFlux 能否取得規模未明；有效行動如何量化未公開；Agent 之間互動的付費主體尚未確定。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史庫中的 agent 訊號集中在外殼、系統授權與手機入口，未見以有效行動取代 Kill Time 的 Agent 原生推薦機制。",
+      "source_ids": [
+        "S12"
+      ],
+      "evidence_keys": [
+        "5f65bf093d55f5990b2adb4213c80ceacbf90818fa4872f3e585889773e7a88e"
+      ],
+      "sources": [
+        {
+          "source_id": "S12",
+          "article_key": "5f65bf093d55f5990b2adb4213c80ceacbf90818fa4872f3e585889773e7a88e",
+          "title": "對話抖音前7號成員凌安：下一個十億級網路，可能不屬於人類",
+          "canonical_url": "https://www.woshipm.com/ai/6503449.html",
+          "source_name": "人人都是產品經理",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2026-12-01T20:00:16+08:00",
+      "asset_potential": "價值落在排程與結算標準，而非單一模型。"
+    }
+  ]
+}
