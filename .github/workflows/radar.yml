@@ -64,6 +64,15 @@ jobs:
             python pipeline.py
           fi
 
+      - name: （選用）替今日文章生成 AI 封面
+        # 未設定 IMAGE_API_KEY 時只會試建網站、不呼叫任何圖像服務；失敗不影響出刊
+        continue-on-error: true
+        env:
+          IMAGE_API_KEY: ${{ secrets.IMAGE_API_KEY }}
+          IMAGE_BASE_URL: ${{ secrets.IMAGE_BASE_URL || 'https://api.openai.com/v1' }}
+          IMAGE_MODEL: ${{ secrets.IMAGE_MODEL || 'gpt-image-1' }}
+        run: python site_builder.py --ai-cover --out _site
+
       - name: 提交並推送最新電子報與歷史封存至 GitHub 儲存庫
         run: |
           git config --global user.name "github-actions[bot]"
@@ -71,3 +80,13 @@ jobs:
           # 只加入實際存在的路徑；不存在的資料夾（例如尚未產生的 data/signal_reviews）不可讓 git add 失敗
           git add -A -- latest_newsletter.md latest_distilled.json data
           git diff --staged --quiet || (git commit -m "chore: archive newsletter and update latest at $(date +'%Y-%m-%d %H:%M') (Asia/Taipei) [skip ci]" && git pull --rebase && git push)
+
+  # 出刊完成後，用剛推上去的存檔重建並發佈文章網站
+  publish-site:
+    needs: run-radar
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml

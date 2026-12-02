@@ -94,3 +94,14 @@ sources:
   category: cross_domain_ideas
   enabled: true
   serendipity: true
+# 文章網站設定（site_builder.py 使用；由 GitHub Actions 自動建置並發佈到 GitHub Pages）
+site:
+  title: QuietRadar
+  tagline: 每天一篇，看懂科技產業正在發生的結構變化
+  description: QuietRadar 每天自動從精選來源中選題，寫成一篇有來源可查的科技商業專欄。
+  # 網站的公開網址（RSS、sitemap、社群分享圖會用到）。使用自訂網域時請改這裡。
+  base_url: https://eujenz.github.io/QuietRadar
+  author: QuietRadar 編輯台
+  posts_on_home: 13
+  # 是否把 2026-10 以前的舊版格式存檔也發佈成文章（舊版為不同的寫作框架，預設不發佈）
+  include_legacy: false
