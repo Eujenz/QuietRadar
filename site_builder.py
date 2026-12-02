@@ -80,6 +80,7 @@ class Post:
     cite_counts: Dict[int, int] = field(default_factory=dict)
     cover: str = ""          # 相對於網站根目錄的路徑
     cover_is_ai: bool = False
+    share_image: str = ""    # 社群分享用的 PNG（無法產生時退回封面）
 
     @property
     def path(self) -> str:
@@ -469,6 +470,11 @@ main{padding:32px 0 64px}
 .cats a{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px}
 .cats a:hover{border-color:var(--accent)}
 .cats b{display:block}.cats span{color:var(--muted);font-size:13.5px}
+.picks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}
+.picks li{padding:14px 0;border-bottom:1px solid var(--line)}
+.picks b{display:block;line-height:1.5}
+.picks a:hover b{color:var(--accent-ink)}
+.picks p{margin:4px 0 6px;color:var(--muted);font-size:14.5px}
 .page-head{margin-bottom:32px}
 .page-head h1{font-size:30px;margin:8px 0}
 .page-head p{color:var(--muted);margin:0}
@@ -524,7 +530,7 @@ article.post{max-width:720px;margin:0 auto}
 .about{max-width:720px;margin:0 auto}
 .about h2{margin-top:1.8em}
 @media (max-width:860px){.hero{grid-template-columns:1fr;gap:18px}.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.grid,.cats{grid-template-columns:1fr}.list li{grid-template-columns:1fr;gap:10px}.prose{font-size:17px}.pager{grid-template-columns:1fr}.site-header .wrap{gap:12px}}
+@media (max-width:560px){.grid,.cats,.picks{grid-template-columns:1fr}.list li{grid-template-columns:1fr;gap:10px}.prose{font-size:17px}.pager{grid-template-columns:1fr}.site-header .wrap{gap:12px}}
 """
 
 FILTER_JS = """
@@ -579,6 +585,8 @@ class SiteBuilder:
         full_title = f"{title}｜{site}" if title else f"{site}｜{self.cfg['tagline']}"
         nav = [("", "首頁", "home")]
         nav += [(f"category/{s}/", CATEGORIES[s]["name"], s) for s, ps in self.by_category.items() if ps]
+        if any(p.further_reading for p in self.posts):
+            nav.append(("picks/", "編輯選讀", "picks"))
         nav += [("archive/", "全部文章", "archive"), ("about/", "關於", "about")]
         nav_html = "".join(
             '<a href="{}{}"{}>{}</a>'.format(root, href, ' aria-current="page"' if key == current else "", e(label))
@@ -649,6 +657,34 @@ class SiteBuilder:
 <p>{e(p.dek)}</p>{self.meta_line(p)}</div></li>""")
         return f'<ul class="list">{"".join(rows)}</ul>'
 
+    def picks(self) -> List[Tuple[Post, Dict[str, Any]]]:
+        """各期「延伸閱讀」彙整成的選讀清單，由新到舊，同一連結只出現一次。"""
+        seen, out = set(), []
+        for p in self.posts:
+            for fr in p.further_reading:
+                if fr["url"] not in seen:
+                    seen.add(fr["url"])
+                    out.append((p, fr))
+        return out
+
+    def picks_html(self, picks: List[Tuple[Post, Dict[str, Any]]], root: str) -> str:
+        rows = []
+        for post, fr in picks:
+            note = f'<p>{e(fr["note"])}</p>' if fr["note"] else ""
+            rows.append(
+                f'<li><a href="{e(fr["url"])}" rel="noopener nofollow" target="_blank"><b>{e(fr["title"])}</b></a>{note}'
+                f'<span class="meta">{e(fr["source_name"])} · <time datetime="{post.date}">{post.display_date}</time>'
+                f' · 選自〈<a href="{root}{post.path}" style="text-decoration:underline">{e(post.title)}</a>〉</span></li>')
+        return f'<ul class="picks">{"".join(rows)}</ul>'
+
+    def build_picks(self) -> None:
+        picks = self.picks()
+        sub = f"每天寫完專欄後，另外挑出的值得一讀的外部文章，共 {len(picks)} 則。連結皆通往原始網站。"
+        body = f'''<div class="page-head"><span class="chip">編輯選讀</span><h1>編輯選讀</h1><p>{e(sub)}</p></div>
+{self.picks_html(picks, "../")}'''
+        self.write("picks/index.html", self.layout(
+            root="../", path="picks/", title="編輯選讀", description=sub, body=body, current="picks"))
+
     # -- 各頁面 --
     def build_home(self) -> None:
         if not self.posts:
@@ -664,13 +700,19 @@ class SiteBuilder:
             f'<a href="category/{s}/"><b>{e(CATEGORIES[s]["name"])}</b><span>{len(ps)} 篇 · {e(CATEGORIES[s]["desc"])}</span></a>'
             for s, ps in self.by_category.items() if ps
         )
+        picks = self.picks()
+        picks_block = ""
+        if picks:
+            picks_block = (f'<div class="section-title"><h2>編輯選讀</h2><a href="picks/">全部 {len(picks)} 則 →</a></div>'
+                           f'{self.picks_html(picks[:6], "")}')
         body = f"""{hero}
 <div class="section-title"><h2>最新文章</h2><a href="archive/">全部 {len(self.posts)} 篇 →</a></div>
 <div class="grid">{grid}</div>
-<nav class="cats" aria-label="分類">{cats}</nav>"""
+<nav class="cats" aria-label="分類">{cats}</nav>
+{picks_block}"""
         self.write("index.html", self.layout(
             root="", path="", title="", description=self.cfg["description"], body=body,
-            current="home", og_image=lead.cover))
+            current="home", og_image=lead.share_image))
 
     def build_post(self, i: int, post: Post) -> None:
         root = "../../"
@@ -724,7 +766,7 @@ class SiteBuilder:
         ld = json.dumps({
             "@context": "https://schema.org", "@type": "Article", "headline": post.title,
             "description": post.dek, "datePublished": post.generated_at, "inLanguage": "zh-Hant-TW",
-            "image": self.abs_url(post.cover), "author": {"@type": "Organization", "name": self.cfg["author"]},
+            "image": self.abs_url(post.share_image), "author": {"@type": "Organization", "name": self.cfg["author"]},
             "articleSection": CATEGORIES[post.category]["name"], "keywords": post.tags,
             "mainEntityOfPage": self.abs_url(post.path),
         }, ensure_ascii=False).replace("</", "<\\/")
@@ -750,7 +792,7 @@ class SiteBuilder:
 {related_html}"""
         self.write(f"{post.path}index.html", self.layout(
             root=root, path=post.path, title=post.title, description=post.dek, body=body,
-            current=post.category, og_image=post.cover, og_type="article",
+            current=post.category, og_image=post.share_image, og_type="article",
             extra_head=f'<script type="application/ld+json">{ld}</script>'))
 
     def build_listing(self, rel_dir: str, heading: str, sub: str, posts: List[Post], current: str, kicker: str) -> None:
@@ -759,7 +801,7 @@ class SiteBuilder:
 {self.list_items(posts, root)}"""
         self.write(f"{rel_dir}index.html", self.layout(
             root=root, path=rel_dir, title=heading, description=sub, body=body, current=current,
-            og_image=posts[0].cover if posts else ""))
+            og_image=posts[0].share_image if posts else ""))
 
     def build_archive(self) -> None:
         tags = "".join(
@@ -831,6 +873,23 @@ class SiteBuilder:
             else:
                 p.cover = f"assets/covers/{p.date}.svg"
                 self.write(p.cover, cover_svg(f"{p.date}|{p.title}", p.category))
+            p.share_image = self.build_share_card(p) or p.cover
+
+    def build_share_card(self, post: Post) -> str:
+        """社群平台不接受 SVG，另外輸出一張含標題的 PNG 分享圖；缺 Pillow 或中文字型時略過。"""
+        if post.cover_is_ai:
+            return ""
+        try:
+            from share_card import render_share_card
+        except Exception:
+            return ""
+        rel = f"assets/cards/{post.date}.png"
+        path = os.path.join(self.out, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        ok = render_share_card(
+            post.title, CATEGORIES[post.category]["name"], PALETTES.get(post.category, PALETTES["ai-business"]),
+            self.cfg["title"], path, date_text=post.display_date)
+        return rel if ok else ""
 
     def build(self) -> Dict[str, int]:
         if os.path.isdir(self.out):
@@ -856,6 +915,9 @@ class SiteBuilder:
             self.build_listing(f"tag/{tag_slug(tag)}/", f"#{tag}", f"標記為「{tag}」的 {len(ps)} 篇文章。", ps, "archive", "標籤")
             sitemap.append((f"tag/{tag_slug(tag)}/", ps[0].date))
         self.build_archive()
+        if self.picks():
+            self.build_picks()
+            sitemap.append(("picks/", self.posts[0].date))
         self.build_about()
         self.build_feed()
         self.build_sitemap(sitemap)
