@@ -305,12 +305,19 @@ class TestSignalLedger(unittest.TestCase):
         )
         self.assertEqual(len(reconciled), 1)
         self.assertIn("asset_potential", reconciled[0])
-        self.assertIn("Agent 安全測試基準數據集", reconciled[0]["asset_potential"])
+        # 落帳前會經 sanitize_taiwan_terms 洗滌：「沉澱」→「累積」為確定性替換；
+        # 「數據集」→「資料集」則取決於 OpenCC (s2twp) 是否安裝，故期望值由同一函式推導。
+        from pipeline import sanitize_taiwan_terms
+        expected_asset = sanitize_taiwan_terms(raw_signals[0]["asset_potential"])
+        self.assertEqual(reconciled[0]["asset_potential"], expected_asset)
+        self.assertTrue(expected_asset.startswith("累積 Agent 安全測試基準"))
+        self.assertNotIn("沉澱", expected_asset)
+        self.assertIn("(Data) 與審計自動化模組 (Code)，失敗仍留下沙箱研究報告", expected_asset)
 
         # 驗證 Markdown 格式化器包含「- **資產累積**：」
         md = format_newsletter_markdown([], signals=reconciled)
         self.assertIn("- **商業價值**：降低一人開發者 auto-approve 的風險", md)
-        self.assertIn("- **資產累積**：累積 Agent 安全測試基準數據集 (Data) 與審計自動化模組 (Code)，失敗仍留下沙箱研究報告", md)
+        self.assertIn(f"- **資產累積**：{expected_asset}", md)
 
     def test_asset_potential_no_clear_path_and_omitted(self):
         """12. 驗證無明確資產路徑 (No clear path) 與缺省時的防禦性處理與呈現"""

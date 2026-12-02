@@ -3,6 +3,7 @@ import sys
 import json
 import time
 import hashlib
+import html
 import logging
 import re
 import argparse
@@ -200,6 +201,38 @@ def extract_keywords_from_list(items: List[str]) -> List[str]:
                 kws.add(p.lower())
     return list(kws)
 
+# RSS 標題清洗：完整標籤、未閉合的標籤殘渣（如「<div data-v-xxx= class=abstract」）、開頭裝飾符號
+_FEED_TITLE_TAG_RE = re.compile(r'</?[A-Za-z][^<>]*>')
+_FEED_TITLE_DANGLING_TAG_RE = re.compile(r'<(?:[A-Za-z][\w:-]*(?=[\s/>]|$)|/|!)')
+_FEED_TITLE_LEADING_DECOR_RE = re.compile(
+    '^[\\s\u2022\u00b7\u25a0-\u25ff\u2600-\u27bf\u2b00-\u2bff\ufe0f\u200d\U0001F000-\U0001FAFF]+'
+)
+_FEED_TITLE_MIN_DUP_HALF = 6
+
+def clean_feed_title(raw_title: str) -> str:
+    """確定性清洗 RSS 標題（僅供顯示；去重指紋仍以清洗前標題計算，避免舊文章被重複處理）。
+
+    html-unescape → 去除 HTML 標籤並自未閉合標籤殘渣處截斷 → 收斂空白 →
+    去除開頭裝飾 emoji/符號 → 去除整題重複（"XX"/"X X" → "X"）。永不回傳空字串。
+    """
+    original = re.sub(r'\s+', ' ', str(raw_title or '')).strip()
+    title = html.unescape(original)
+    title = _FEED_TITLE_TAG_RE.sub(' ', title)
+    dangling = _FEED_TITLE_DANGLING_TAG_RE.search(title)
+    if dangling:
+        title = title[:dangling.start()]
+    title = re.sub(r'\s+', ' ', title).strip()
+    title = _FEED_TITLE_LEADING_DECOR_RE.sub('', title).strip()
+
+    half = len(title) // 2
+    if half >= _FEED_TITLE_MIN_DUP_HALF:
+        if len(title) % 2 == 0 and title[:half] == title[half:]:
+            title = title[:half].strip()
+        elif len(title) % 2 == 1 and title[half] == ' ' and title[:half] == title[half + 1:]:
+            title = title[:half].strip()
+
+    return title or original
+
 def fetch_sources(
     sources_config: List[Dict[str, Any]],
     profile: Optional[Dict[str, Any]] = None,
@@ -336,7 +369,9 @@ def fetch_sources(
                 clean_title = re.sub(r'<[^>]+>', '', raw_title)
                 clean_title = re.sub(r'["\'>]+', '', clean_title)
                 title = re.sub(r'\s+', ' ', clean_title).strip()
-                title = sanitize_taiwan_terms(title)
+                # 指紋沿用清洗前標題（維持既有 sha256，不讓已處理文章重新入池）；顯示用標題另行清洗
+                fingerprint_title = sanitize_taiwan_terms(title)
+                title = clean_feed_title(fingerprint_title)
                 raw_link = entry.get("link", "").strip()
                 
                 # 1. 空標題與無效條目過濾（借鏡 TrendRadar 兜底機制）
@@ -407,7 +442,7 @@ def fetch_sources(
                 clean_text = re.sub(r'<[^>]+>', ' ', raw_content)
                 clean_text = re.sub(r'\s+', ' ', clean_text).strip()
                 
-                h = hashlib.sha256(f"{link}|{title}".encode("utf-8")).hexdigest()
+                h = hashlib.sha256(f"{link}|{fingerprint_title}".encode("utf-8")).hexdigest()
                 raw_articles.append({
                     "source_name": sanitize_taiwan_terms(name),
                     "title": title,
