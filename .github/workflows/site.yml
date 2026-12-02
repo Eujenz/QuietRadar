@@ -9,7 +9,8 @@ on:
   workflow_call:
   workflow_dispatch:
   push:
-    branches: [main]
+    # main 會建置並發佈；claude/** 開發分支只建置與測試，用來在合併前驗證流程
+    branches: [main, 'claude/**']
     paths:
       - 'site_builder.py'
       - 'topic_planner.py'
