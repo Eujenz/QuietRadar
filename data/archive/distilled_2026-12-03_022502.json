@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T02:25:02+08:00",
+  "overview": "# 當能力可以免費下載，定價權移往決定發放節奏的人\n\n11月30日，Anthropic執行長Dario Amodei宣佈，更強新模型訓練完成後頭14天不拿去研究下一代，下一代訓練從11月推到明年1月；同日Altman等人聯名主張，超級智慧應有聰明上限[¹](http://www.geekpark.net/news/374752)。谷歌在七週內連發四款Gemini 4，Arena文本榜前三名全是Gemini；亞馬遜則把開放權重模型Ergo與自研推理晶片一起端上檯面[¹](http://www.geekpark.net/news/374752)[²](http://www.geekpark.net/news/374758)。**能力差距拉近後，稀缺的不再是能力本身，而是決定它以何種速度與價格進入市場的發放節奏。**\n\n### 十四天的緩衝，遇上七週內四款旗艦\n\nAmodei要限制的，是Anthropic點名的遞迴自我改進，也就是讓AI參與下一代AI的打造[¹](http://www.geekpark.net/news/374752)。他稱之為實驗性規矩：能力明顯更強的新模型訓練完成後，頭14天不拿去研究如何提升下一代模型；公司也把下一代模型的訓練從11月推到明年1月[¹](http://www.geekpark.net/news/374752)。這項承諾如何查核，原文沒有交代。同一週，Altman等人聯名發文，主張超級智慧比人聰明多少應該有上限[¹](http://www.geekpark.net/news/374752)。極客公園以「互相猜忌」概括這一週矽谷的姿態[¹](http://www.geekpark.net/news/374752)。\n\n被他點名的谷歌，秋天剛靠這條路回到第一[¹](http://www.geekpark.net/news/374752)。Melvin Johnson是負責Gemini出廠調教的副總裁，他在舊金山一場開發者大會上，開場便念出8月「Gemini完了」的評論，還說自己上臺就是為了告訴大家，Gemini沒死[¹](http://www.geekpark.net/news/374752)。在此之前，谷歌從2月到10月將近八個月拿不出一款旗艦模型，5月大會上說好下個月就到的一版，拖到10月才發；這段期間，Gemini聯合負責人去了OpenAI，寫程式方向的骨幹去了Anthropic，在谷歌任職27年的首席科學家Jeff Dean也離職創業[¹](http://www.geekpark.net/news/374752)。10月起，谷歌在七週內連發四款Gemini 4；在靠使用者盲測投票排名的Arena榜上，文本類前三名全是Gemini，Anthropic排最前的在第五，Gemini榜首比第五名高出21分[¹](http://www.geekpark.net/news/374752)。\n\n這意味著，當客戶難以從分數分辨差異，可觀察的只剩下發放的密度，自願慢一步的一方，得先承受榜單上的位置。節制並沒有消失，而是從技術選擇變成一項得向市場解釋的成本。節奏本身，成了定價權的一部分。\n\n### 同一週，雲端把價格與授權寫進同一份選單\n\n同週，亞馬遜在年度雲端大會上發表開放權重模型Ergo，以及為推理設計的Trainium3SR晶片[²](http://www.geekpark.net/news/374758)。亞馬遜稱Ergo面向智慧體程式設計與專業辦公場景，跑在自研Trainium3上，每秒生成超過400個token，在Trainium3SR高速方案下可達每秒2200個[²](http://www.geekpark.net/news/374758)。權重可在Hugging Face免費下載、修改並商用；Ergo在Bedrock上每百萬token輸入1美元、輸出3美元，亞馬遜的說法，是讓企業客戶有更多選擇，並降低對外部模型供應商的依賴[²](http://www.geekpark.net/news/374758)。Latent Space則把Ergo 1.1T-A55B列為美國開放權重的新領軍[³](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/)。\n\n谷歌方向相反，在收斂發放。Antigravity負責人Varun Mohan宣佈，已為所有使用者重置Gemini額度；Gemini 3.8 Flash和Argon等模型退出Antigravity，更多算力集中到使用頻率較高的Neon[²](http://www.geekpark.net/news/374758)。供給這一端也仍在擴張。輝達與SpaceX合作，基於Vera Rubin NVL72開發名為Kyber Galaxy的太空運算基礎設施，搭載Rubin GPU與36顆Vera CPU，以NVLink互聯，完全靠太陽能供電，計畫2027年經由SpaceX火箭發射[²](http://www.geekpark.net/news/374758)。\n\n一端把權重免費交出去，另一端把算力收攏到最常被呼叫的模型，兩種做法都在稀釋單一模型的稀缺性。當能力可以下載，計價單位便不再是模型本身，而是額度、通路與整合。亞馬遜定價時握在手上的，是自研晶片與雲端通路，不只是模型；列車何時進站、停靠哪個月臺，成了新的變數。\n\n### 自備模型的一方，開始挑評測與取證的標準\n\n有通路的一方則把模型收進自己屋內。Canva的AI研究負責人在Latent Space節目中，介紹了自家新模型Craft與Brush，前者負責規劃與生成影像，後者負責編輯設計；節目也談到評測與MCP[⁴](https://latent.space/p/canva/)。有能力也有通路的一方選擇自備模型，通用能力就回到零件的位置，而評價零件的尺，握在採購方手裡。\n\n當能力趨於可比，取證環節的落差開始被單獨衡量。一篇arXiv論文提出InSite-Bench，涵蓋145個真實網站上的802個任務，每個任務指定起始網址與來源邊界[⁵](https://arxiv.org/abs/2612.02456v1)。研究團隊測量多個大型語言模型與agent harness的任務成功率，並檢視部分軌跡；結果顯示，agent能抵達正確資源，卻沒檢查回答問題所需的視角或時刻，論文因此把證據選擇與觀察覆蓋率列為改進搜尋agent的實際目標[⁵](https://arxiv.org/abs/2612.02456v1)。\n\n這意味著採購判準會往可驗證的工作流表現靠攏，品牌能換到的溢價隨之縮水。受益的，可能是同時握有算力、通路與評測方法的一方；承壓的，是隻賣通用能力、又拿不出實測證據的一方。**當分數被壓平，案子落在誰手上，取決於誰能證明能力已嵌進客戶既有的許可權與流程。**\n\n把能力做成可免費下載的權重、把算力集中到最常被呼叫的模型、把自律寫成14天的時程，這三件事指向同一個方向：能力正在商品化，而商品化的下一站是通路與治理。接下來決定利潤落在誰口袋的，不是榜單領先幾分，而是誰握著發放的節奏。",
+  "citation_sources": [
+    {
+      "citation_number": 1,
+      "source_id": "S06",
+      "article_key": "bd8df60bfb20c3a1d00e87bdcb6c375b7065f4a51b23d7674976340b1e0913d5",
+      "title": "互相猜忌的矽谷，又一起給 AI「自進化」喊剎車",
+      "original_url": "http://www.geekpark.net/news/374752",
+      "source_name": "極客公園",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 2,
+      "source_id": "S01",
+      "article_key": "834aa5a914da28ffc1ba39d3c5e2ed47dce616c83634a55edbd858aa1c89d6a3",
+      "title": "輝達 SpaceX 聯手開發太空計算平臺；B 站推出 AI 開源先鋒計劃，億級流量扶持；「股神」巴菲特去世｜極客早知道",
+      "original_url": "http://www.geekpark.net/news/374758",
+      "source_name": "極客公園",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 3,
+      "source_id": "S04",
+      "article_key": "d5f9bacdb37fd7d5c96a49c58b1056293e0655cd265402b9c79effb77435ddd0",
+      "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+      "original_url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+      "source_name": "Latent Space (AI產品落地)",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 4,
+      "source_id": "S09",
+      "article_key": "177292e92b24d1c8904f41210b250fa61d2558672ecabf25e9b8a6a135ffe362",
+      "title": "How Canva Competes in the AI Era: Models, Evals & MCP",
+      "original_url": "https://latent.space/p/canva/",
+      "source_name": "Latent Space (AI產品落地)",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 5,
+      "source_id": "S14",
+      "article_key": "6cdaf33fbee0f43d4871ef4ff3e27127f7556139390c1d7472751a408510f448",
+      "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+      "original_url": "https://arxiv.org/abs/2612.02456v1",
+      "source_name": "arXiv (跨界前沿論文)",
+      "is_serendipity": true
+    }
+  ],
+  "items": [
+    {
+      "citation_number": 1,
+      "source_id": "S06",
+      "article_key": "bd8df60bfb20c3a1d00e87bdcb6c375b7065f4a51b23d7674976340b1e0913d5",
+      "title": "互相猜忌的矽谷，又一起給 AI「自進化」喊剎車",
+      "original_url": "http://www.geekpark.net/news/374752",
+      "source_name": "極客公園",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 2,
+      "source_id": "S01",
+      "article_key": "834aa5a914da28ffc1ba39d3c5e2ed47dce616c83634a55edbd858aa1c89d6a3",
+      "title": "輝達 SpaceX 聯手開發太空計算平臺；B 站推出 AI 開源先鋒計劃，億級流量扶持；「股神」巴菲特去世｜極客早知道",
+      "original_url": "http://www.geekpark.net/news/374758",
+      "source_name": "極客公園",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 3,
+      "source_id": "S04",
+      "article_key": "d5f9bacdb37fd7d5c96a49c58b1056293e0655cd265402b9c79effb77435ddd0",
+      "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+      "original_url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+      "source_name": "Latent Space (AI產品落地)",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 4,
+      "source_id": "S09",
+      "article_key": "177292e92b24d1c8904f41210b250fa61d2558672ecabf25e9b8a6a135ffe362",
+      "title": "How Canva Competes in the AI Era: Models, Evals & MCP",
+      "original_url": "https://latent.space/p/canva/",
+      "source_name": "Latent Space (AI產品落地)",
+      "is_serendipity": false
+    },
+    {
+      "citation_number": 5,
+      "source_id": "S14",
+      "article_key": "6cdaf33fbee0f43d4871ef4ff3e27127f7556139390c1d7472751a408510f448",
+      "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+      "original_url": "https://arxiv.org/abs/2612.02456v1",
+      "source_name": "arXiv (跨界前沿論文)",
+      "is_serendipity": true
+    }
+  ],
+  "signal_count": 3,
+  "signals": [
+    {
+      "signal_id": "SIG-20261203-001",
+      "date": "2026-12-03",
+      "title": "前沿實驗室自律14天與谷歌七週四款的節奏對撞",
+      "summary": "11月30日，Anthropic執行長Amodei宣佈實驗性規矩：更強新模型訓練完成後頭14天不拿去研究如何提升下一代，下一代訓練從11月推到明年1月；同日Altman等人聯名主張超級智慧應有聰明上限。谷歌10月起七週連發四款Gemini 4，Arena文本榜前三名全是Gemini，Anthropic最前模型排第五。",
+      "why_it_matters": "可觀察的競爭變數從模型分數移向發放密度；自願放慢的一方要先承受榜單位置，節製成為一項得向市場解釋的成本。",
+      "interpretation": "能力差距拉近後，盲測難以分辨高下，差異化外移到發布速度與下一代訓練的推進方式，定價權向能控制發放速率的一方集中。",
+      "unknowns": "14天規矩如何查核、是否具約束力；延後下一代訓練對商業化的實際影響；Arena排名與企業採購決策的關聯程度。",
+      "novelty": "NEW",
+      "novelty_basis": "近30天訊號集中於助手授權、agent外殼、開源權重與算力配置，未見前沿實驗室公開為遞迴自我改進設定時間規範；本期同時出現自律與高速發布的正面對撞。",
+      "source_ids": [
+        "S06"
+      ],
+      "evidence_keys": [
+        "bd8df60bfb20c3a1d00e87bdcb6c375b7065f4a51b23d7674976340b1e0913d5"
+      ],
+      "sources": [
+        {
+          "source_id": "S06",
+          "article_key": "bd8df60bfb20c3a1d00e87bdcb6c375b7065f4a51b23d7674976340b1e0913d5",
+          "title": "互相猜忌的矽谷，又一起給 AI「自進化」喊剎車",
+          "canonical_url": "http://www.geekpark.net/news/374752",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-03T02:25:02+08:00",
+      "asset_potential": "發放節奏與治理規則的設計能力，以及榜單之外、需要時間累積的企業信任。"
+    },
+    {
+      "signal_id": "SIG-20261203-002",
+      "date": "2026-12-03",
+      "title": "雲端把開放權重與自研推理晶片繫結，Ergo刊例價每百萬token 1美元與3美元",
+      "summary": "亞馬遜在年度雲端大會發布開放權重模型Ergo與推理晶片Trainium3SR。Ergo可在Hugging Face免費下載、修改並商用，在Bedrock上每百萬token輸入1美元、輸出3美元；高速方案下每秒生成可達2200個token。Latent Space稱Ergo 1.1T-A55B為美國開放權重新領軍。",
+      "why_it_matters": "計價單位從模型能力移向晶片、額度與雲端通路；可免費下載的權重，壓縮只靠賣模型能力計價的空間。",
+      "interpretation": "開放權重削弱模型稀缺性，自研晶片壓低推理成本，定價權落到同時掌握算力與客戶關係的一方；列車何時進站、停靠哪個月臺，取決於發放節奏。",
+      "unknowns": "開放權重能否轉為企業付費採購；Ergo的領先能否維持；Trainium3SR高速方案的實際條件，原文未交代。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "延續開源權重拉到前沿水準、自製晶片被重新定價的訊號；本期新增雲端廠商把前沿開放權重模型與自研推理晶片繫結，並給出公開刊例價與商用條款。",
+      "source_ids": [
+        "S01",
+        "S04"
+      ],
+      "evidence_keys": [
+        "834aa5a914da28ffc1ba39d3c5e2ed47dce616c83634a55edbd858aa1c89d6a3",
+        "d5f9bacdb37fd7d5c96a49c58b1056293e0655cd265402b9c79effb77435ddd0"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "834aa5a914da28ffc1ba39d3c5e2ed47dce616c83634a55edbd858aa1c89d6a3",
+          "title": "輝達 SpaceX 聯手開發太空計算平臺；B 站推出 AI 開源先鋒計劃，億級流量扶持；「股神」巴菲特去世｜極客早知道",
+          "canonical_url": "http://www.geekpark.net/news/374758",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S04",
+          "article_key": "d5f9bacdb37fd7d5c96a49c58b1056293e0655cd265402b9c79effb77435ddd0",
+          "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+          "canonical_url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-03T02:25:02+08:00",
+      "asset_potential": "自研推理晶片、雲端通路與能免費取用的權重所佔據的生態入口。"
+    },
+    {
+      "signal_id": "SIG-20261203-003",
+      "date": "2026-12-03",
+      "title": "自備模型的平臺把評測與取證覆蓋率擺上檯面",
+      "summary": "Canva AI研究負責人在Latent Space介紹自家新模型Craft與Brush，分別負責規劃生成影像與編輯設計，節目並談到評測與MCP。一篇arXiv論文提出InSite-Bench，涵蓋145個真實網站上的802個任務，發現agent能抵達正確資源，卻沒檢查所需的視角或時刻。",
+      "why_it_matters": "採購判準移向可驗證的工作流表現，通用模型回落到零件位置；評分被壓平後，勝負取決於能力能否嵌進客戶的許可權與流程。",
+      "interpretation": "能力趨於可比時，差異化外移到評測標準與取證覆蓋，誰能證明在真實流程裡可靠，誰就掌握定價話語權。",
+      "unknowns": "平臺自備模型能否持續趕上通用前沿；InSite-Bench能否推廣到其他領域；評測由誰制定、如何被採購方採信。",
+      "novelty": "NEW",
+      "novelty_basis": "近30天訊號聚焦agent外殼與入口授權，未見平臺自備模型並公開評測，以及搜尋agent的證據選擇與觀察覆蓋率被當成獨立改進目標。",
+      "source_ids": [
+        "S09",
+        "S14"
+      ],
+      "evidence_keys": [
+        "177292e92b24d1c8904f41210b250fa61d2558672ecabf25e9b8a6a135ffe362",
+        "6cdaf33fbee0f43d4871ef4ff3e27127f7556139390c1d7472751a408510f448"
+      ],
+      "sources": [
+        {
+          "source_id": "S09",
+          "article_key": "177292e92b24d1c8904f41210b250fa61d2558672ecabf25e9b8a6a135ffe362",
+          "title": "How Canva Competes in the AI Era: Models, Evals & MCP",
+          "canonical_url": "https://latent.space/p/canva/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S14",
+          "article_key": "6cdaf33fbee0f43d4871ef4ff3e27127f7556139390c1d7472751a408510f448",
+          "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+          "canonical_url": "https://arxiv.org/abs/2612.02456v1",
+          "source_name": "arXiv (跨界前沿論文)",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2026-12-03T02:25:02+08:00",
+      "asset_potential": "評測方法、工作流整合與客戶既有內容資產。"
+    }
+  ],
+  "further_reading": [
+    {
+      "source_id": "S03",
+      "title": "Show HN: Kuriko – AI-built internal tools in your cloud with SSO, RBAC and RLS",
+      "source_name": "Hacker News (Show HN)",
+      "original_url": "https://github.com/UseKuriko/kuriko",
+      "note": "Kuriko以Apache 2.0授權，代管非技術人員用Claude Code、Codex等工具做的內部工具，內建SSO、RBAC與RLS，省下收拾只用一週工具的時間。"
+    },
+    {
+      "source_id": "S12",
+      "title": "張一鳴，用豆包重啟100億收購的元宇宙？",
+      "source_name": "人人都是產品經理",
+      "original_url": "https://www.woshipm.com/ai/6504350.html",
+      "note": "PICO Space Pro首創價13499元起，比PICO 4 Ultra的4299元高出數倍，豆包與生成180°全景影片的Seedance Space隨頭顯進場，首發超過3000分鐘沉浸內容。"
+    },
+    {
+      "source_id": "S13",
+      "title": "不買輝達、特斯拉，台積電也快閃賣出。6個QA看懂巴菲特的選股邏輯",
+      "source_name": "數位時代",
+      "original_url": "https://www.bnext.com.tw/article/93322/warren-buffett-investing-discipline-qa",
+      "note": "以6個問題說明巴菲特對蘋果、台積電、輝達的取捨，以及安全邊際這套選股紀律的適用範圍，可對照本期算力與晶片題材。"
+    }
+  ],
+  "time": "2026-12-03 02:25"
+}

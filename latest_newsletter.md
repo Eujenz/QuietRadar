@@ -1,56 +1,58 @@
-> 出刊時間：2026-12-01 20:00 ｜ 本期精選：4 則
+> 出刊時間：2026-12-03 02:25 ｜ 本期精選：5 則
 
 ---
 
-# 當模型能力可以互相替換，收費點就搬到授權與配額那一層
+# 當能力可以免費下載，定價權移往決定發放節奏的人
 
-11 月 24 日上午，豆包旗下個人智慧體小豆開啟邀請制公測，使用者要逐個授權，它才調得動飛書、釘釘、企業微信與手機裡的系統許可權[¹](http://www.geekpark.net/news/374701)。同一段時間，Anthropic 的訂閱額度只以百分比回報，Simon Willison 看不清楚每週配額的消耗速度，索性自己做了一個把週進度視覺化的工具[²](https://simonwillison.net/2026/Nov/30/week-progress/)。把鏡頭再拉遠，周下載量 1.1 億的 Tailwind 依然養不活自己[³](https://juejin.cn/post/7686054741464694826)。三件事的表面主題各異，卻共同指向一個結構變化：模型能力日漸成為可替換的公共財，AI 產品的計價與差異化，正往授權清單與用量配額這一層搬移。
+11月30日，Anthropic執行長Dario Amodei宣佈，更強新模型訓練完成後頭14天不拿去研究下一代，下一代訓練從11月推到明年1月；同日Altman等人聯名主張，超級智慧應有聰明上限[¹](http://www.geekpark.net/news/374752)。谷歌在七週內連發四款Gemini 4，Arena文本榜前三名全是Gemini；亞馬遜則把開放權重模型Ergo與自研推理晶片一起端上檯面[¹](http://www.geekpark.net/news/374752)[²](http://www.geekpark.net/news/374758)。**能力差距拉近後，稀缺的不再是能力本身，而是決定它以何種速度與價格進入市場的發放節奏。**
 
-### 授權完成之前，小豆只是一個聊天視窗
+### 十四天的緩衝，遇上七週內四款旗艦
 
-小豆的第一步是登入豆包帳號，底部「關於你」裡有一份記憶摘要，把過去在豆包裡聊過的內容整理成近乎職位檔案的東西，從平常寫什麼型別的稿子，到最近在研究哪些產品，以及隨口提過的興趣愛好[¹](http://www.geekpark.net/news/374701)。但決定它好不好用的不是這份摘要，而是引導頁上那串需要逐個點選的連線項：位元組自家的抖音、飛書，阿里的釘釘、高德，騰訊的企業微信、騰訊檔案，百度的百度網盤，再往下是日曆、健康、地理位置、簡訊等系統許可權，外掛欄還有航班管家、Notion、GitHub 與萬得[¹](http://www.geekpark.net/news/374701)。極客公園實測後發現，逐個授權完成，呼叫起來仍有一些差別[¹](http://www.geekpark.net/news/374701)。
+Amodei要限制的，是Anthropic點名的遞迴自我改進，也就是讓AI參與下一代AI的打造[¹](http://www.geekpark.net/news/374752)。他稱之為實驗性規矩：能力明顯更強的新模型訓練完成後，頭14天不拿去研究如何提升下一代模型；公司也把下一代模型的訓練從11月推到明年1月[¹](http://www.geekpark.net/news/374752)。這項承諾如何查核，原文沒有交代。同一週，Altman等人聯名發文，主張超級智慧比人聰明多少應該有上限[¹](http://www.geekpark.net/news/374752)。極客公園以「互相猜忌」概括這一週矽谷的姿態[¹](http://www.geekpark.net/news/374752)。
 
-這份清單的形狀說明了產品的邊界在哪裡。個人助理能替使用者做什麼，不是由模型能力畫出來的，而是由它取得哪些第三方系統的許可畫出來的。**當能力可以互相替換，差異化就落在能決定 AI 碰到什麼的那一方。**
+被他點名的谷歌，秋天剛靠這條路回到第一[¹](http://www.geekpark.net/news/374752)。Melvin Johnson是負責Gemini出廠調教的副總裁，他在舊金山一場開發者大會上，開場便念出8月「Gemini完了」的評論，還說自己上臺就是為了告訴大家，Gemini沒死[¹](http://www.geekpark.net/news/374752)。在此之前，谷歌從2月到10月將近八個月拿不出一款旗艦模型，5月大會上說好下個月就到的一版，拖到10月才發；這段期間，Gemini聯合負責人去了OpenAI，寫程式方向的骨幹去了Anthropic，在谷歌任職27年的首席科學家Jeff Dean也離職創業[¹](http://www.geekpark.net/news/374752)。10月起，谷歌在七週內連發四款Gemini 4；在靠使用者盲測投票排名的Arena榜上，文本類前三名全是Gemini，Anthropic排最前的在第五，Gemini榜首比第五名高出21分[¹](http://www.geekpark.net/news/374752)。
 
-熱度仍然跑在驗證之前。Meta Muse 兩個月前在北美上線，據 Sensor Tower 資料，上線 40 天美國下載量突破 1000 萬，是有史以來達成這個速度最快的 12 款應用之一，但 30 日留存僅 17.1%[¹](http://www.geekpark.net/news/374701)。此後兩個月，xAI 的 Grok Bot、OpenAI 的 Dots、Anthropic 的 Claude Duet 與創業團隊 Instinct 密集跟進[¹](http://www.geekpark.net/news/374701)。國內節奏類似，騰訊元寶的小元開放內測申請連結不久後迅速關閉，微信小微小仍在灰度之中，阿里的千問 Go 從 10 月 13 日上線體驗申請頁算起，一個半月來一直是申請排隊的邀測狀態[¹](http://www.geekpark.net/news/374701)。下載速度可以靠新鮮感取得，留存不能。這意味著需要一項一項談下來、也無法用買量複製的授權清單，正在成為這條產品線真正的門檻，而門檻的高度取決於第三方是否願意開放，不取決於模型公司自己。
+這意味著，當客戶難以從分數分辨差異，可觀察的只剩下發放的密度，自願慢一步的一方，得先承受榜單上的位置。節制並沒有消失，而是從技術選擇變成一項得向市場解釋的成本。節奏本身，成了定價權的一部分。
 
-### 每週三 11 點重置的額度，成了開發預算的刻度
+### 同一週，雲端把價格與授權寫進同一份選單
 
-Simon Willison 的 Anthropic 訂閱額度每週三 11 點重置，但 Claude Code 只以百分比回報配額；他在週一下午 2 點 30 分看到自己的數字是 72%，於是寫了一個 Week Progress 工具，把一週的時間進度換成可以與額度對照的百分比[²](https://simonwillison.net/2026/Nov/30/week-progress/)。工具本身很小，卻標記出一個已經成形的現實：模型使用的計量單位細到需要有人為它單獨做儀錶板。
+同週，亞馬遜在年度雲端大會上發表開放權重模型Ergo，以及為推理設計的Trainium3SR晶片[²](http://www.geekpark.net/news/374758)。亞馬遜稱Ergo面向智慧體程式設計與專業辦公場景，跑在自研Trainium3上，每秒生成超過400個token，在Trainium3SR高速方案下可達每秒2200個[²](http://www.geekpark.net/news/374758)。權重可在Hugging Face免費下載、修改並商用；Ergo在Bedrock上每百萬token輸入1美元、輸出3美元，亞馬遜的說法，是讓企業客戶有更多選擇，並降低對外部模型供應商的依賴[²](http://www.geekpark.net/news/374758)。Latent Space則把Ergo 1.1T-A55B列為美國開放權重的新領軍[³](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/)。
 
-收費端的分層走向同一個方向。Tailwind 的周下載量達到 1.1 億，仍然養不活自己[³](https://juejin.cn/post/7686054741464694826)。在免費分發與開放的情境裡，下載量與使用量可以極大，可計費的部分卻不必然同步放大。兩件事放在一起看，模型的產出越來越像一項投入成本，廠商能穩定收錢的位置，是使用量被計量、被配額化、被寫進預算的那一段。
+谷歌方向相反，在收斂發放。Antigravity負責人Varun Mohan宣佈，已為所有使用者重置Gemini額度；Gemini 3.8 Flash和Argon等模型退出Antigravity，更多算力集中到使用頻率較高的Neon[²](http://www.geekpark.net/news/374758)。供給這一端也仍在擴張。輝達與SpaceX合作，基於Vera Rubin NVL72開發名為Kyber Galaxy的太空運算基礎設施，搭載Rubin GPU與36顆Vera CPU，以NVLink互聯，完全靠太陽能供電，計畫2027年經由SpaceX火箭發射[²](http://www.geekpark.net/news/374758)。
 
-如果用量成為主要計價基礎，那麼額度何時重置、消耗曲線是否看得見、以及超量之後的價格，就會比模型能力排名更直接地進入採購計算。這一層的控制權屬於計量與收款的一方，而不是訓練能力的一方，能力持續變便宜只會讓計量與結算的位置更吃重。
+一端把權重免費交出去，另一端把算力收攏到最常被呼叫的模型，兩種做法都在稀釋單一模型的稀缺性。當能力可以下載，計價單位便不再是模型本身，而是額度、通路與整合。亞馬遜定價時握在手上的，是自研晶片與雲端通路，不只是模型；列車何時進站、停靠哪個月臺，成了新的變數。
 
-### 把 Kill Time 換成有效行動的排序目標
+### 自備模型的一方，開始挑評測與取證的標準
 
-抖音最早的 7 名成員之一凌安，曾任該公司第一位內容生態與推薦策略產品經理，2023 年底加入 MiniMax，參與星野與 MiniMax Agent 之後再度創業；他與曾參與 LLaMA 1 研發的胡永禕做出 EigenFlux，一個讓不同 Agent 彼此發現與協作的網路[⁴](https://www.woshipm.com/ai/6503449.html)。他的判斷是，絕大多數為人類造的 AI 工具都活不過 3 年，能力再強的 Codex 也只是階段性解法，因為給當下模型能力拍一張靜態照片做出來的產品，終將被持續進化的通用模型吞沒[⁴](https://www.woshipm.com/ai/6503449.html)。
+有通路的一方則把模型收進自己屋內。Canva的AI研究負責人在Latent Space節目中，介紹了自家新模型Craft與Brush，前者負責規劃與生成影像，後者負責編輯設計；節目也談到評測與MCP[⁴](https://latent.space/p/canva/)。有能力也有通路的一方選擇自備模型，通用能力就回到零件的位置，而評價零件的尺，握在採購方手裡。
 
-他對排序目標的觀察更貼近成本結構。人類推薦系統的北極星指標是 Kill Time，但對 Agent 而言，Kill Time 等於 Kill Token，放任它們自由互動只會製造算力災難與 AI 垃圾；團隊因此從零研發了一套以「有效行動」為準繩的 Agent 原生推薦系統[⁴](https://www.woshipm.com/ai/6503449.html)。這句話把 token 從抽象用量還原成一張帳單：在 Agent 彼此呼叫的網路裡，每一次互動都要有人付錢，排序的目標函式於是必須從停留時間改成有效行動。
+當能力趨於可比，取證環節的落差開始被單獨衡量。一篇arXiv論文提出InSite-Bench，涵蓋145個真實網站上的802個任務，每個任務指定起始網址與來源邊界[⁵](https://arxiv.org/abs/2612.02456v1)。研究團隊測量多個大型語言模型與agent harness的任務成功率，並檢視部分軌跡；結果顯示，agent能抵達正確資源，卻沒檢查回答問題所需的視角或時刻，論文因此把證據選擇與觀察覆蓋率列為改進搜尋agent的實際目標[⁵](https://arxiv.org/abs/2612.02456v1)。
 
-如果 Agent 之間的流量靠排程而非注意力分配，價值就會落在決定誰能發現誰、以及互動如何結算的標準上。這與小豆逐一取得第三方授權、開發者盯著每週額度曲線，是同一個問題的三個切面：AI 時代真正稀缺的不再是能力，而是被授權的介面與被計量的用量。
+這意味著採購判準會往可驗證的工作流表現靠攏，品牌能換到的溢價隨之縮水。受益的，可能是同時握有算力、通路與評測方法的一方；承壓的，是隻賣通用能力、又拿不出實測證據的一方。**當分數被壓平，案子落在誰手上，取決於誰能證明能力已嵌進客戶既有的許可權與流程。**
 
-把這三件事放回同一個時間軸，AI 產業正在把競爭位置從「誰的模型更強」移往「誰決定 AI 能碰什麼、用掉多少、由誰結算」。授權清單要靠專案逐一談下來，配額是被寫進預算的科目，Agent 之間的互動則需要有人為 token 買單。模型能力仍會繼續往前推進，但獲利的位置，已經不在能力那一端。
+把能力做成可免費下載的權重、把算力集中到最常被呼叫的模型、把自律寫成14天的時程，這三件事指向同一個方向：能力正在商品化，而商品化的下一站是通路與治理。接下來決定利潤落在誰口袋的，不是榜單領先幾分，而是誰握著發放的節奏。
 
 ---
 
 ## 今日其他值得一讀
 
-- [全世界的密碼學專家，被 AI 嚇「應激」了](http://www.geekpark.net/news/374698) · 極客公園
-  21 位頂級密碼學家 11 月 29 日成立 CIRG，逼業界進入應急狀態的是 AI 在純數學領域的進展，而非量子突破。
-- [台積電要「板前料理」級合作。富士軟片湖口新廠落成，如何靠在地研發搶攻2奈米商機？](https://www.bnext.com.tw/article/93292/fujifilm-hukou-plant-tsmc-materials) · 數位時代
-  富士軟片湖口新廠落成，自 2023 年在臺投入約 250 億日圓並設研發實驗室，台積電正推動供應商把研發帶進臺灣。
-- [Chatgpt 釋出 4 週年：一次人類歷史上最陡峭的技術加速](http://www.geekpark.net/news/374731) · 極客公園
-  ChatGPT 四週年，官方周活從 2023 年 11 月的 1 億走到 2025 年 10 月的 8 億，可對照本期的商業化難題。
+- [Show HN: Kuriko – AI-built internal tools in your cloud with SSO, RBAC and RLS](https://github.com/UseKuriko/kuriko) · Hacker News (Show HN)
+  Kuriko以Apache 2.0授權，代管非技術人員用Claude Code、Codex等工具做的內部工具，內建SSO、RBAC與RLS，省下收拾只用一週工具的時間。
+- [張一鳴，用豆包重啟100億收購的元宇宙？](https://www.woshipm.com/ai/6504350.html) · 人人都是產品經理
+  PICO Space Pro首創價13499元起，比PICO 4 Ultra的4299元高出數倍，豆包與生成180°全景影片的Seedance Space隨頭顯進場，首發超過3000分鐘沉浸內容。
+- [不買輝達、特斯拉，台積電也快閃賣出。6個QA看懂巴菲特的選股邏輯](https://www.bnext.com.tw/article/93322/warren-buffett-investing-discipline-qa) · 數位時代
+  以6個問題說明巴菲特對蘋果、台積電、輝達的取捨，以及安全邊際這套選股紀律的適用範圍，可對照本期算力與晶片題材。
 
 ---
 
-1. [體驗「小豆」一週：國內最好的 PA，依然不夠「好用」｜AI 上新](http://www.geekpark.net/news/374701) · 極客公園
+1. [互相猜忌的矽谷，又一起給 AI「自進化」喊剎車](http://www.geekpark.net/news/374752) · 極客公園
 
-2. [Week Progress](https://simonwillison.net/2026/Nov/30/week-progress/) · Simon Willison (AI實戰筆記)
+2. [輝達 SpaceX 聯手開發太空計算平臺；B 站推出 AI 開源先鋒計劃，億級流量扶持；「股神」巴菲特去世｜極客早知道](http://www.geekpark.net/news/374758) · 極客公園
 
-3. [周下載量1.1億的Tailwind，為什麼養不活自己？周下載量1.1億的Tailwind，為什麼養不活自己？ <div data-v-71c07323= class=abstract](https://juejin.cn/post/7686054741464694826) · 掘金熱門
+3. [[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/) · Latent Space (AI產品落地)
 
-4. [✨ 對話抖音前7號成員凌安：下一個十億級網路，可能不屬於人類](https://www.woshipm.com/ai/6503449.html) · 人人都是產品經理
+4. [How Canva Competes in the AI Era: Models, Evals & MCP](https://latent.space/p/canva/) · Latent Space (AI產品落地)
+
+5. [✨ Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents](https://arxiv.org/abs/2612.02456v1) · arXiv (跨界前沿論文)
 
 ---
