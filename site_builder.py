@@ -57,6 +57,7 @@ _ARCHIVE_RE = re.compile(r"distilled_(\d{4}-\d{2}-\d{2})_(\d{6})\.json$")
 _CITE_RE = re.compile(r"\[([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\]\((https?://[^\s)]+)\)")
 _LINK_RE = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)")
 _BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
+_BULLET_RE = re.compile(r"^\s*[-*]\s+")
 
 
 # ---------------------------------------------------------------------------
@@ -231,8 +232,8 @@ def render_markdown(md: str, sources: List[Dict[str, Any]]) -> Tuple[str, List[D
             parts.append(f'<h2 id="{current["id"]}">{_inline(text, titles)}</h2>')
             continue
         lines = block.split("\n")
-        if all(re.match(r"^\s*[-*]\s+", ln) for ln in lines):
-            items = "".join(f"<li>{_inline(re.sub(r'^\s*[-*]\s+', '', ln), titles, cites)}</li>" for ln in lines)
+        if all(_BULLET_RE.match(ln) for ln in lines):
+            items = "".join("<li>" + _inline(_BULLET_RE.sub("", ln), titles, cites) + "</li>" for ln in lines)
             parts.append(f"<ul>{items}</ul>")
         elif all(ln.lstrip().startswith(">") for ln in lines):
             quote_text = " ".join(ln.lstrip()[1:].strip() for ln in lines)
@@ -580,7 +581,7 @@ class SiteBuilder:
         nav += [(f"category/{s}/", CATEGORIES[s]["name"], s) for s, ps in self.by_category.items() if ps]
         nav += [("archive/", "全部文章", "archive"), ("about/", "關於", "about")]
         nav_html = "".join(
-            f'<a href="{root}{href}"{" aria-current=\"page\"" if key == current else ""}>{e(label)}</a>'
+            '<a href="{}{}"{}>{}</a>'.format(root, href, ' aria-current="page"' if key == current else "", e(label))
             for href, label, key in nav
         )
         og = f'<meta property="og:image" content="{e(self.abs_url(og_image))}">' if og_image else ""
