@@ -1,0 +1,86 @@
+name: QuietRadar Site
+
+# 建置文章網站並發佈到 GitHub Pages。
+# - 每日出刊後由 radar.yml 呼叫（workflow_call）
+# - 網站程式或設定變更推上 main 時自動重建
+# - Pull Request 只建置與測試，不發佈
+# - 可在 Actions 頁面手動觸發
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    # main 會建置並發佈；claude/** 開發分支只建置與測試，用來在合併前驗證流程
+    branches: [main, 'claude/**']
+    paths:
+      - 'site_builder.py'
+      - 'topic_planner.py'
+      - 'share_card.py'
+      - 'sources.yaml'
+      - 'data/covers/**'
+      - '.github/workflows/site.yml'
+  pull_request:
+    paths:
+      - 'site_builder.py'
+      - 'topic_planner.py'
+      - 'tests/test_site_builder.py'
+      - 'tests/test_topic_planner.py'
+      - '.github/workflows/site.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quietradar-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: 'Asia/Taipei'
+    steps:
+      - name: 檢出專案（取分支最新狀態，包含剛出刊的存檔）
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref_name }}
+
+      - name: 設定 Python 環境 (3.11)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安裝相依套件
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: 安裝中文字型（社群分享圖需要）
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: 測試選題與網站產生器
+        run: python -m pytest -q tests/test_site_builder.py tests/test_topic_planner.py tests/test_share_card.py
+
+      - name: 產生網站
+        run: python site_builder.py --out _site
+
+      - name: 上傳網站成品
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    # 只有 main 會發佈；其他分支與 PR 只驗證能否建置
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 發佈到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

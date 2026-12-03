@@ -3,6 +3,7 @@ import sys
 import json
 import time
 import hashlib
+import html
 import logging
 import re
 import argparse
@@ -32,6 +33,12 @@ except Exception:
 
 import yaml
 import httpx
+from topic_planner import (
+    format_topic_plan_context,
+    load_recent_topics,
+    normalize_topic,
+    topic_schema_prompt,
+)
 import feedparser
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, Column, Integer, String, DateTime
@@ -194,6 +201,38 @@ def extract_keywords_from_list(items: List[str]) -> List[str]:
                 kws.add(p.lower())
     return list(kws)
 
+# RSS 標題清洗：完整標籤、未閉合的標籤殘渣（如「<div data-v-xxx= class=abstract」）、開頭裝飾符號
+_FEED_TITLE_TAG_RE = re.compile(r'</?[A-Za-z][^<>]*>')
+_FEED_TITLE_DANGLING_TAG_RE = re.compile(r'<(?:[A-Za-z][\w:-]*(?=[\s/>]|$)|/|!)')
+_FEED_TITLE_LEADING_DECOR_RE = re.compile(
+    '^[\\s\u2022\u00b7\u25a0-\u25ff\u2600-\u27bf\u2b00-\u2bff\ufe0f\u200d\U0001F000-\U0001FAFF]+'
+)
+_FEED_TITLE_MIN_DUP_HALF = 6
+
+def clean_feed_title(raw_title: str) -> str:
+    """確定性清洗 RSS 標題（僅供顯示；去重指紋仍以清洗前標題計算，避免舊文章被重複處理）。
+
+    html-unescape → 去除 HTML 標籤並自未閉合標籤殘渣處截斷 → 收斂空白 →
+    去除開頭裝飾 emoji/符號 → 去除整題重複（"XX"/"X X" → "X"）。永不回傳空字串。
+    """
+    original = re.sub(r'\s+', ' ', str(raw_title or '')).strip()
+    title = html.unescape(original)
+    title = _FEED_TITLE_TAG_RE.sub(' ', title)
+    dangling = _FEED_TITLE_DANGLING_TAG_RE.search(title)
+    if dangling:
+        title = title[:dangling.start()]
+    title = re.sub(r'\s+', ' ', title).strip()
+    title = _FEED_TITLE_LEADING_DECOR_RE.sub('', title).strip()
+
+    half = len(title) // 2
+    if half >= _FEED_TITLE_MIN_DUP_HALF:
+        if len(title) % 2 == 0 and title[:half] == title[half:]:
+            title = title[:half].strip()
+        elif len(title) % 2 == 1 and title[half] == ' ' and title[:half] == title[half + 1:]:
+            title = title[:half].strip()
+
+    return title or original
+
 def fetch_sources(
     sources_config: List[Dict[str, Any]],
     profile: Optional[Dict[str, Any]] = None,
@@ -330,7 +369,9 @@ def fetch_sources(
                 clean_title = re.sub(r'<[^>]+>', '', raw_title)
                 clean_title = re.sub(r'["\'>]+', '', clean_title)
                 title = re.sub(r'\s+', ' ', clean_title).strip()
-                title = sanitize_taiwan_terms(title)
+                # 指紋沿用清洗前標題（維持既有 sha256，不讓已處理文章重新入池）；顯示用標題另行清洗
+                fingerprint_title = sanitize_taiwan_terms(title)
+                title = clean_feed_title(fingerprint_title)
                 raw_link = entry.get("link", "").strip()
                 
                 # 1. 空標題與無效條目過濾（借鏡 TrendRadar 兜底機制）
@@ -401,7 +442,7 @@ def fetch_sources(
                 clean_text = re.sub(r'<[^>]+>', ' ', raw_content)
                 clean_text = re.sub(r'\s+', ' ', clean_text).strip()
                 
-                h = hashlib.sha256(f"{link}|{title}".encode("utf-8")).hexdigest()
+                h = hashlib.sha256(f"{link}|{fingerprint_title}".encode("utf-8")).hexdigest()
                 raw_articles.append({
                     "source_name": sanitize_taiwan_terms(name),
                     "title": title,
@@ -766,12 +807,14 @@ class SimpleLLMDistiller:
   ],
   "further_reading": [
     {{"source_id": "S07", "note": "一句話說明這篇為什麼值得讀，30～60 字，只用該文中的事實"}}
-  ]
+  ],
+  "topic": {{"category": "分類代碼", "tags": ["標籤一", "標籤二", "標籤三"], "dek": "50～90 字導讀"}}
 }}
 - signals 為 0～3 條，只收錄跨來源、具結構性意義的變化；沒有就給空陣列。signals 是內部存檔用的情報紀錄，不會出現在專欄裡。
 - source_ids 只能使用本期候選清單的代碼，不可為空，不可使用歷史代碼。signals 的文字欄位不要寫 [S01] 代碼，來源一律放在 source_ids。
 - further_reading 為 0～3 則：從「沒有寫進專欄」的候選文章中，挑出讀者仍值得點開的文章。不得重複專欄已引用的代碼；沒有就給空陣列。
 - 引用只能用 [S01] 這種代碼格式，不得輸出網址或 [[1]](url) 這類舊式角注。
+{topic_schema_prompt()}
 """
 
         headers = {
@@ -912,6 +955,8 @@ class SimpleLLMDistiller:
                             res["signals"] = data_obj["signals"]
                         if isinstance(data_obj.get("further_reading"), list):
                             res["further_reading"] = data_obj["further_reading"]
+                        if isinstance(data_obj.get("topic"), dict):
+                            res["topic"] = data_obj["topic"]
                         return res
 
                     # 2. 優先提取 Markdown JSON 代碼塊 ```json ... ```
@@ -1941,6 +1986,14 @@ def run_pipeline(test_mode: bool = False, force: bool = False):
     recent_signals = load_recent_signals(days=30, max_signals=20)
     historical_context = format_historical_signals_context(recent_signals)
 
+    # Step 2.5: 自動選題備忘——把近期已出刊的主線與分類分布交給 LLM，避免連日重複同一論點
+    try:
+        topic_plan = format_topic_plan_context(load_recent_topics(days=7))
+        if topic_plan:
+            historical_context = f"{historical_context}\n\n{topic_plan}".strip()
+    except Exception as e:
+        logger.warning(f"⚠️ 選題備忘載入失敗（不影響出刊）: {e}")
+
     max_output_items = pipeline_settings.get("max_output_items", 15)
     distiller = SimpleLLMDistiller()
     distill_res = distiller.distill(
@@ -2061,6 +2114,7 @@ def run_pipeline(test_mode: bool = False, force: bool = False):
             "signal_count": len(reconciled_signals),
             "signals": reconciled_signals,
             "further_reading": further_reading,
+            "topic": normalize_topic(distill_res.get("topic"), overview),
             "time": get_taipei_now().strftime("%Y-%m-%d %H:%M")
         }
         with open("latest_distilled.json", "w", encoding="utf-8") as df:

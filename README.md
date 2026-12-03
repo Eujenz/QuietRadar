@@ -40,6 +40,17 @@
 
 ---
 
+### 6. 自動維護的文章網站（自動選題 × 圖文文章 × GitHub Pages）
+* **自動選題**：`topic_planner.py` 會把近 7 期已寫過的主線與分類分布交給 LLM，要求換論點、優先補沒寫過的分類；LLM 同時回傳本期的分類、標籤與導讀，缺漏時由關鍵詞規則補齊。
+* **自動產生網站**：`site_builder.py` 把 `data/archive/` 的每日專欄轉成完整的靜態網站，包含首頁、文章頁、分類頁、標籤頁、文章搜尋、RSS 與 sitemap，支援深色模式與手機版。
+* **每篇都有圖**：封面預設由程式依文章主題繪製（SVG，不使用任何第三方圖片）；設定 `IMAGE_API_KEY` 後改用 AI 生成封面。文章頁另有「本文脈絡」圖，列出各節與其主要來源。
+* **社群分享圖**：`share_card.py` 為每篇文章輸出含標題的 1200×630 PNG，貼連結到社群平台時會顯示預覽。
+* **編輯選讀**：各期「今日其他值得一讀」彙整成獨立頁面，首頁顯示最新幾則。
+* **來源可查**：內文角注連到文末來源清單；每篇文章與頁尾都標示內容由 AI 撰寫。
+* **自動發佈**：每日出刊後，GitHub Actions 會重建網站並發佈到 GitHub Pages，不需人工操作。
+
+---
+
 ## 🛠️ 快速開始
 
 ### 1. 安裝環境與依賴
@@ -108,7 +119,14 @@ python pipeline.py
 python pipeline.py --test --force
 ```
 
-### 3. 啟動 Web 視覺化管理後台
+### 3. 產生文章網站並在本機預覽
+```bash
+python site_builder.py                 # 產生到 _site/
+python -m http.server 8000 -d _site    # 瀏覽 http://localhost:8000
+```
+網站標題、網址等設定在 `sources.yaml` 的 `site:` 區塊。
+
+### 4. 啟動 Web 視覺化管理後台
 ```bash
 python app.py
 ```
@@ -121,7 +139,8 @@ python app.py
 ```text
 QuietRadar/
 ├── .github/workflows/
-│   └── radar.yml          # GitHub Actions 定時自動化排程 (Asia/Taipei 時區)
+│   ├── radar.yml          # GitHub Actions 定時自動化排程 (Asia/Taipei 時區)
+│   └── site.yml           # 建置文章網站並發佈到 GitHub Pages
 ├── data/
 │   ├── archive/           # 歷史電子報與蒸餾結構化 JSON 自動存檔
 │   └── signals/           # 30 天歷史訊號記帳庫 (Signal Ledger)
@@ -131,6 +150,8 @@ QuietRadar/
 ├── app.py                 # 現代化視覺控制台伺服器 (原生標準函式庫高效實作)
 ├── pipeline.py            # 核心管線：抓取、漏斗、LLM 蒸餾、雙階段洗滌、注釋對齊與 Bark 推播
 ├── signal_ledger.py       # 歷史訊號記帳引擎與語義去重
+├── topic_planner.py       # 自動選題：分類法、近期主線備忘、分類與標籤正規化
+├── site_builder.py        # 文章網站產生器（首頁、文章、分類、標籤、RSS、封面圖）
 ├── sources.yaml           # 訂閱來源清單、使用者畫像與排版模板
 ├── latest_newsletter.md   # 最新出刊之 Markdown 電子報
 ├── latest_distilled.json  # 最新蒸餾結構化資料快照
@@ -150,6 +171,13 @@ QuietRadar/
 - `LLM_MODEL`：指定使用的模型名稱。
 - `BARK_DEVICE_KEY`：您的 Bark 裝置 Key（支援多組以逗號分隔）。
 - `BARK_SERVER_URL`：Bark 伺服器網址（預設 `https://api.day.app`）。
+
+### 啟用文章網站（只需設定一次）
+1. 到 Repository 的 **Settings > Pages**，把 **Source** 設為 **GitHub Actions**。
+2. 若使用自訂網域或 Repo 改名，修改 `sources.yaml` 中 `site.base_url`。
+3. （選填）新增 Secrets `IMAGE_API_KEY`、`IMAGE_BASE_URL`、`IMAGE_MODEL`（OpenAI 相容的圖像生成端點），每天的新文章就會改用 AI 生成封面，圖檔存於 `data/covers/`。
+
+之後每天排程出刊完成，`publish-site` 工作會自動重建並發佈網站；也可在 Actions 頁面手動執行 **QuietRadar Site**。排程與發佈只會在預設分支（`main`）上執行。
 
 ---
 

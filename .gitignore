@@ -30,3 +30,6 @@ Thumbs.db
 *.log
 .pytest_cache/
 .superpowers/
+
+# 網站產生器輸出（由 GitHub Actions 建置並發佈，不進版控）
+_site/
