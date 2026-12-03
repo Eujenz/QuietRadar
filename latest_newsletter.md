@@ -1,58 +1,56 @@
-> 出刊時間：2026-12-03 02:25 ｜ 本期精選：5 則
+> 出刊時間：2026-12-04 06:14 ｜ 本期精選：4 則
 
 ---
 
-# 當能力可以免費下載，定價權移往決定發放節奏的人
+# AI 落地的難關不在生成，而在有人願意驗收
 
-11月30日，Anthropic執行長Dario Amodei宣佈，更強新模型訓練完成後頭14天不拿去研究下一代，下一代訓練從11月推到明年1月；同日Altman等人聯名主張，超級智慧應有聰明上限[¹](http://www.geekpark.net/news/374752)。谷歌在七週內連發四款Gemini 4，Arena文本榜前三名全是Gemini；亞馬遜則把開放權重模型Ergo與自研推理晶片一起端上檯面[¹](http://www.geekpark.net/news/374752)[²](http://www.geekpark.net/news/374758)。**能力差距拉近後，稀缺的不再是能力本身，而是決定它以何種速度與價格進入市場的發放節奏。**
+阿里雲在「碼上2027」大會上把一個問題攤開：企業買了 AI Coding 工具，程式碼生成速度上去了，真實的業務交付效率卻沒漲多少[¹](http://www.geekpark.net/news/374844)。一篇 arXiv 論文指出，操作電腦的代理人常做出對任務看似合理、卻沒有依據當前螢幕的動作[²](https://arxiv.org/abs/2612.04357v1)。聯發科與電裝已完成開發的 3 奈米車用晶片，則被大客戶豐田暫緩採用[³](https://www.bnext.com.tw/article/93341/mediatek-denso-auto-chip-toyota-holds-back)。三件事分屬軟體、模型與半導體，指向同一個變化：生成不再是稀缺項，**稀缺的是有人願意為結果保證的驗收**。
 
-### 十四天的緩衝，遇上七週內四款旗艦
+### 兩年的準備，換一週的部署
 
-Amodei要限制的，是Anthropic點名的遞迴自我改進，也就是讓AI參與下一代AI的打造[¹](http://www.geekpark.net/news/374752)。他稱之為實驗性規矩：能力明顯更強的新模型訓練完成後，頭14天不拿去研究如何提升下一代模型；公司也把下一代模型的訓練從11月推到明年1月[¹](http://www.geekpark.net/news/374752)。這項承諾如何查核，原文沒有交代。同一週，Altman等人聯名發文，主張超級智慧比人聰明多少應該有上限[¹](http://www.geekpark.net/news/374752)。極客公園以「互相猜忌」概括這一週矽谷的姿態[¹](http://www.geekpark.net/news/374752)。
+阿里雲智慧集團資深副總裁、公共雲事業部總裁劉偉光過去一年拜訪了近兩百家企業，企業型別各不相同，困惑卻高度一致：工具買了，程式碼生成速度提上去了，為什麼真實的業務交付效率沒漲多少[¹](http://www.geekpark.net/news/374844)。海信的經歷把落差說得更具體。2023 年海信已率先引入智慧編碼工具，零散訂閱問題不大，一旦推廣到集團層級就遇到重重阻礙，障礙不在技術本身，而在安全合規要求程式碼不能出企業內網、公有雲服務無法直接接入內部研發環境，以及零散訂閱無法做統一的資源管控與 ROI 測算[¹](http://www.geekpark.net/news/374844)。
 
-被他點名的谷歌，秋天剛靠這條路回到第一[¹](http://www.geekpark.net/news/374752)。Melvin Johnson是負責Gemini出廠調教的副總裁，他在舊金山一場開發者大會上，開場便念出8月「Gemini完了」的評論，還說自己上臺就是為了告訴大家，Gemini沒死[¹](http://www.geekpark.net/news/374752)。在此之前，谷歌從2月到10月將近八個月拿不出一款旗艦模型，5月大會上說好下個月就到的一版，拖到10月才發；這段期間，Gemini聯合負責人去了OpenAI，寫程式方向的骨幹去了Anthropic，在谷歌任職27年的首席科學家Jeff Dean也離職創業[¹](http://www.geekpark.net/news/374752)。10月起，谷歌在七週內連發四款Gemini 4；在靠使用者盲測投票排名的Arena榜上，文本類前三名全是Gemini，Anthropic排最前的在第五，Gemini榜首比第五名高出21分[¹](http://www.geekpark.net/news/374752)。
+於是在 2024 年，海信與阿里雲啟動大規模 POC 驗證，完成從安全閘道器、私有化部署到流程適配的全鏈條對齊，直到 2025 年才依託 Qoder CN 專屬版完成全研發體系推廣。真正的落地部署只用了一週，之前的準備卻需要整整兩年[¹](http://www.geekpark.net/news/374844)。這意味著企業採購的標的已經改變，買的不再是每個月的席位，而是把內網、流程與成本帳一起改寫的工程量，報價方式也必須跟著從席位數改成專案。
 
-這意味著，當客戶難以從分數分辨差異，可觀察的只剩下發放的密度，自願慢一步的一方，得先承受榜單上的位置。節制並沒有消失，而是從技術選擇變成一項得向市場解釋的成本。節奏本身，成了定價權的一部分。
+供給端並沒有放慢。劉偉光提到，在 AI 帶動下，雲服務市場幾乎回到了 2018 年以前的增長速度，AI Coding 是阿里雲新增市場中增長最快的板塊之一，也是其全stack Agent 化升級裡最先走進真實生產環境、接受業務檢驗的試驗場[¹](http://www.geekpark.net/news/374844)。供給以季度推進，需求卻以年為單位驗收，成交節奏因此由能通過驗收的一方決定。同一批工具在不同企業滲透速度差距明顯，反映的可能是驗收能力的落差，而不是模型能力的落差。
 
-### 同一週，雲端把價格與授權寫進同一份選單
+### 不看螢幕也能猜對下一步
 
-同週，亞馬遜在年度雲端大會上發表開放權重模型Ergo，以及為推理設計的Trainium3SR晶片[²](http://www.geekpark.net/news/374758)。亞馬遜稱Ergo面向智慧體程式設計與專業辦公場景，跑在自研Trainium3上，每秒生成超過400個token，在Trainium3SR高速方案下可達每秒2200個[²](http://www.geekpark.net/news/374758)。權重可在Hugging Face免費下載、修改並商用；Ergo在Bedrock上每百萬token輸入1美元、輸出3美元，亞馬遜的說法，是讓企業客戶有更多選擇，並降低對外部模型供應商的依賴[²](http://www.geekpark.net/news/374758)。Latent Space則把Ergo 1.1T-A55B列為美國開放權重的新領軍[³](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/)。
+模型端有結構相似的一課。那篇 arXiv 論文指出，多模態模型催生的電腦操作代理人能感知螢幕截圖、在長時程中操作真實桌面應用，卻經常採取對任務看似合理、沒有基於當前螢幕的行動[²](https://arxiv.org/abs/2612.04357v1)。作者把成因歸到對人類示範的模仿學習：示範裡幾乎每個動作都有預期效果，代理人因此可以不讀當前螢幕，光靠指令與先前動作就預測下一步[²](https://arxiv.org/abs/2612.04357v1)。
 
-谷歌方向相反，在收斂發放。Antigravity負責人Varun Mohan宣佈，已為所有使用者重置Gemini額度；Gemini 3.8 Flash和Argon等模型退出Antigravity，更多算力集中到使用頻率較高的Neon[²](http://www.geekpark.net/news/374758)。供給這一端也仍在擴張。輝達與SpaceX合作，基於Vera Rubin NVL72開發名為Kyber Galaxy的太空運算基礎設施，搭載Rubin GPU與36顆Vera CPU，以NVLink互聯，完全靠太陽能供電，計畫2027年經由SpaceX火箭發射[²](http://www.geekpark.net/news/374758)。
+他們提出的 Grounded Policy Learning 用強化學習，把獎勵從對任務看似合理改成與當前螢幕匹配，並先加上約束，避免代理人在沒讀螢幕的情況下取得獎勵[²](https://arxiv.org/abs/2612.04357v1)。這個設計細節比方法本身更值得注意。一旦評分標準寫進訓練目標，代理人最佳化的就是可被檢查的行為，而不是一段看起來完成任務的敘事。過去衡量代理人的方式多半停在示範像不像人，現在衡量的是它此刻有沒有看現實。
 
-一端把權重免費交出去，另一端把算力收攏到最常被呼叫的模型，兩種做法都在稀釋單一模型的稀缺性。當能力可以下載，計價單位便不再是模型本身，而是額度、通路與整合。亞馬遜定價時握在手上的，是自研晶片與雲端通路，不只是模型；列車何時進站、停靠哪個月臺，成了新的變數。
+同一種斷層也出現在科學場景。Octant 共同創辦人兼執行長 Sri Kosuri 在 Latent Space 節目上主張，模型可能在還不理解細胞裡發生什麼之前，就先擅長挑選下一個實驗[⁴](https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/)。提出下一步是生成問題，判斷這一步是否值得做屬於驗收問題，兩者難度並不對稱。這也意味著科學領域的瓶頸短期內不會落在生成端，而在能證明某個實驗值得花錢的人手上。
 
-### 自備模型的一方，開始挑評測與取證的標準
+### 晶片做完了，車廠還沒點頭
 
-有通路的一方則把模型收進自己屋內。Canva的AI研究負責人在Latent Space節目中，介紹了自家新模型Craft與Brush，前者負責規劃與生成影像，後者負責編輯設計；節目也談到評測與MCP[⁴](https://latent.space/p/canva/)。有能力也有通路的一方選擇自備模型，通用能力就回到零件的位置，而評價零件的尺，握在採購方手裡。
+《日經亞洲》引述知情人士報導，聯發科與電裝合作的 3 奈米車用晶片已開發完成，但大客戶豐田暫緩採用，前期已投入數億美元的專案恐難量產[³](https://www.bnext.com.tw/article/93341/mediatek-denso-auto-chip-toyota-holds-back)。技術工作在供應商這一端已經完成，卡住的是需求端的決定。
 
-當能力趨於可比，取證環節的落差開始被單獨衡量。一篇arXiv論文提出InSite-Bench，涵蓋145個真實網站上的802個任務，每個任務指定起始網址與來源邊界[⁵](https://arxiv.org/abs/2612.02456v1)。研究團隊測量多個大型語言模型與agent harness的任務成功率，並檢視部分軌跡；結果顯示，agent能抵達正確資源，卻沒檢查回答問題所需的視角或時刻，論文因此把證據選擇與觀察覆蓋率列為改進搜尋agent的實際目標[⁵](https://arxiv.org/abs/2612.02456v1)。
+車用半導體的採用牽動安全責任與長週期認證，「已開發完成」與「可量產」之間因此存在一段由客戶定義的距離，這段距離的長度不由晶片效能決定。前期數億美元投入能否回收，取決於豐田何時點頭[³](https://www.bnext.com.tw/article/93341/mediatek-denso-auto-chip-toyota-holds-back)。對供應商而言，風險從做不做得出來，轉為誰替它承擔驗收的時間成本。
 
-這意味著採購判準會往可驗證的工作流表現靠攏，品牌能換到的溢價隨之縮水。受益的，可能是同時握有算力、通路與評測方法的一方；承壓的，是隻賣通用能力、又拿不出實測證據的一方。**當分數被壓平，案子落在誰手上，取決於誰能證明能力已嵌進客戶既有的許可權與流程。**
+三個案例放在一起，權力分佈就清楚了。**驗收權握在承擔後果的一方**，也就是企業的資訊與合規部門、下單的車廠，以及替代理人設定評分規則的人。模型與晶片的能力曲線仍在往前，但把能力換成收入的開關握在這些單位手上。能替客戶把驗收成本壓下來的供應商，才有機會分到較長的一段。
 
-把能力做成可免費下載的權重、把算力集中到最常被呼叫的模型、把自律寫成14天的時程，這三件事指向同一個方向：能力正在商品化，而商品化的下一站是通路與治理。接下來決定利潤落在誰口袋的，不是榜單領先幾分，而是誰握著發放的節奏。
+生成能力的成本還在往下走，證明工作真的完成的機制卻沒有同步變便宜。從海信兩年的準備、電腦操作代理人必須先讀螢幕，到一顆開發完成卻卡在客戶簽核的 3 奈米車用晶片，產業的稀缺項已經換了位置：不是做得出來，而是有人簽字。這條線最終決定的是利潤落在誰手上。
 
 ---
 
 ## 今日其他值得一讀
 
-- [Show HN: Kuriko – AI-built internal tools in your cloud with SSO, RBAC and RLS](https://github.com/UseKuriko/kuriko) · Hacker News (Show HN)
-  Kuriko以Apache 2.0授權，代管非技術人員用Claude Code、Codex等工具做的內部工具，內建SSO、RBAC與RLS，省下收拾只用一週工具的時間。
-- [張一鳴，用豆包重啟100億收購的元宇宙？](https://www.woshipm.com/ai/6504350.html) · 人人都是產品經理
-  PICO Space Pro首創價13499元起，比PICO 4 Ultra的4299元高出數倍，豆包與生成180°全景影片的Seedance Space隨頭顯進場，首發超過3000分鐘沉浸內容。
-- [不買輝達、特斯拉，台積電也快閃賣出。6個QA看懂巴菲特的選股邏輯](https://www.bnext.com.tw/article/93322/warren-buffett-investing-discipline-qa) · 數位時代
-  以6個問題說明巴菲特對蘋果、台積電、輝達的取捨，以及安全邊際這套選股紀律的適用範圍，可對照本期算力與晶片題材。
+- [位元組小米DeepSeek，開始進軍機器人生意？](https://www.woshipm.com/ai/6505186.html) · 人人都是產品經理
+  12 月 1 日到 3 日，DeepSeek、小米、MiniMax、月之暗面接連在具身智慧出手，梁文鋒的技術路線把具身智慧排在自我迭代之後。
+- [Critical Sequence Length: A Note on How Document Structure Bounds Gradient-Noise Reduction](https://arxiv.org/abs/2612.03183) · Hugging Face (社群精選論文)
+  論文指出序列長度超過臨界值後，增加上下文幾乎不再降低梯度雜訊，並在 125M 到 1B 參數的 GPT 模型上測試。
+- [AI 熱點日報（2026-11-13）：黃仁勳辭任輝達CEO，百度發智慧組織，SpaceX斥740億建算力](https://juejin.cn/post/7707204560720642089) · 掘金熱門
+  當日彙總提到黃仁勳辭任輝達執行長、百度發布智慧組織，以及 SpaceX 斥資 740 億建算力。
 
 ---
 
-1. [互相猜忌的矽谷，又一起給 AI「自進化」喊剎車](http://www.geekpark.net/news/374752) · 極客公園
+1. [有多少企業，其實根本沒學會怎麼用好 AI Coding？](http://www.geekpark.net/news/374844) · 極客公園
 
-2. [輝達 SpaceX 聯手開發太空計算平臺；B 站推出 AI 開源先鋒計劃，億級流量扶持；「股神」巴菲特去世｜極客早知道](http://www.geekpark.net/news/374758) · 極客公園
+2. [✨ Grounded Policy Learning for Computer Use Agents](https://arxiv.org/abs/2612.04357v1) · arXiv (跨界前沿論文)
 
-3. [[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?](https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/) · Latent Space (AI產品落地)
+3. [✨ TOYOTA傳暫緩採用。聯發科攜手電裝3奈米車用晶片遇阻，為何豐田可能不買單？](https://www.bnext.com.tw/article/93341/mediatek-denso-auto-chip-toyota-holds-back) · 數位時代
 
-4. [How Canva Competes in the AI Era: Models, Evals & MCP](https://latent.space/p/canva/) · Latent Space (AI產品落地)
-
-5. [✨ Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents](https://arxiv.org/abs/2612.02456v1) · arXiv (跨界前沿論文)
+4. [Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant](https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/) · Latent Space (AI產品落地)
 
 ---
