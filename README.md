@@ -177,7 +177,7 @@ QuietRadar/
 2. 若使用自訂網域或 Repo 改名，修改 `sources.yaml` 中 `site.base_url`。
 3. （選填）新增 Secrets `IMAGE_API_KEY`、`IMAGE_BASE_URL`、`IMAGE_MODEL`（OpenAI 相容的圖像生成端點），每天的新文章就會改用 AI 生成封面，圖檔存於 `data/covers/`。
 
-之後每天排程出刊完成，`publish-site` 工作會自動重建並發佈網站；也可在 Actions 頁面手動執行 **QuietRadar Site**。排程與發佈只會在預設分支（`main`）上執行。
+Pages 尚未開啟時，流程只會建置網站、不發佈，也不會報錯。開啟之後，每天排程出刊完成，`publish-site` 工作會自動重建並發佈網站；也可在 Actions 頁面手動執行 **QuietRadar Site**。排程與發佈只會在預設分支（`main`）上執行。
 
 ---
 

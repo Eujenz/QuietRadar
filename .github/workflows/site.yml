@@ -36,9 +36,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     env:
       TZ: 'Asia/Taipei'
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
     steps:
+      - name: 檢查 GitHub Pages 是否已開啟
+        # 尚未在 Settings > Pages 開啟時，只建置不發佈，避免每天亮紅燈
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages 尚未開啟，本次只建置網站、不發佈。到 Settings > Pages 把 Source 設為 GitHub Actions 即可上線。"
+          fi
+
       - name: 檢出專案（取分支最新狀態，包含剛出刊的存檔）
         uses: actions/checkout@v4
         with:
@@ -72,7 +90,7 @@ jobs:
   deploy:
     needs: build
     # 只有 main 會發佈；其他分支與 PR 只驗證能否建置
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.pages_enabled == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
