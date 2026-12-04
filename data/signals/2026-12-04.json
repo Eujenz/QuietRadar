@@ -1,85 +1,95 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T06:14:40+08:00",
+  "generated_at": "2026-12-04T19:38:15+08:00",
   "signal_count": 2,
   "signals": [
     {
-      "signal_id": "SIG-20261204-001",
+      "signal_id": "SIG-20261204-003",
       "date": "2026-12-04",
-      "title": "AI 的價值計量從生成速度移到被驗收的有效行動",
-      "summary": "阿里雲公共雲事業部總裁劉偉光拜訪近兩百家企業，發現工具買了、程式碼生成提速，業務交付效率卻未同步上升；海信從零散訂閱走到全研發體系推廣，部署一週、準備兩年。一篇 arXiv 論文指出電腦操作代理人常做出未依據當前螢幕的行動，作者以強化學習獎勵與畫面匹配的行為。",
-      "why_it_matters": "AI 工具與代理人的採購條件與評分標準，從產出速度與示範相似度，轉向可被檢查的有效行動，價值集中在能定義並執行驗收的一方。",
-      "interpretation": "生成能力普及後，稀缺的不是產出而是證明產出有效的機制；人類示範裡動作幾乎都成功，代理人學會不讀現實也能猜下一步，評分標準 therefore 必須改寫成可檢查的條件。",
-      "unknowns": "企業內網與合規改造的兩年週期能否壓縮、接地獎勵在真實桌面環境能否穩定衡量、驗收權集中是否拖慢整體滲透",
+      "title": "長上下文把推論成本瓶頸推向記憶體頻寬與 KV 快取",
+      "summary": "特斯拉因開發中遇到記憶體頻寬問題取消 AI4.5 車載晶片，轉向評估 AI5 與 AI6；MiniMax M4 以 2.74 兆總參數、單 token 啟用 660 億、百萬 token 上下文釋出，並適配華為 950DT 與平頭哥真武 M890；開源專案 Mallard 1.0 把 Qwen 3.8 的 KV 快取縮小 5.2 倍。",
+      "why_it_matters": "長任務與長上下文成為模型賣點後，記憶體頻寬與快取效率直接決定單位任務成本，晶片設計與模型發布都得繞著資料搬運安排。",
+      "interpretation": "稀疏啟用降低每個 token 的運算量，卻不減少需要保留的中間狀態；上下文越長、任務越久，快取負擔越重，瓶頸由算力轉向頻寬與記憶體容量。",
+      "unknowns": "快取壓縮能否在真實長任務穩定維持表現、國產晶片適配能否跟上模型迭代速度，都尚未明朗。",
       "novelty": "NEW",
-      "novelty_basis": "情報庫 11 月 26 日訊號談的是知識生產的複核速度，本期材料把同一機制帶到企業交付驗收與代理人行動接地兩個新層面",
+      "novelty_basis": "近 30 天訊號談開放權重與自研推理晶片的計價、自製晶片與內容資產重新定價，未出現以記憶體頻寬與 KV 快取為核心稀缺資源的判斷。",
       "source_ids": [
+        "S01",
         "S02",
-        "S14"
+        "S05"
       ],
       "evidence_keys": [
-        "362a8c60dc2f07a377c216691b93bf2f9a46feafeb9fc049f2c2604e889efa4a",
-        "fe58f11fea4a77f885a120a25cb5f2aa491cd45322e83d2414336d751cb7119b"
+        "1ea0794527e7840c68eda5bb5387774095d523c5898fc0e56c86a51629593595",
+        "6ca6c034fc51a4dd34cc5da287bc213ef44d08fcc32950052c2766fd653a0006",
+        "d44b3a4dc69144c0308f6d9d1168a6e5cc975c38b9444b3c2fc5d51c1c54e84c"
       ],
       "sources": [
         {
+          "source_id": "S01",
+          "article_key": "1ea0794527e7840c68eda5bb5387774095d523c5898fc0e56c86a51629593595",
+          "title": "特斯拉取消 AI4.5 車載晶片專案 轉向評估 AI5 與 AI6 適配方案",
+          "canonical_url": "https://www.pingwest.com/w/320187",
+          "source_name": "品玩",
+          "is_serendipity": false
+        },
+        {
           "source_id": "S02",
-          "article_key": "362a8c60dc2f07a377c216691b93bf2f9a46feafeb9fc049f2c2604e889efa4a",
-          "title": "有多少企業，其實根本沒學會怎麼用好 AI Coding？",
-          "canonical_url": "http://www.geekpark.net/news/374844",
+          "article_key": "6ca6c034fc51a4dd34cc5da287bc213ef44d08fcc32950052c2766fd653a0006",
+          "title": "MiniMax M4 旗艦模型釋出；DeepSeek 釋出開源 AI 風險管控檔案； ChatGPT 周活使用者超 12 億｜極客早知道",
+          "canonical_url": "http://www.geekpark.net/news/374873",
           "source_name": "極客公園",
           "is_serendipity": false
         },
         {
-          "source_id": "S14",
-          "article_key": "fe58f11fea4a77f885a120a25cb5f2aa491cd45322e83d2414336d751cb7119b",
-          "title": "Grounded Policy Learning for Computer Use Agents",
-          "canonical_url": "https://arxiv.org/abs/2612.04357v1",
-          "source_name": "arXiv (跨界前沿論文)",
-          "is_serendipity": true
+          "source_id": "S05",
+          "article_key": "d44b3a4dc69144c0308f6d9d1168a6e5cc975c38b9444b3c2fc5d51c1c54e84c",
+          "title": "Show HN: Mallard 1.0 – Qwen 3.8 with 5.2x smaller KV cache, similar performance",
+          "canonical_url": "https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
         }
       ],
-      "created_at": "2026-12-04T06:14:40+08:00",
-      "asset_potential": "驗收標準、企業內網與流程適配能力、代理人接地的評分機制"
+      "created_at": "2026-12-04T19:38:15+08:00",
+      "asset_potential": "價值落在能壓縮快取、最佳化資料搬運的推論服務與晶片適配層。"
     },
     {
-      "signal_id": "SIG-20261204-002",
+      "signal_id": "SIG-20261204-004",
       "date": "2026-12-04",
-      "title": "雲端與前沿實驗室把後量子加密列為最高優先",
-      "summary": "12 月 2 日，Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 與 Amazon 就遷往後量子加密發表聯合宣告，NSA、前沿實驗室與超大規模雲端同步提高警戒。Cloudflare 執行長 Matthew Prince 表示這是大事、不能低估，並建議稱之為後 AI 標準。",
-      "why_it_matters": "加密標準的更新由掌握基礎設施與模型能力的少數廠商共同保證，遷移與合規成本沿著雲端往企業客戶分攤。",
-      "interpretation": "AI 被視為改變破解成本的一方，原本以十年為尺度的密碼遷移被壓縮成需要立即處理的議題，時間表由基礎設施供應商與模型實驗室共同設定。",
-      "unknowns": "宣告尚未公佈細節，遷移時程、成本歸屬與各國監管要求都未明朗",
+      "title": "測試期運算搜尋流程，價值往跑完長任務的服務層集中",
+      "summary": "arXiv 論文以現成 coding agent 在測試期搜尋推理流程本身，取代事先設計好的推論程式，從影像與影片復原三維結構；同期報導列出 Cognition 估值 780 億美元、Baseten 300 億美元，Devin 背後公司與其一家推理服務商合計募得逾 60 億美元。",
+      "why_it_matters": "能力來自測試期反覆嘗試與中途檢查，成本變成每個任務重付一次，估值重心移往承接長任務並控制單位成本的服務層。",
+      "interpretation": "流程由 agent 執行時搜尋而非事先固定，任務越長、檢查越多，運算與快取消耗越大，能攤薄這份成本的服務商取得議價空間。",
+      "unknowns": "測試期搜尋在真實業務的失敗率與成本上界不明，高估值是否已反映過度期待也難判斷。",
       "novelty": "NEW",
-      "novelty_basis": "近 30 天情報庫未出現後量子加密或跨廠商聯合宣告相關訊號",
+      "novelty_basis": "歷史訊號談 agent 外殼、系統授權與用量配額，未出現以測試期流程搜尋解釋成本結構與估值分佈的線。",
       "source_ids": [
-        "S04",
-        "S05"
+        "S15",
+        "S04"
       ],
       "evidence_keys": [
-        "4b7a3d5c885b7ca6fe10ac262555308d1e8d9e609b70d95b7502fde1ca9a63b9",
-        "992686e9c7cda3b9c9471ad56d05d5e309bb511af2b74ea5cc0f2ec99a4ba52c"
+        "094a6372772ddabc2604070fa3398bd5ca86f026f07d2d0df6b5ba16a169f9f6",
+        "122d7921fcafc6a26101efd07127ae2894a63f347d1d0566eecbf9c059503b29"
       ],
       "sources": [
         {
-          "source_id": "S04",
-          "article_key": "4b7a3d5c885b7ca6fe10ac262555308d1e8d9e609b70d95b7502fde1ca9a63b9",
-          "title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
-          "canonical_url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
-          "source_name": "Latent Space (AI產品落地)",
-          "is_serendipity": false
+          "source_id": "S15",
+          "article_key": "094a6372772ddabc2604070fa3398bd5ca86f026f07d2d0df6b5ba16a169f9f6",
+          "title": "Agentic Geometric Perception",
+          "canonical_url": "https://arxiv.org/abs/2612.06322v1",
+          "source_name": "arXiv (跨界前沿論文)",
+          "is_serendipity": true
         },
         {
-          "source_id": "S05",
-          "article_key": "992686e9c7cda3b9c9471ad56d05d5e309bb511af2b74ea5cc0f2ec99a4ba52c",
-          "title": "Quoting Matthew Prince",
-          "canonical_url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
-          "source_name": "Simon Willison (AI實戰筆記)",
+          "source_id": "S04",
+          "article_key": "122d7921fcafc6a26101efd07127ae2894a63f347d1d0566eecbf9c059503b29",
+          "title": "[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot。",
+          "canonical_url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+          "source_name": "Latent Space (AI產品落地)",
           "is_serendipity": false
         }
       ],
-      "created_at": "2026-12-04T06:14:40+08:00",
-      "asset_potential": "金鑰管理、加密基礎設施與合規服務"
+      "created_at": "2026-12-04T19:38:15+08:00",
+      "asset_potential": "價值落在能保留中間狀態、可重試的長任務執行與推論服務層。"
     }
   ]
 }
