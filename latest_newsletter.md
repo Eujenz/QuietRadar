@@ -1,56 +1,54 @@
-> 出刊時間：2026-12-04 19:38 ｜ 本期精選：5 則
+> 出刊時間：2026-12-05 12:37 ｜ 本期精選：5 則
 
 ---
 
-# 當模型開始跑好幾個小時，瓶頸從晶片算力移到記憶體頻寬
+# 代理人開始在別人的場地裡做事，價值隨之移往場地所有者
 
-特斯拉取消原定支援全自駕的 AI4.5 車載晶片，卡在記憶體頻寬，轉而評估 AI5 與 AI6[¹](https://www.pingwest.com/w/320187)。同一週，MiniMax 發表總參數 2.74 兆、單一 token 只啟用 660 億的 M4，支援百萬 token 上下文，並適配華為 950DT 與平頭哥真武 M890 等國產晶片[²](http://www.geekpark.net/news/374873)。兩則訊息看似無關，指向同一件事：能力擴張的方式改了，成本壓力也換了位置。當運算從訓練期的一次性支出，變成每個任務都要重付的測試期支出，稀缺資源就從晶片算力移往記憶體頻寬，價值往能把長任務跑完的那一層集中。
+12月2日，OpenAI 宣佈 ChatGPT Plus 訂閱使用者可以使用 Dots 代理人，這個九月推出的產品擁有自己的虛擬電腦，並會呼叫使用者先前與 ChatGPT 的互動紀錄[¹](http://www.geekpark.net/news/374816)。隔一天，抖音開放平臺推出命令列工具 Douyin CLI，個人帳號得以接入 AI 智慧體，授權後代理人可讀取瀏覽、點讚與搜尋紀錄，也能代為發布作品[²](http://www.geekpark.net/news/374930)。同一週，一名商船上的開發者把五十個影像、音訊與 PDF 工具放進瀏覽器，檔案不上傳，模型下載一次後離線可用[³](https://offlaneai.com/)。**代理人的能力正被當成零件，決定它能做多少事的是它被放進誰的場域。**
 
-### 一顆被記憶體頻寬擋下的車載晶片
+### 帳號被接上一支命令列
 
-據 The Information 報導，特斯拉取消了原定支援全自動駕駛功能的 AI4.5 車載晶片專案，執行長馬斯克在開發過程中遇到記憶體頻寬問題後決定放棄，公司轉而評估 AI5 與 AI6 的適配方案[¹](https://www.pingwest.com/w/320187)。一款車載晶片的成敗，因此取決於資料能否在指定期間內送進運算單元，而不是運算單元本身有多少算力。
+抖音的動作比表面具體。12月3日推出的 Douyin CLI 一次開放三項能力，抖音 CLI、AI 分身 CLI 與興趣卡 CLI，把使用者的抖音帳號與 AI Agent 連線起來[²](http://www.geekpark.net/news/374930)。授權完成後，代理人可以讀取帳號的影片瀏覽、點讚、收藏、評論等互動記錄，也能取得直播觀看記錄、關注列表、搜尋歷史、個人資料與作品內容；寫入的一端同樣開放，使用者以自然語言下指令，代理人即可代為發布影片、發表評論和傳送訊息[²](http://www.geekpark.net/news/374930)。AI 分身 CLI 側重帳號營運，允許藉第三方工具調整分身人設並管理相關內容與互動，興趣卡 CLI 則以文字描述生成互動內容專案後再修改發布[²](http://www.geekpark.net/news/374930)。
 
-同一個約束在模型端換了形式出現。MiniMax 12 月 3 日發表的旗艦模型 M4 總參數達 2.74 兆，單一 token 只啟用 660 億參數，上下文長度做到百萬 token，官方稱它能在大型程式碼庫中連續數小時穩定推進複雜的工程任務，並已適配華為 950DT 與平頭哥真武 M890 等國產晶片[²](http://www.geekpark.net/news/374873)。稀疏啟用壓低了每個 token 的運算量，長上下文與長任務卻要求系統在整段工作期間保留越來越多的中間狀態。這意味著成本重心從算得快，偏向記得住與搬得動。
+這意味著代理人要完成的工作，很大一部分不是推理，而是操作一個既存的帳號，而帳號的讀寫權只由平臺發放。平臺把操作面做成命令列，維護成本落在介面本身，收益是把代理人的使用留在自己的場域，並讓互動紀錄成為代理人必須回頭索取的資料。對依附其上的代理人產品來說，能力上限由平臺開放的範圍界定，模型再強也繞不開一次授權。
 
-兩件事擺在一起，記憶體頻寬就不再是零元件規格表上的一行，而是決定產品能不能交付的條件。特斯拉即使自己設計晶片，也繞不過資料搬運的物理限制[¹](https://www.pingwest.com/w/320187)。模型往長上下文與長任務延伸，則把同樣的壓力複製到每一次推論上[²](http://www.geekpark.net/news/374873)。晶片與模型這兩端看似各自為戰，實際上被同一個物理量牽住。
+### 虛擬電腦與瀏覽器，兩種把代理人留在自己場域的做法
 
-### 被壓小 5.2 倍的那份快取
+OpenAI 走了另一條路，自己蓋場域。Dots 最早在今年九月推出，用來應對 Instinct、Meta 的 Muse 以及 Fo 等助手，12月2日開放給 ChatGPT Plus 訂閱使用者，歐洲經濟區、英國與瑞士的使用者也在名單內[¹](http://www.geekpark.net/news/374816)。Dots 擁有獨立的虛擬電腦，能藉此取得資訊並執行任務，並會呼叫使用者先前與 ChatGPT 的互動[¹](http://www.geekpark.net/news/374816)。執行環境與歷史紀錄被收進同一個訂閱關係，計價單位因此從單次呼叫變成訂閱層級裡的一項功能。
 
-壓力最先被具體化的地方是開源社群。Hacker News 上一個名為 Mallard 1.0 的專案，把 Qwen 3.8 重做成 KV 快取小 5.2 倍、效能相近的版本[³](https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B)。它動到的不是模型的知識或推理能力，而是長上下文裡最佔空間的那部分狀態。如果快取能壓到約五分之一而表現大致不變，同樣的記憶體就能支撐更長的上下文或更多並行任務。**長任務的成本曲線是可以被工程手段改寫的，而改寫的槓桿握在懂推論服務的一方手裡。**
+第三種場域由裝置本身提供。一名在商船上工作的開發者遇上船上網路過慢，做了一批在瀏覽器內執行的工具，涵蓋去背、影片字幕、語音轉文字、影片壓縮與格式轉換，共五十個；檔案不上傳，模型下載一次之後離線可用，跑在 GPU 或 CPU 上，不需要帳號，並支援各作業系統與手機[³](https://offlaneai.com/)。
 
-資本已經開始為這種能力定價。Latent Space 12 月 3 日的報導列出 Cognition 估值 780 億美元、Baseten 300 億美元，Devin 背後的公司與其一家推理服務商合計募得逾 60 億美元[⁴](https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/)。這些估值對應的不是模型權重的買賣，而是把模型跑成可交付服務的那一層。如果長任務的單位成本取決於快取與頻寬，那麼能把這兩項壓下來的服務商，就有把省下的成本留成利潤的空間。
+場域縮小之後，約束換了位置。一篇論文指出，特徵快取靠跨時間步重用擴散轉換器的中間特徵來加速，但儲存模組層特徵與其歷史狀態帶來可觀的快取記憶體負擔；LiteCa 觀察到 AdaLN 調變參數具有低秩結構，據此建立可調整秩的緊湊快取表示以配合不同記憶體預算，另以測試期修正維持生成品質，整套方法免訓練且可即插即用[⁴](https://arxiv.org/abs/2612.06318v1)。若代理人要在裝置上長期待命，快取放不放得進有限記憶體，可能比峰值算力更早決定它能不能用。
 
-### 流程本身成為搜尋的物件
+### 貨架上誰被擺在前面，由握有消費資料的人決定
 
-跨領域的研究從另一個方向印證了這個轉向。arXiv 論文 Agentic Geometric Perception 指出，既有的三維重建方法無論是前饋、最佳化還是其組合，都遵循事先設計好的推論程式，遇到意外輸入時難以修正錯誤。作者改讓 agent 在測試期以運算搜尋推論流程本身，並以現成的 coding agent 實作，從野外拍攝的影像與影片復原三維結構與運動[⁵](https://arxiv.org/abs/2612.06322v1)。
+通路那一端的經驗可以借來對照。韓國美妝龍頭 Olive Young 曾被大品牌集體斷貨、連續虧損十年，如今營收是寶雅五倍，路徑是扶植中小品牌，同時掌握貨架與消費資料，成為韓妝流行的推手[⁵](https://www.bnext.com.tw/article/93366/olive-young-k-beauty-retail-strategy)。
 
-這條路的能力來自反覆嘗試與中途檢查，而不是一次前向計算。當聰明要靠測試期的運算堆出來，成本就從一次性支出變成每個任務重付一次的支出，模型之間的差距也更難用單一分數概括。按結果計價的商業模式因此承壓，因為同一個結果背後的運算量可能相差數倍；能把快取壓小、把晶片適配做扎實的一方則受益。
+值得注意的不是它扶植了誰，而是它同時握有貨架分配權與需求訊號。品牌決定生產什麼，通路決定什麼被擺在前面、被看見。代理人這一層的結構相似，模型決定能力上限，帳號與虛擬電腦決定代理人能對誰做事、能讀到哪些紀錄[²](http://www.geekpark.net/news/374930)[¹](http://www.geekpark.net/news/374816)。**價值可能因此往握有場域與紀錄的一方集中**，而依附場域的模型與工具，位置接近被扶植的中小品牌。
 
-分工也跟著往兩端靠。一端是工程效率，Mallard 把快取縮到五分之一[³](https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B)，M4 把百萬上下文接到國產晶片上[²](http://www.geekpark.net/news/374873)。另一端是承接長任務的服務層，Cognition 與 Baseten 的估值反映的是市場對這一段的期待[⁴](https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/)。只交付權重、不參與執行與成本控制的角色，位置變得模糊。
-
-記憶體頻寬原本只是物料清單上的一行，現在成了決定長任務能否被交付的條件。特斯拉為它放棄一款晶片[¹](https://www.pingwest.com/w/320187)，開源社群為它重做一份權重[³](https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B)，資本則把估值押在能把長任務跑完的服務層[⁴](https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/)。當運算的單位從一次請求變成一整段工作，稀缺的資源也從算得更快，換成記得更久、搬得更順。
+把視角拉遠，代理人競賽的計價單位正在從模型能力移到完成工作的場域。模型被壓成可替換的零件，帳號、虛擬電腦與裝置各自收取使用自己場域的代價，一邊換來授權與紀錄，一邊換來離線與不外流的資料。這一層的競爭，比的是誰能讓更多工作在自己的邊界內完成。
 
 ---
 
 ## 今日其他值得一讀
 
-- [全家、小七掀起超商「工作大重組」。AI訂貨還不夠，為何連門市動線都要改？](https://www.bnext.com.tw/article/93367/familymart-7-eleven-ai-self-service-store-labor-restructuring) · 數位時代
-  全家與小七以自助結帳與門市動線重組因應缺工，兩家各估一年省下約百萬小時工時，是流程重寫成本的例項。
-- [谷歌推出 AI 遊戲創作實驗平臺 Pillowfort](https://www.pingwest.com/w/320244) · 品玩
-  谷歌實驗平臺 Pillowfort 基於 Gemini 4，由平臺承接重複性設定、程式與素材生成，創作者專注玩法與美術。
-- [寫給產品經理：如何用 AI 來做團隊的專案管理](https://www.woshipm.com/ai/6504981.html) · 人人都是產品經理
-  一篇實戰文指出，企業花七十餘萬建的知識庫問答，第三個月日提問量從三百來次掉到十幾次。
+- [Inside Ode with Anthropics $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly](https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/) · Latent Space (AI產品落地)
+  Anthropic 押注 15 億美元的 AI 服務公司 Ode 談挑案邏輯、小團隊與工作如何計價，補上代理人接案之後收費的一環。
+- [谷歌開源 MedGemma 2 面向健康 AI 開發者提供兩種尺寸規格](https://www.pingwest.com/w/320242) · 品玩
+  谷歌開源 MedGemma 2，以 Gemma 4 為基礎加入原生醫療工具呼叫與循證引用，並提供伺服器與終端兩種規格。
+- [Talk Python: Hello Python 3.15, now we can use 3.11](https://simonwillison.net/2026/Dec/4/talk-python/) · Simon Willison (AI實戰筆記)
+  Simon Willison 在 Talk Python 談 Datasette Lite 與 Datasette Agent，是瀏覽器內執行代理人的另一個實作參照。
 
 ---
 
-1. [特斯拉取消 AI4.5 車載晶片專案 轉向評估 AI5 與 AI6 適配方案](https://www.pingwest.com/w/320187) · 品玩
+1. [蘋果摺疊屏手機問題持續，維修零件短缺；DeepSeek 開源昇騰生產級推理程式碼；「手搓」入選年度流行語｜極客早知道](http://www.geekpark.net/news/374816) · 極客公園
 
-2. [MiniMax M4 旗艦模型釋出；DeepSeek 釋出開源 AI 風險管控檔案； ChatGPT 周活使用者超 12 億｜極客早知道](http://www.geekpark.net/news/374873) · 極客公園
+2. [傳特斯拉 FSD 在華開推，售價 6.4 萬元；特朗普再次力挺黃仁勳；抖音開放平臺上線 CLI 能力，個人賬號可接入 AI 智慧體｜極客早知道](http://www.geekpark.net/news/374930) · 極客公園
 
-3. [Show HN: Mallard 1.0 – Qwen 3.8 with 5.2x smaller KV cache, similar performance](https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B) · Hacker News (Show HN)
+3. [Show HN: AI tools that run in browser via WebGPU with no uploads](https://offlaneai.com/) · Hacker News (Show HN)
 
-4. [[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot。](https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/) · Latent Space (AI產品落地)
+4. [✨ LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318v1) · arXiv (跨界前沿論文)
 
-5. [✨ Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1) · arXiv (跨界前沿論文)
+5. [✨ 曾被大品牌集體斷貨，如今年營收抵5個寶雅。Olive Young如何逆襲成韓妝造星工廠？](https://www.bnext.com.tw/article/93366/olive-young-k-beauty-retail-strategy) · 數位時代
 
 ---

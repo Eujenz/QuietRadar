@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T12:37:09+08:00",
+  "signal_count": 2,
+  "signals": [
+    {
+      "signal_id": "SIG-20261205-001",
+      "date": "2026-12-05",
+      "title": "代理人接入的場域一分為三：平臺帳號命令列、模型公司虛擬電腦、瀏覽器本機",
+      "summary": "抖音開放平臺12月3日推出 Douyin CLI、AI 分身 CLI 與興趣卡 CLI，授權後代理人可讀取帳號互動與搜尋紀錄並代為發布內容；OpenAI 12月2日向 ChatGPT Plus 開放具獨立虛擬電腦的 Dots；另有開發者以 WebGPU 在瀏覽器內提供五十個不上傳檔案的離線工具。",
+      "why_it_matters": "代理人的可用範圍由所處場域的開放程度決定，價值向場域所有者集中，模型層被壓成可替換零件。",
+      "interpretation": "推理能力外採之後，代理人能替使用者完成實際動作的前提是被授權的操作面；誰提供操作面與歷史紀錄，誰就掌握分發與計價條件。",
+      "unknowns": "平臺開放介面的範圍與穩定性、跨場域代理人是否被容許、本機方案在記憶體與模型更新上的限制。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "11月27日訊號已指出 Personal Agent 競爭點移到系統授權與 harness；本期新增平臺官方把個人帳號操作面做成命令列、模型公司自建虛擬電腦、以及本機不上傳的第三種環境並存。",
+      "source_ids": [
+        "S01",
+        "S07",
+        "S04"
+      ],
+      "evidence_keys": [
+        "eb8e443f172f391ed541c01c0673d880f5c4fb608870a1fdbc3c1deb8ba4f900",
+        "19eebd9668b0341c32b3e3444b7893013d823df3097a3dbbdf52f724d8257b3e",
+        "582131a7fe8952fe2401a80a48417235cd87dbb103a309d7f456435ee3977580"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "eb8e443f172f391ed541c01c0673d880f5c4fb608870a1fdbc3c1deb8ba4f900",
+          "title": "傳特斯拉 FSD 在華開推，售價 6.4 萬元；特朗普再次力挺黃仁勳；抖音開放平臺上線 CLI 能力，個人賬號可接入 AI 智慧體｜極客早知道",
+          "canonical_url": "http://www.geekpark.net/news/374930",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S07",
+          "article_key": "19eebd9668b0341c32b3e3444b7893013d823df3097a3dbbdf52f724d8257b3e",
+          "title": "蘋果摺疊屏手機問題持續，維修零件短缺；DeepSeek 開源昇騰生產級推理程式碼；「手搓」入選年度流行語｜極客早知道",
+          "canonical_url": "http://www.geekpark.net/news/374816",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S04",
+          "article_key": "582131a7fe8952fe2401a80a48417235cd87dbb103a309d7f456435ee3977580",
+          "title": "Show HN: AI tools that run in browser via WebGPU with no uploads",
+          "canonical_url": "https://offlaneai.com/",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-05T12:37:09+08:00",
+      "asset_potential": "帳號操作介面、執行環境與使用紀錄所屬的平臺層"
+    },
+    {
+      "signal_id": "SIG-20261205-002",
+      "date": "2026-12-05",
+      "title": "通路掌握貨架與消費資料後成為需求分配者",
+      "summary": "韓國美妝龍頭 Olive Young 曾被大品牌集體斷貨、連虧十年，如今年營收是寶雅五倍。它透過扶植中小品牌、掌握貨架與消費資料，成為韓妝流行推手，顯示通路的控制權可以來自需求訊號與貨架分配，而非品牌力。",
+      "why_it_matters": "供給端多而可替換時，分配權落在掌握貨架與需求資料的一方；AI 產業的對應位置是帳號與使用紀錄所屬的平臺。",
+      "interpretation": "大品牌集體斷貨反而讓通路加速扶植可自主的供給，通路因此同時累積品牌組合與消費資料，流行與定價由通路引導。",
+      "unknowns": "平臺是否持續開放第三方接入、扶植策略能否維持品質、監管對帳號資料取用的態度。",
+      "novelty": "NEW",
+      "novelty_basis": "近30天訊號集中於模型定價、算力與訓練資料授權，未出現以零售通路握有貨架與消費資料為例的需求分配訊號。",
+      "source_ids": [
+        "S13"
+      ],
+      "evidence_keys": [
+        "df19ca50b46ccf42cab6e162334e49a4d670676d24b078fe4c8f4cee0452d3d7"
+      ],
+      "sources": [
+        {
+          "source_id": "S13",
+          "article_key": "df19ca50b46ccf42cab6e162334e49a4d670676d24b078fe4c8f4cee0452d3d7",
+          "title": "曾被大品牌集體斷貨，如今年營收抵5個寶雅。Olive Young如何逆襲成韓妝造星工廠？",
+          "canonical_url": "https://www.bnext.com.tw/article/93366/olive-young-k-beauty-retail-strategy",
+          "source_name": "數位時代",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2026-12-05T12:37:09+08:00",
+      "asset_potential": "需求訊號與分發位置的資料"
+    }
+  ]
+}
