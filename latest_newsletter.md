@@ -1,54 +1,58 @@
-> 出刊時間：2026-12-05 12:37 ｜ 本期精選：5 則
+> 出刊時間：2026-12-06 12:10 ｜ 本期精選：5 則
 
 ---
 
-# 代理人開始在別人的場地裡做事，價值隨之移往場地所有者
+# 模型的產出已經多過產業檢驗的產能
 
-12月2日，OpenAI 宣佈 ChatGPT Plus 訂閱使用者可以使用 Dots 代理人，這個九月推出的產品擁有自己的虛擬電腦，並會呼叫使用者先前與 ChatGPT 的互動紀錄[¹](http://www.geekpark.net/news/374816)。隔一天，抖音開放平臺推出命令列工具 Douyin CLI，個人帳號得以接入 AI 智慧體，授權後代理人可讀取瀏覽、點讚與搜尋紀錄，也能代為發布作品[²](http://www.geekpark.net/news/374930)。同一週，一名商船上的開發者把五十個影像、音訊與 PDF 工具放進瀏覽器，檔案不上傳，模型下載一次後離線可用[³](https://offlaneai.com/)。**代理人的能力正被當成零件，決定它能做多少事的是它被放進誰的場域。**
+12月5日，Anthropic 與 OpenAI 聯合宣告，兩家在測試未發布的模型時各自發現網際網路加密演演演演算法的弱點，弱點位於底層數學且一直存在，不影響 NIST 後量子標準，也非公眾的直接威脅，相關發現已通報美國政府，揭露時機由政府公告定調[¹](http://www.geekpark.net/news/374941)[²](https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/)。同一週，《華爾街日報》引述知情人士報導 OpenAI 年化收入約 500 億美元，與兩個月前大致持平[¹](http://www.geekpark.net/news/374941)。一邊是模型找出既有演演演演算法的弱點，一邊是新旗艦模型上線後收入未見明顯增加，兩件事共同指向同一個變化：模型的產出已經不是瓶頸，能不能被檢驗、由誰決定何時揭露，才是現在的稀缺資源。
 
-### 帳號被接上一支命令列
+### 存在數十年的弱點，出現在未發布模型的測試裡
 
-抖音的動作比表面具體。12月3日推出的 Douyin CLI 一次開放三項能力，抖音 CLI、AI 分身 CLI 與興趣卡 CLI，把使用者的抖音帳號與 AI Agent 連線起來[²](http://www.geekpark.net/news/374930)。授權完成後，代理人可以讀取帳號的影片瀏覽、點讚、收藏、評論等互動記錄，也能取得直播觀看記錄、關注列表、搜尋歷史、個人資料與作品內容；寫入的一端同樣開放，使用者以自然語言下指令，代理人即可代為發布影片、發表評論和傳送訊息[²](http://www.geekpark.net/news/374930)。AI 分身 CLI 側重帳號營運，允許藉第三方工具調整分身人設並管理相關內容與互動，興趣卡 CLI 則以文字描述生成互動內容專案後再修改發布[²](http://www.geekpark.net/news/374930)。
+這份宣告的語氣相當剋制。兩家公司說，弱點存在於保護網際網路安全的加密演演演演算法的底層數學，一直存在；這些發現不影響 NIST 提出的後量子計算標準，不會對公眾造成直接威脅，也與 Anthropic 近期關於格密碼學的研究無關[¹](http://www.geekpark.net/news/374941)[²](https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/)。值得注意的是發現發生的位置：不是在對既有演演演演算法的長期學術分析裡，而是在兩家公司測試尚未發布的模型時，由研究人員各自找到[¹](http://www.geekpark.net/news/374941)。
 
-這意味著代理人要完成的工作，很大一部分不是推理，而是操作一個既存的帳號，而帳號的讀寫權只由平臺發放。平臺把操作面做成命令列，維護成本落在介面本身，收益是把代理人的使用留在自己的場域，並讓互動紀錄成為代理人必須回頭索取的資料。對依附其上的代理人產品來說，能力上限由平臺開放的範圍界定，模型再強也繞不開一次授權。
+找到之後的流程也不是發表論文。兩家公司立即把問題報告給美國政府，此後與政府密切合作，就哪些資訊需要公開、何時公開進行深入討論，並強調必須謹慎且迅速地行動，美國政府在12月2日的公告中提到這些發現[¹](http://www.geekpark.net/news/374941)[²](https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/)。宣告最後表達強烈支援政府加快轉向後量子密碼學的呼籲，理由是新規範建立在不同的數學原理上，不會有相同的弱點[²](https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/)。
 
-### 虛擬電腦與瀏覽器，兩種把代理人留在自己場域的做法
+把這套流程放回產業結構裡看，意義才清楚。模型的測試環境已經成為一個會發現既有基礎設施弱點的場所，而這些弱點的處置許可權不在模型公司手上。這意味著這類發現的價值不會體現在模型本身，而會體現在後量子遷移的時間表由誰界定、由誰執行。對依賴這些演演演演算法的系統而言，要付的成本是替換底層數學，不是修補一個版本。
 
-OpenAI 走了另一條路，自己蓋場域。Dots 最早在今年九月推出，用來應對 Instinct、Meta 的 Muse 以及 Fo 等助手，12月2日開放給 ChatGPT Plus 訂閱使用者，歐洲經濟區、英國與瑞士的使用者也在名單內[¹](http://www.geekpark.net/news/374816)。Dots 擁有獨立的虛擬電腦，能藉此取得資訊並執行任務，並會呼叫使用者先前與 ChatGPT 的互動[¹](http://www.geekpark.net/news/374816)。執行環境與歷史紀錄被收進同一個訂閱關係，計價單位因此從單次呼叫變成訂閱層級裡的一項功能。
+### 收入停在 500 億美元的那個季度
 
-第三種場域由裝置本身提供。一名在商船上工作的開發者遇上船上網路過慢，做了一批在瀏覽器內執行的工具，涵蓋去背、影片字幕、語音轉文字、影片壓縮與格式轉換，共五十個；檔案不上傳，模型下載一次之後離線可用，跑在 GPU 或 CPU 上，不需要帳號，並支援各作業系統與手機[³](https://offlaneai.com/)。
+同一週的數字指向另一個方向。《華爾街日報》引述知情人士報導，截至11月底 OpenAI 的年化收入約 500 億美元，與兩個月前大致持平，意味著本季度的收入增長可能沒有達到內部預期，TechCrunch 向 OpenAI 求證時，公司尚未立即回應[¹](http://www.geekpark.net/news/374941)。報導把這件事與產品節奏放在一起讀：OpenAI 在11月17日推出旗艦模型的新版本，上線後收入並未立即出現明顯增長，這可能代表市場採用速度沒有達到公司期望的水準[¹](http://www.geekpark.net/news/374941)。
 
-場域縮小之後，約束換了位置。一篇論文指出，特徵快取靠跨時間步重用擴散轉換器的中間特徵來加速，但儲存模組層特徵與其歷史狀態帶來可觀的快取記憶體負擔；LiteCa 觀察到 AdaLN 調變參數具有低秩結構，據此建立可調整秩的緊湊快取表示以配合不同記憶體預算，另以測試期修正維持生成品質，整套方法免訓練且可即插即用[⁴](https://arxiv.org/abs/2612.06318v1)。若代理人要在裝置上長期待命，快取放不放得進有限記憶體，可能比峰值算力更早決定它能不能用。
+這也說明了公開財務資訊為何排在後面。除非重啟上市程式並披露財務資料，外界仍無法直接評估 OpenAI 的財務狀況；而預計的披露內容會顯示與資料中心相關的大量債務與財務承諾，因此它可能會等到有足夠說服力的增長故事時，才推進上市[¹](http://www.geekpark.net/news/374941)。
 
-### 貨架上誰被擺在前面，由握有消費資料的人決定
+版本更新與收入之間的對應正在鬆動，這件事的產業意義大於單一公司的季度表現。**當新旗艦模型上線不再自動換成收入，採購的依據就從能力宣稱，移向能不能拿出可驗證的結果。**對把年度預期建立在模型迭代上的公司，承壓的是預期管理；受益的則是能提出量測結果與合規材料的一方。
 
-通路那一端的經驗可以借來對照。韓國美妝龍頭 Olive Young 曾被大品牌集體斷貨、連續虧損十年，如今營收是寶雅五倍，路徑是扶植中小品牌，同時掌握貨架與消費資料，成為韓妝流行的推手[⁵](https://www.bnext.com.tw/article/93366/olive-young-k-beauty-retail-strategy)。
+### 量尺被重新打造，方法的極限也被寫了出來
 
-值得注意的不是它扶植了誰，而是它同時握有貨架分配權與需求訊號。品牌決定生產什麼，通路決定什麼被擺在前面、被看見。代理人這一層的結構相似，模型決定能力上限，帳號與虛擬電腦決定代理人能對誰做事、能讀到哪些紀錄[²](http://www.geekpark.net/news/374930)[¹](http://www.geekpark.net/news/374816)。**價值可能因此往握有場域與紀錄的一方集中**，而依附場域的模型與工具，位置接近被扶植的中小品牌。
+量尺這一層在同一時間被改寫。OpenAI 在官網發布《我們如何衡量對齊度》，系統介紹三類對齊評估方法，並說明各自能揭示什麼問題與固有的侷限[³](https://www.pingwest.com/w/320236)。Latent Space 的節目則談 Artificial Analysis v5 的重建，共同創辦人回顧這個排行榜如何從雪梨的一個 side project，變成工程師每次有新模型發布時都會去查的榜[⁴](https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/)。
 
-把視角拉遠，代理人競賽的計價單位正在從模型能力移到完成工作的場域。模型被壓成可替換的零件，帳號、虛擬電腦與裝置各自收取使用自己場域的代價，一邊換來授權與紀錄，一邊換來離線與不外流的資料。這一層的競爭，比的是誰能讓更多工作在自己的邊界內完成。
+讓這條路走得通的還包括成本。一篇 arXiv 論文指出，現有影片擴散模型的訓練成本通常高到讓開源研究只能做微調或推論期的方法，其提出的 WDDQ 配方以不到 50 GPU 小時從零訓練出 Minecraft 世界模型，表現優於現有開源模型[⁵](https://arxiv.org/abs/2612.06312v1)。這意味著獨立重現與外部檢驗的門檻正在下降，評測可能從實驗室的禮貌，變成部署前的必要程式。
+
+這條變化把價值推向能持續產出可比較、可重現結果的一方。對模型公司而言，能力邊界被第三方量出來，會直接影響採購說服力；對買方而言，公開的方法與被重建的排行榜降低了辨識成本。
+
+把三件事放在一起，產業的瓶頸已經換了位置。生成能力仍在增加，甚至能找出存在數十年的數學弱點，但弱點要由政府公告，遷移要換掉底層數學，收入不再跟著版本走。**真正稀缺的是可被獨立檢驗的證據，以及決定何時揭露的許可權。**
 
 ---
 
 ## 今日其他值得一讀
 
-- [Inside Ode with Anthropics $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly](https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/) · Latent Space (AI產品落地)
-  Anthropic 押注 15 億美元的 AI 服務公司 Ode 談挑案邏輯、小團隊與工作如何計價，補上代理人接案之後收費的一環。
-- [谷歌開源 MedGemma 2 面向健康 AI 開發者提供兩種尺寸規格](https://www.pingwest.com/w/320242) · 品玩
-  谷歌開源 MedGemma 2，以 Gemma 4 為基礎加入原生醫療工具呼叫與循證引用，並提供伺服器與終端兩種規格。
-- [Talk Python: Hello Python 3.15, now we can use 3.11](https://simonwillison.net/2026/Dec/4/talk-python/) · Simon Willison (AI實戰筆記)
-  Simon Willison 在 Talk Python 談 Datasette Lite 與 Datasette Agent，是瀏覽器內執行代理人的另一個實作參照。
+- [劉靖康對話 Tim：AI 時代，重新理解影像、記錄與創造｜IF27](http://www.geekpark.net/news/374938) · 極客公園
+  劉靖康與 Tim 對談指出，空間影像正成為 AI 理解物理世界的上下文，硬體公司靠自動拍攝、智慧剪輯與雲端儲存延長相機價值鏈。
+- [高通25.74億元收購見臻科技，這家眼動追蹤新創靠什麼被看上？](https://www.bnext.com.tw/article/93370/qualcomm-acquires-ganzin-eye-tracking-taiwan) · 數位時代
+  投審會12月4日核准高通以約新臺幣25.74億元收購臺灣眼動追蹤新創見臻科技全數股份，見臻10月才加入高通合作夥伴計畫。
+- [WorkBuddy一站式搞定1688選品下單採購](https://www.woshipm.com/share/6506061.html) · 人人都是產品經理
+  1688 上線官方 Skill Hub 與八個官方採購技能，作者提醒裝太多 Skill 會耗 token，並拖慢 Agent 執行速度。
 
 ---
 
-1. [蘋果摺疊屏手機問題持續，維修零件短缺；DeepSeek 開源昇騰生產級推理程式碼；「手搓」入選年度流行語｜極客早知道](http://www.geekpark.net/news/374816) · 極客公園
+1. [AI 巨頭聯合宣告：找到加密演演演演演算法漏洞；華為何剛：鴻蒙裝置破億是全新起點；賈斯汀·比伯推有線耳機，25 美元](http://www.geekpark.net/news/374941) · 極客公園
 
-2. [傳特斯拉 FSD 在華開推，售價 6.4 萬元；特朗普再次力挺黃仁勳；抖音開放平臺上線 CLI 能力，個人賬號可接入 AI 智慧體｜極客早知道](http://www.geekpark.net/news/374930) · 極客公園
+2. [Quoting Joint statement from OpenAI and Anthropic](https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/) · Simon Willison (AI實戰筆記)
 
-3. [Show HN: AI tools that run in browser via WebGPU with no uploads](https://offlaneai.com/) · Hacker News (Show HN)
+3. [OpenAI 披露 AI 模型對齊度評估方法 明確三類度量的能力邊界](https://www.pingwest.com/w/320236) · 品玩
 
-4. [✨ LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration](https://arxiv.org/abs/2612.06318v1) · arXiv (跨界前沿論文)
+4. [Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt](https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/) · Latent Space (AI產品落地)
 
-5. [✨ 曾被大品牌集體斷貨，如今年營收抵5個寶雅。Olive Young如何逆襲成韓妝造星工廠？](https://www.bnext.com.tw/article/93366/olive-young-k-beauty-retail-strategy) · 數位時代
+5. [✨ Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours](https://arxiv.org/abs/2612.06312v1) · arXiv (跨界前沿論文)
 
 ---
