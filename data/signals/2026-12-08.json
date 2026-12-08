@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T16:32:37+08:00",
+  "signal_count": 3,
+  "signals": [
+    {
+      "signal_id": "SIG-20261208-001",
+      "date": "2026-12-08",
+      "title": "巨頭聯盟定案智慧體互通協定，協定層基礎設施化",
+      "summary": "輝達、微軟、OpenAI、Notion 發布公開信承諾支援「可互通情境」標準，讓指令、技能、知識庫跨智慧體共用，非成員亦可透過 API 相容。",
+      "why_it_matters": "協定層標準化降低智慧體遷移成本至近零，框架層防禦性價值消失，巨頭搶佔協定製定權而非模型差異化。",
+      "interpretation": "OpenAI 同時身為模型商與聯盟發起人，顯示接受模型可替換現實，轉向鎖定互通層話語權；微軟內化為企業級預設；輝達繫結晶片優勢。",
+      "unknowns": "開源社群是否會推出競爭協定；企業級部署的合規審計要求能否被標準協定覆蓋。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史情報庫中無此協定聯盟正式成形之記錄；SIG-20261207-002 僅提及蘋果內部討論智慧體商店，架構不同。",
+      "source_ids": [
+        "S01",
+        "S14"
+      ],
+      "evidence_keys": [
+        "37f4dc34848f1e1cd85b6f072b6c0fd59a7cda0286235603970b739a4f87825f",
+        "960078b4a0aa9e2298dffb38e3d5e47825e586782e57efe78236f5f677649ce6"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "37f4dc34848f1e1cd85b6f072b6c0fd59a7cda0286235603970b739a4f87825f",
+          "title": "SpaceX 特斯拉合併終止，股價下跌；輝達微軟 OpenAI 建智慧體互通聯盟；漫威：「復聯 5」未用 AI｜極客早知道",
+          "canonical_url": "http://www.geekpark.net/news/375031",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S14",
+          "article_key": "960078b4a0aa9e2298dffb38e3d5e47825e586782e57efe78236f5f677649ce6",
+          "title": "換AI工具不必從頭教起。輝達、OpenAI、微軟與Notion聯手推「可互通情境」標準",
+          "canonical_url": "https://www.bnext.com.tw/article/93400/nvidia-openai-microsoft-notion-interoperable-context",
+          "source_name": "數位時代",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2026-12-08T16:32:37+08:00",
+      "asset_potential": "協定標準本身成為公共設施，價值轉移至協定之上的應用層與資料層。"
+    },
+    {
+      "signal_id": "SIG-20261208-002",
+      "date": "2026-12-08",
+      "title": "開源旗艦模型 MiniMax M4 以 2.7T 參數觸及前沿水準",
+      "summary": "MiniMax 釋出 2.74 兆總參數 M4 開源模型，實測能完成前端視覺程式設計、複雜動畫生成、全棧創意工程等從 0 到 1 任務，編輯部判定可與 GPT-6.2、Claude fable5.2 同桌。",
+      "why_it_matters": "開源模型在複雜工程落地能力達到可用門檻，智力層進一步商品化，企業付費邏輯從「買更聰明模型」轉向「嵌入業務流、取得專屬資料」。",
+      "interpretation": "參數規模與架構創新（如長上下文、KV 快取最佳化）讓開源模型跨越工程可用臨界點，倒逼閉源模型商轉型服務商。",
+      "unknowns": "商業化部署的推理成本與穩定性；長尾知識與安全對齊在開源版本的表現。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "SIG-20261204-003 已記錄 MiniMax M4 參數規模與記憶體頻寬瓶頸，本期為實測落地能力的新證據。",
+      "source_ids": [
+        "S07"
+      ],
+      "evidence_keys": [
+        "4cea5968147f41192442382d0c82ac88e4d53c3dad6a1be1ccbce7c6e21edd26"
+      ],
+      "sources": [
+        {
+          "source_id": "S07",
+          "article_key": "4cea5968147f41192442382d0c82ac88e4d53c3dad6a1be1ccbce7c6e21edd26",
+          "title": "2.7T 參數，不被高效能 HBM 卡脖子，MiniMax M4 重新整理開源模型新紀錄了",
+          "canonical_url": "http://www.geekpark.net/news/375030",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-08T16:32:37+08:00",
+      "asset_potential": "開源權重模型本身；基於其微調的垂直領域介面卡與部署服務。"
+    },
+    {
+      "signal_id": "SIG-20261208-003",
+      "date": "2026-12-08",
+      "title": "智慧體滲透真實業務流：外送代下單與 B2B 商機挽回",
+      "summary": "DoorDash 攜手 Instinct 讓智慧體在平臺直接代下單；研華雙智慧體讀懂對話、辨識商機、依規則派單，從未處理紀錄挽回 46% 潛在商機。",
+      "why_it_matters": "智慧體從「生成內容」進入「執產業務動作」，價值錨定在系統寫入許可權與專屬資料存取，而非對話能力本身。",
+      "interpretation": "協定標準化讓智慧體可攜帶、模型商品化讓智力可平替，最後防線是「能否在合規下動刀執行」與「能否拿到別人拿不到的資料」。",
+      "unknowns": "責任歸屬與合規框架在跨系統執行時的成熟度；長尾異常處理的自動化覆蓋率。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "SIG-20261205-001 記錄代理人接入場域三分法；SIG-20261207-001 記錄 AI 同事納入人事體系；本期為具體量化成果（46% 挽回）與消費端落地新案例。",
+      "source_ids": [
+        "S02",
+        "S13"
+      ],
+      "evidence_keys": [
+        "a3c59784eaef610ec560671a42cdf8a2219de4dc21fb1d85ac5adeeb036ab449",
+        "8e855a04734bd6838af4988a443b93585ab6c9503b4d14d7afbb175e231c1714"
+      ],
+      "sources": [
+        {
+          "source_id": "S02",
+          "article_key": "a3c59784eaef610ec560671a42cdf8a2219de4dc21fb1d85ac5adeeb036ab449",
+          "title": "DoorDash 與 Instinct 合作 推出 AI 智慧體代下單服務",
+          "canonical_url": "https://www.pingwest.com/w/320355",
+          "source_name": "品玩",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S13",
+          "article_key": "8e855a04734bd6838af4988a443b93585ab6c9503b4d14d7afbb175e231c1714",
+          "title": "花 2 年打通 10 大系統。研華用雙 AI 代理助攻業務陌生開發，救回 46% 潛在商機",
+          "canonical_url": "https://www.managertoday.com.tw/articles/view/73547",
+          "source_name": "經理人月刊",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2026-12-08T16:32:37+08:00",
+      "asset_potential": "垂直領域工作流整合能力；擁有獨家資料與執行場域的平臺方抽成模式。"
+    }
+  ]
+}
