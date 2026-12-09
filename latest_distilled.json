@@ -1,248 +1,200 @@
 {
-  "date": "2026-12-08",
-  "generated_at": "2026-12-08T16:32:37+08:00",
-  "overview": "# 當智慧體互通協定定案，開源模型把智力層徹底商品化\n\n本週有四則訊息放在一起看，輪廓分明：輝達、微軟、OpenAI 與 Notion 聯手推出「可互通情境」標準，承諾讓指令、技能與知識庫跨智慧體共用[¹](https://www.bnext.com.tw/article/93400/nvidia-openai-microsoft-notion-interoperable-context)；MiniMax 釋出 2.74 兆總參數的 M4 開源模型，實測已能完成從零到一的複雜創意工程[²](http://www.geekpark.net/news/375030)；DoorDash 攜手 Instinct 讓智慧體直接在外送平臺代下單[³](https://www.pingwest.com/w/320355)；研華以雙智慧體讀懂對話、辨識商機，從未處理紀錄中挽回 46% 潛在商機[⁴](https://www.managertoday.com.tw/articles/view/73547)。這四則材料共同指向同一個結構性變化：**協定層由巨頭鎖定、智力層被開源壓平，產業的利潤池正加速向「最後一哩的工作流執行與專屬資料」收攏**。\n\n### 當巨頭為智慧體立下通用協定\n\n輝達、微軟、OpenAI 與 Notion 發布的公開信，不只是又一個產業聯盟。它們承諾擴大支援「可互通情境」標準，讓指令、技能與知識庫能跨智慧體共用，降低換工具的重教成本[¹](https://www.bnext.com.tw/article/93400/nvidia-openai-microsoft-notion-interoperable-context)。極客公園同期報導確認，聯盟成員包含效率軟體新創 Notion，且即使不加入聯盟的廠商，也可透過 API 提升相容性[⁵](http://www.geekpark.net/news/375031)。這類似於當年 HTTP 統一網頁傳輸、MCP 統一工具呼叫：當智慧體成為主要介面，協定層的標準化就成為基礎設施。一旦協定定案，智慧體框架本身的防禦性價值大幅下降，開發者不再被繫結在單一平臺的提示詞工程與記憶格式裡，遷移成本趨近零。\n\n這對模型公司意味著什麼？OpenAI 同時身為模型供應商與聯盟發起人，顯示它已接受「模型能力可被替換」的現實，轉而搶佔協定製定權。微軟則透過 Copilot 生態系，把協定內化為企業級部署的預設選項。輝達提供底層算力與 Nemotron 模型，確保協定跑在自家晶片上最順手。三方各取所需，共同把「互通性」變成公共設施，而非差異化賣點。\n\n### 2.7 兆參數的開源旗艦，把智力層推向地板價\n\n同週，MiniMax M4 以 2.74 兆總參數、單 token 啟用 6 兆級規模，直接在開源社群炸場[²](http://www.geekpark.net/news/375030)。極客公園實測給出三套難度遞增的全棧專案：從鹹鴨蛋騎車的複雜動畫生成、到前端視覺程式設計、再到完整的創意工程落地。M4 不僅能產出可執行程式碼，還能處理建模、渲染、物理規律、互動、音效、效能最佳化等多環節串聯。編輯部評價：至少在前端、視覺程式設計方向，有很大機率衝擊國模 SOTA，甚至能與 GPT-6.2 Astra、Claude fable5.2 坐一桌。\n\n這不是單一基準測試的突破，而是開源模型在「從 0 到 1 的複雜創意工程」上達到可用門檻。當 2.7T 參數的開放權重模型能在消費級硬體上跑出接近頂尖閉源模型的表現，智力層的定價權進一步被壓縮。企業不再需要為了「更聰明的模型」支付高額 API 費，而是把預算轉向：如何把模型能力嵌入自家業務流、如何取得專屬資料訓練專用介面卡、如何在合規前提下讓智慧體真正動刀。\n\n### 價值累積在「最後一哩的執行與資料」\n\nDoorDash 與 Instinct 的合作，讓智慧體直接在外送平臺完成下單[³](https://www.pingwest.com/w/320355)；研華花兩年打通 10 大系統，雙智慧體一個讀懂對話辨識商機、一個依規則交給業務跟進，從未處理紀錄中挽回 46% 潛在商機[⁴](https://www.managertoday.com.tw/articles/view/73547)。這兩個案例一個面向消費端、一個面向 B2B 銷售，共同特徵是：**智慧體不再停留在「回答問題」或「生成內容」，而是拿到系統許可權、讀取專屬資料、在真實業務流程中落筆執行**。\n\n反面教材同週出現：豆包擁有 4.19 億月活、1.81 億日活，卻在演唱會票務上碰壁——「AI 可以買票，但 AI 變不出門票」[⁶](https://www.woshipm.com/ai/6507123.html)。流量再大，若拿不到熱門票源（專屬供給資料），使用者最終仍迴流大麥、貓眼。這精確印證了同一個邏輯：協定標準化讓智慧體可攜帶、模型開源讓智力可平替，剩下的護城河只有**能否在特定場域拿到獨家資料、能否寫入核心業務系統、能否承擔執行後果的責任**。\n\n這輪產業重組的輪廓已經清晰。協定層由巨頭聯盟定案，成為像 HTTP 一樣的公共設施；模型層被開源旗艦壓向地板價，智力成為可替換的大宗商品；利潤池收攏到「工作流執行權」與「專屬資料存取權」的交叉點。誰掌握業務系統的寫入許可權、誰擁有無法被公開抓取的領域資料、誰能讓智慧體在合規框架下真正動刀，誰就握住了下一階段的定價權。這不再是模型公司的遊戲，而是系統整合商、垂直領域資料持有者、以及擁有執行場域的平臺方的遊戲。",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T15:51:45+08:00",
+  "overview": "# 開源模型把智力層打平，價值捕獲卻卡在 Harness 與垂直場景裡\n\n上週極客公園創新大會指出：移動網際網路時代「連線」成為常數，創業者只需在業務維度切入，三年內湧現一批平臺級公司；AI 普及已達 20 億人，智力擴散極快，但「價值創造的擴散」遲遲未展開[¹](http://www.geekpark.net/news/375115)。同週 MiniMax Code 開源，同樣高難度任務下與 Claude Code 得分打平、Token 消耗少 57%，且換 Harness 影響接近換模型[²](https://www.woshipm.com/ai/6507688.html)；AI 員工公司 viktor.com 以 20 億美元估值融資 1 億美元[³](https://www.pingwest.com/w/320408)；Apify 執行長更直指代理商務雛形：代理人的第一筆消費可能是 API 呼叫[⁴](https://latent.space/p/apify/)。這幾則訊號拼湊出同一張圖：開源模型正把基礎智力層徹底商品化，定價權與利潤池卻沒有隨之分散，反而向上遊的 Harness 層、垂直應用層、以及代理商務的授權與結算層收斂。\n\n### 開源旗艦把基準線拉高，Harness 成為關鍵變數\n\nMiniMax Code 的 53 頁技術報告給出硬證據：在同一套高難度綜合任務、同一套系統提示詞下，MiniMax Code 與 Claude Code 得分幾乎重疊，但前者 Token 成本降 57%，換工具導致的快取未命中降 95% 以上[²](https://www.woshipm.com/ai/6507688.html)。更關鍵的是控制變數實驗：將 M4 裝進 8 款主流程式設計 Harness 跑同一批任務，大家得分貼在一起，Token 消耗卻相差 2.8 倍。這印證了「Agent = Model + Harness」的判斷——模型能力已非稀缺變數，Harness 對上下文排程、多工協同、工作流累積的最佳化，才是決定交付效率的關鍵。開源模型免費可商用、可微調、可自部署，進一步壓低了智力層的邊際成本，迫使競爭焦點從「誰的模型更聰明」轉向「誰的 Harness 更省 Token、更少切換、更能把跑通流程變成可複用工具」。\n\n### 價值創造的擴散為何遲遲不來\n\n極客公園的回顧給出結構性解釋：移動網際網路完成技術躍遷後，「連線」成為確定常數，創業者只需在業務維度選一個變數，短短三年（2010-2013）就集中誕生了今日仍在使用的平臺級應用[¹](http://www.geekpark.net/news/375115)。AI 這波不同：智力雖已擴散至 20 億人，但模型能力還在高速演進、推理成本仍在指數級下降、Harness 形態未定型、代理商務協議剛起步。沒有穩定的底層常數，創業者無法像當年做美團、做微信那樣，在確定的基礎設施上專注打磨單一業務變數。價值反而集中在能夠整合模型、Harness、工具鏈、垂直知識庫、合規授權的少數玩家手中——viktor.com 以 AI 員工切入企業級服務、估值 20 億美元，正是賭注押在「垂直場景整合能力」而非模型本身[³](https://www.pingwest.com/w/320408)。\n\n### 代理商務層的雛形：第一筆消費是 API 呼叫\n\n當代理人開始在真實業務流程中行動，交易物件不再是人類訂閱，而是另一個代理人提供的 API。Apify 執行長描述的場景是：代理人想要 Luma 上的活動列表，它發現一個按結果收費的爬蟲 API，問題來了——在不知道會回傳幾筆結果前，該給代理人多少預算？[⁴](https://latent.space/p/apify/) 這暴露了代理商務的核心缺口：計量、授權、結算、信任機制尚未標準化。誰能在這一層建立通用協議、把「按有效行動付費」變成可計費、可審計的標準流程，誰就能像當年支付閘道器之於電商，成為新利潤池的收稅者。這也呼應了 MiniMax Code 把 Leverage Efficiency（把跑通工作流累積為工具和外掛、持續複用）列為三大效率之一：Harness 的盡頭，是可被代理人發現、呼叫、結算的標準化工具介面。\n\n開源模型把智力層打平了，但價值捕獲的重心並未隨之分散。它正順著 Harness、垂直整合、代理商務協議這三條路徑，向上遊、向場景端、向交易層收斂。移動網際網路的經驗提醒我們：只有當底層基礎設施真正變成「確定常數」，價值創造的擴散才會在短視窗期內爆發。目前 AI 的常數還在移動——模型還在換代、推理成本還在跳水、Harness 還在重寫、代理協議還在談判。在那一天到來前，能把不確定性包裝成可交付、可計費、可複用產品的整合者，將繼續握著定價權。",
   "citation_sources": [
     {
       "citation_number": 1,
-      "source_id": "S14",
-      "article_key": "960078b4a0aa9e2298dffb38e3d5e47825e586782e57efe78236f5f677649ce6",
-      "title": "換AI工具不必從頭教起。輝達、OpenAI、微軟與Notion聯手推「可互通情境」標準",
-      "original_url": "https://www.bnext.com.tw/article/93400/nvidia-openai-microsoft-notion-interoperable-context",
-      "source_name": "數位時代",
-      "is_serendipity": true
-    },
-    {
-      "citation_number": 2,
-      "source_id": "S07",
-      "article_key": "4cea5968147f41192442382d0c82ac88e4d53c3dad6a1be1ccbce7c6e21edd26",
-      "title": "2.7T 參數，不被高效能 HBM 卡脖子，MiniMax M4 重新整理開源模型新紀錄了",
-      "original_url": "http://www.geekpark.net/news/375030",
+      "source_id": "S01",
+      "article_key": "57ea8d143ad58a94b1696ebfd3a870768a8b5705ba4573c4b4e518a7f2d44786",
+      "title": "不是「用 AI 改造一切」，而是「為 AI 改造一切」",
+      "original_url": "http://www.geekpark.net/news/375115",
       "source_name": "極客公園",
       "is_serendipity": false
     },
     {
+      "citation_number": 2,
+      "source_id": "S12",
+      "article_key": "c8e4ffc54cd9aba2fb1ade207249673e097b3cb995d90f540d4f603392e6d02b",
+      "title": "MiniMax Code 今日開源：省 57% token、不繫結模型… 附技術報告解讀",
+      "original_url": "https://www.woshipm.com/ai/6507688.html",
+      "source_name": "人人都是產品經理",
+      "is_serendipity": true
+    },
+    {
       "citation_number": 3,
       "source_id": "S02",
-      "article_key": "a3c59784eaef610ec560671a42cdf8a2219de4dc21fb1d85ac5adeeb036ab449",
-      "title": "DoorDash 與 Instinct 合作 推出 AI 智慧體代下單服務",
-      "original_url": "https://www.pingwest.com/w/320355",
+      "article_key": "b50655fec675d64e5259df04b3c3995cb245abfc74e9015110cf875297675f2a",
+      "title": "AI 員工公司 viktor.com 獲 1 億美元融資 估值達 20 億美元",
+      "original_url": "https://www.pingwest.com/w/320408",
       "source_name": "品玩",
       "is_serendipity": false
     },
     {
       "citation_number": 4,
-      "source_id": "S13",
-      "article_key": "8e855a04734bd6838af4988a443b93585ab6c9503b4d14d7afbb175e231c1714",
-      "title": "花 2 年打通 10 大系統。研華用雙 AI 代理助攻業務陌生開發，救回 46% 潛在商機",
-      "original_url": "https://www.managertoday.com.tw/articles/view/73547",
-      "source_name": "經理人月刊",
-      "is_serendipity": true
-    },
-    {
-      "citation_number": 5,
-      "source_id": "S01",
-      "article_key": "37f4dc34848f1e1cd85b6f072b6c0fd59a7cda0286235603970b739a4f87825f",
-      "title": "SpaceX 特斯拉合併終止，股價下跌；輝達微軟 OpenAI 建智慧體互通聯盟；漫威：「復聯 5」未用 AI｜極客早知道",
-      "original_url": "http://www.geekpark.net/news/375031",
-      "source_name": "極客公園",
+      "source_id": "S11",
+      "article_key": "003348b4252f07e93c1b72d4bb4ac0fd1438fba718f2613ba42717b1ed1c3329",
+      "title": "The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+      "original_url": "https://latent.space/p/apify/",
+      "source_name": "Latent Space (AI產品落地)",
       "is_serendipity": false
-    },
-    {
-      "citation_number": 6,
-      "source_id": "S12",
-      "article_key": "75b72198328945c5139fc80df4d3be90ff5169d6e720835378f5487f72e5d32c",
-      "title": "豆包，又找到了一條賺錢路子？",
-      "original_url": "https://www.woshipm.com/ai/6507123.html",
-      "source_name": "人人都是產品經理",
-      "is_serendipity": true
     }
   ],
   "items": [
     {
       "citation_number": 1,
-      "source_id": "S14",
-      "article_key": "960078b4a0aa9e2298dffb38e3d5e47825e586782e57efe78236f5f677649ce6",
-      "title": "換AI工具不必從頭教起。輝達、OpenAI、微軟與Notion聯手推「可互通情境」標準",
-      "original_url": "https://www.bnext.com.tw/article/93400/nvidia-openai-microsoft-notion-interoperable-context",
-      "source_name": "數位時代",
-      "is_serendipity": true
-    },
-    {
-      "citation_number": 2,
-      "source_id": "S07",
-      "article_key": "4cea5968147f41192442382d0c82ac88e4d53c3dad6a1be1ccbce7c6e21edd26",
-      "title": "2.7T 參數，不被高效能 HBM 卡脖子，MiniMax M4 重新整理開源模型新紀錄了",
-      "original_url": "http://www.geekpark.net/news/375030",
+      "source_id": "S01",
+      "article_key": "57ea8d143ad58a94b1696ebfd3a870768a8b5705ba4573c4b4e518a7f2d44786",
+      "title": "不是「用 AI 改造一切」，而是「為 AI 改造一切」",
+      "original_url": "http://www.geekpark.net/news/375115",
       "source_name": "極客公園",
       "is_serendipity": false
     },
     {
+      "citation_number": 2,
+      "source_id": "S12",
+      "article_key": "c8e4ffc54cd9aba2fb1ade207249673e097b3cb995d90f540d4f603392e6d02b",
+      "title": "MiniMax Code 今日開源：省 57% token、不繫結模型… 附技術報告解讀",
+      "original_url": "https://www.woshipm.com/ai/6507688.html",
+      "source_name": "人人都是產品經理",
+      "is_serendipity": true
+    },
+    {
       "citation_number": 3,
       "source_id": "S02",
-      "article_key": "a3c59784eaef610ec560671a42cdf8a2219de4dc21fb1d85ac5adeeb036ab449",
-      "title": "DoorDash 與 Instinct 合作 推出 AI 智慧體代下單服務",
-      "original_url": "https://www.pingwest.com/w/320355",
+      "article_key": "b50655fec675d64e5259df04b3c3995cb245abfc74e9015110cf875297675f2a",
+      "title": "AI 員工公司 viktor.com 獲 1 億美元融資 估值達 20 億美元",
+      "original_url": "https://www.pingwest.com/w/320408",
       "source_name": "品玩",
       "is_serendipity": false
     },
     {
       "citation_number": 4,
-      "source_id": "S13",
-      "article_key": "8e855a04734bd6838af4988a443b93585ab6c9503b4d14d7afbb175e231c1714",
-      "title": "花 2 年打通 10 大系統。研華用雙 AI 代理助攻業務陌生開發，救回 46% 潛在商機",
-      "original_url": "https://www.managertoday.com.tw/articles/view/73547",
-      "source_name": "經理人月刊",
-      "is_serendipity": true
-    },
-    {
-      "citation_number": 5,
-      "source_id": "S01",
-      "article_key": "37f4dc34848f1e1cd85b6f072b6c0fd59a7cda0286235603970b739a4f87825f",
-      "title": "SpaceX 特斯拉合併終止，股價下跌；輝達微軟 OpenAI 建智慧體互通聯盟；漫威：「復聯 5」未用 AI｜極客早知道",
-      "original_url": "http://www.geekpark.net/news/375031",
-      "source_name": "極客公園",
+      "source_id": "S11",
+      "article_key": "003348b4252f07e93c1b72d4bb4ac0fd1438fba718f2613ba42717b1ed1c3329",
+      "title": "The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+      "original_url": "https://latent.space/p/apify/",
+      "source_name": "Latent Space (AI產品落地)",
       "is_serendipity": false
-    },
-    {
-      "citation_number": 6,
-      "source_id": "S12",
-      "article_key": "75b72198328945c5139fc80df4d3be90ff5169d6e720835378f5487f72e5d32c",
-      "title": "豆包，又找到了一條賺錢路子？",
-      "original_url": "https://www.woshipm.com/ai/6507123.html",
-      "source_name": "人人都是產品經理",
-      "is_serendipity": true
     }
   ],
-  "signal_count": 3,
+  "signal_count": 2,
   "signals": [
     {
-      "signal_id": "SIG-20261208-001",
-      "date": "2026-12-08",
-      "title": "巨頭聯盟定案智慧體互通協定，協定層基礎設施化",
-      "summary": "輝達、微軟、OpenAI、Notion 發布公開信承諾支援「可互通情境」標準，讓指令、技能、知識庫跨智慧體共用，非成員亦可透過 API 相容。",
-      "why_it_matters": "協定層標準化降低智慧體遷移成本至近零，框架層防禦性價值消失，巨頭搶佔協定製定權而非模型差異化。",
-      "interpretation": "OpenAI 同時身為模型商與聯盟發起人，顯示接受模型可替換現實，轉向鎖定互通層話語權；微軟內化為企業級預設；輝達繫結晶片優勢。",
-      "unknowns": "開源社群是否會推出競爭協定；企業級部署的合規審計要求能否被標準協定覆蓋。",
-      "novelty": "NEW",
-      "novelty_basis": "歷史情報庫中無此協定聯盟正式成形之記錄；SIG-20261207-002 僅提及蘋果內部討論智慧體商店，架構不同。",
+      "signal_id": "SIG-20261209-001",
+      "date": "2026-12-09",
+      "title": "開源模型達到專有模型基準線，Harness 成為效率關鍵變數",
+      "summary": "MiniMax Code 開源並在同難度任務下與 Claude Code 得分打平、Token 少 57%、換工具快取未命中降 95%+；控制變數實驗顯示 8 款 Harness 跑同模型得分相近但 Token 差 2.8 倍。",
+      "why_it_matters": "模型智力層商品化加速，競爭焦點轉移至 Harness 的上下文排程、多工協同、工作流累積能力，定價權從模型提供者移向工具鏈整合者。",
+      "interpretation": "開源釋出高品質權重降低模型獲取門檻，推理成本下降使 Token 效率成為直接成本變數，Harness 成為將模型能力轉化為可交付產出的關鍵轉換層。",
+      "unknowns": "Harness 之間的遷移成本、開源模型迭代速度能否持續追趕專有模型、企業級部署的合規與安全門檻。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "歷史情報 SIG-20261208-002 已記錄 MiniMax M4 開源觸及前沿水準，本期 MiniMax Code 進一步證明程式設計 Harness 層面的開源平權與效率最佳化。",
       "source_ids": [
-        "S01",
-        "S14"
+        "S12"
       ],
       "evidence_keys": [
-        "37f4dc34848f1e1cd85b6f072b6c0fd59a7cda0286235603970b739a4f87825f",
-        "960078b4a0aa9e2298dffb38e3d5e47825e586782e57efe78236f5f677649ce6"
+        "c8e4ffc54cd9aba2fb1ade207249673e097b3cb995d90f540d4f603392e6d02b"
+      ],
+      "sources": [
+        {
+          "source_id": "S12",
+          "article_key": "c8e4ffc54cd9aba2fb1ade207249673e097b3cb995d90f540d4f603392e6d02b",
+          "title": "MiniMax Code 今日開源：省 57% token、不繫結模型… 附技術報告解讀",
+          "canonical_url": "https://www.woshipm.com/ai/6507688.html",
+          "source_name": "人人都是產品經理",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2026-12-09T15:51:45+08:00",
+      "asset_potential": "Harness 框架、工具鏈標準化、Token 最佳化技術"
+    },
+    {
+      "signal_id": "SIG-20261209-002",
+      "date": "2026-12-09",
+      "title": "AI 價值創造擴散滯後於技術擴散，利潤池收斂於垂直整合與代理商務層",
+      "summary": "極客公園對比移動網際網路：連線成常數後 3 年湧現平臺級應用；AI 20 億使用者但價值創造未擴散。同期 AI 員工公司估值 20 億美元、代理商務雛形顯現（代理人買 API）、Harness 效率成核心競爭力。",
+      "why_it_matters": "產業處於「技術擴散快、價值擴散慢」的結構性缺口期，定價權集中於能整合模型、Harness、垂直知識、授權結算的少數整合者，而非模型層。",
+      "interpretation": "缺乏穩定底層常數（模型仍演進、成本仍跳水、協議未定）導致創業者無法單點切入，價值捕獲需跨層整合；代理商務協議標準化將成為下一個利潤池收斂點。",
+      "unknowns": "代理商務協議標準化時間表、開源模型迭代是否會加速常數形成、監管對代理人經濟主體資格的態度。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "歷史情報 SIG-20261205-001 記錄代理人接入場域分層，SIG-20261201-002 記錄用量配額成預算刻度，本期串聯價值擴散滯後的結構性成因與利潤池收斂方向。",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S11",
+        "S12"
+      ],
+      "evidence_keys": [
+        "57ea8d143ad58a94b1696ebfd3a870768a8b5705ba4573c4b4e518a7f2d44786",
+        "b50655fec675d64e5259df04b3c3995cb245abfc74e9015110cf875297675f2a",
+        "003348b4252f07e93c1b72d4bb4ac0fd1438fba718f2613ba42717b1ed1c3329",
+        "c8e4ffc54cd9aba2fb1ade207249673e097b3cb995d90f540d4f603392e6d02b"
       ],
       "sources": [
         {
           "source_id": "S01",
-          "article_key": "37f4dc34848f1e1cd85b6f072b6c0fd59a7cda0286235603970b739a4f87825f",
-          "title": "SpaceX 特斯拉合併終止，股價下跌；輝達微軟 OpenAI 建智慧體互通聯盟；漫威：「復聯 5」未用 AI｜極客早知道",
-          "canonical_url": "http://www.geekpark.net/news/375031",
+          "article_key": "57ea8d143ad58a94b1696ebfd3a870768a8b5705ba4573c4b4e518a7f2d44786",
+          "title": "不是「用 AI 改造一切」，而是「為 AI 改造一切」",
+          "canonical_url": "http://www.geekpark.net/news/375115",
           "source_name": "極客公園",
           "is_serendipity": false
         },
         {
-          "source_id": "S14",
-          "article_key": "960078b4a0aa9e2298dffb38e3d5e47825e586782e57efe78236f5f677649ce6",
-          "title": "換AI工具不必從頭教起。輝達、OpenAI、微軟與Notion聯手推「可互通情境」標準",
-          "canonical_url": "https://www.bnext.com.tw/article/93400/nvidia-openai-microsoft-notion-interoperable-context",
-          "source_name": "數位時代",
-          "is_serendipity": true
-        }
-      ],
-      "created_at": "2026-12-08T16:32:37+08:00",
-      "asset_potential": "協定標準本身成為公共設施，價值轉移至協定之上的應用層與資料層。"
-    },
-    {
-      "signal_id": "SIG-20261208-002",
-      "date": "2026-12-08",
-      "title": "開源旗艦模型 MiniMax M4 以 2.7T 參數觸及前沿水準",
-      "summary": "MiniMax 釋出 2.74 兆總參數 M4 開源模型，實測能完成前端視覺程式設計、複雜動畫生成、全棧創意工程等從 0 到 1 任務，編輯部判定可與 GPT-6.2、Claude fable5.2 同桌。",
-      "why_it_matters": "開源模型在複雜工程落地能力達到可用門檻，智力層進一步商品化，企業付費邏輯從「買更聰明模型」轉向「嵌入業務流、取得專屬資料」。",
-      "interpretation": "參數規模與架構創新（如長上下文、KV 快取最佳化）讓開源模型跨越工程可用臨界點，倒逼閉源模型商轉型服務商。",
-      "unknowns": "商業化部署的推理成本與穩定性；長尾知識與安全對齊在開源版本的表現。",
-      "novelty": "EVOLVING",
-      "novelty_basis": "SIG-20261204-003 已記錄 MiniMax M4 參數規模與記憶體頻寬瓶頸，本期為實測落地能力的新證據。",
-      "source_ids": [
-        "S07"
-      ],
-      "evidence_keys": [
-        "4cea5968147f41192442382d0c82ac88e4d53c3dad6a1be1ccbce7c6e21edd26"
-      ],
-      "sources": [
-        {
-          "source_id": "S07",
-          "article_key": "4cea5968147f41192442382d0c82ac88e4d53c3dad6a1be1ccbce7c6e21edd26",
-          "title": "2.7T 參數，不被高效能 HBM 卡脖子，MiniMax M4 重新整理開源模型新紀錄了",
-          "canonical_url": "http://www.geekpark.net/news/375030",
-          "source_name": "極客公園",
-          "is_serendipity": false
-        }
-      ],
-      "created_at": "2026-12-08T16:32:37+08:00",
-      "asset_potential": "開源權重模型本身；基於其微調的垂直領域介面卡與部署服務。"
-    },
-    {
-      "signal_id": "SIG-20261208-003",
-      "date": "2026-12-08",
-      "title": "智慧體滲透真實業務流：外送代下單與 B2B 商機挽回",
-      "summary": "DoorDash 攜手 Instinct 讓智慧體在平臺直接代下單；研華雙智慧體讀懂對話、辨識商機、依規則派單，從未處理紀錄挽回 46% 潛在商機。",
-      "why_it_matters": "智慧體從「生成內容」進入「執產業務動作」，價值錨定在系統寫入許可權與專屬資料存取，而非對話能力本身。",
-      "interpretation": "協定標準化讓智慧體可攜帶、模型商品化讓智力可平替，最後防線是「能否在合規下動刀執行」與「能否拿到別人拿不到的資料」。",
-      "unknowns": "責任歸屬與合規框架在跨系統執行時的成熟度；長尾異常處理的自動化覆蓋率。",
-      "novelty": "EVOLVING",
-      "novelty_basis": "SIG-20261205-001 記錄代理人接入場域三分法；SIG-20261207-001 記錄 AI 同事納入人事體系；本期為具體量化成果（46% 挽回）與消費端落地新案例。",
-      "source_ids": [
-        "S02",
-        "S13"
-      ],
-      "evidence_keys": [
-        "a3c59784eaef610ec560671a42cdf8a2219de4dc21fb1d85ac5adeeb036ab449",
-        "8e855a04734bd6838af4988a443b93585ab6c9503b4d14d7afbb175e231c1714"
-      ],
-      "sources": [
-        {
           "source_id": "S02",
-          "article_key": "a3c59784eaef610ec560671a42cdf8a2219de4dc21fb1d85ac5adeeb036ab449",
-          "title": "DoorDash 與 Instinct 合作 推出 AI 智慧體代下單服務",
-          "canonical_url": "https://www.pingwest.com/w/320355",
+          "article_key": "b50655fec675d64e5259df04b3c3995cb245abfc74e9015110cf875297675f2a",
+          "title": "AI 員工公司 viktor.com 獲 1 億美元融資 估值達 20 億美元",
+          "canonical_url": "https://www.pingwest.com/w/320408",
           "source_name": "品玩",
           "is_serendipity": false
         },
         {
-          "source_id": "S13",
-          "article_key": "8e855a04734bd6838af4988a443b93585ab6c9503b4d14d7afbb175e231c1714",
-          "title": "花 2 年打通 10 大系統。研華用雙 AI 代理助攻業務陌生開發，救回 46% 潛在商機",
-          "canonical_url": "https://www.managertoday.com.tw/articles/view/73547",
-          "source_name": "經理人月刊",
+          "source_id": "S11",
+          "article_key": "003348b4252f07e93c1b72d4bb4ac0fd1438fba718f2613ba42717b1ed1c3329",
+          "title": "The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+          "canonical_url": "https://latent.space/p/apify/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S12",
+          "article_key": "c8e4ffc54cd9aba2fb1ade207249673e097b3cb995d90f540d4f603392e6d02b",
+          "title": "MiniMax Code 今日開源：省 57% token、不繫結模型… 附技術報告解讀",
+          "canonical_url": "https://www.woshipm.com/ai/6507688.html",
+          "source_name": "人人都是產品經理",
           "is_serendipity": true
         }
       ],
-      "created_at": "2026-12-08T16:32:37+08:00",
-      "asset_potential": "垂直領域工作流整合能力；擁有獨家資料與執行場域的平臺方抽成模式。"
+      "created_at": "2026-12-09T15:51:45+08:00",
+      "asset_potential": "垂直場景整合能力、代理商務計量授權協議、企業級 Harness 產品"
     }
   ],
   "further_reading": [
     {
-      "source_id": "S10",
-      "title": "Show HN: Multiplayer AI: Agents that sits in channels and get operated by team",
-      "source_name": "Hacker News (Show HN)",
-      "original_url": "https://theoma.ai",
-      "note": "Show HN 多玩家智慧體進駐頻道協作，展示團隊級智慧體協作雛形，補充專欄對「工作流執行權」的想像空間。"
+      "source_id": "S07",
+      "title": "對話即夢 AI：500 天后，影片能像文字一樣被編輯嗎？",
+      "source_name": "極客公園",
+      "original_url": "http://www.geekpark.net/news/375098",
+      "note": "即夢 AI 產品負責人討論影片生成從單鏡頭走向完整生產流程，工具形態重新定義創作分工，屬垂直整合典型案例。"
+    },
+    {
+      "source_id": "S15",
+      "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+      "source_name": "arXiv (跨界前沿論文)",
+      "original_url": "https://arxiv.org/abs/2612.13684v1",
+      "note": "開源全雙工語音互動代理釋出資料、模型與 Harness，展示語音層開源基礎設施的最新進展。"
     }
   ],
   "topic": {
-    "category": "agents",
+    "category": "open-source",
     "tags": [
-      "智慧體互通協定",
-      "MiniMax M4",
+      "MiniMax Code",
+      "Harness",
       "開源模型",
-      "工作流執行",
-      "專屬資料"
+      "代理商務",
+      "垂直整合"
     ],
-    "dek": "輝達微軟 OpenAI 立下智慧體互通標準，MiniMax 2.7T 開源模型壓平智力層，利潤池收攏至擁有系統寫入權與獨家資料的最後一哩。"
+    "dek": "開源模型把基礎智力拉平，但價值捕獲未隨之分散，反而向 Harness 優化、垂直場景整合、代理商務授權結算三層收斂；移動互聯網式的價值擴散窗口，仍待底層常數穩定後才會打開。"
   },
-  "time": "2026-12-08 16:32"
+  "time": "2026-12-09 15:51"
 }
