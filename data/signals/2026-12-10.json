@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T19:27:12+08:00",
+  "signal_count": 1,
+  "signals": [
+    {
+      "signal_id": "SIG-20261210-001",
+      "date": "2026-12-10",
+      "title": "個人智慧體硬體化：從手機附屬走向專屬穿戴入口",
+      "summary": "OPPO 推出 9.8 克心力球支援 24 小時連續錄製，Nothing 發布 199 美元 Ear (note) 切入會議記錄，Meta Muse 以 32% D14 留存率驗證長期上下文價值。三者共同指向個人 AI 正脫離手機螢幕，轉向專屬穿戴裝置爭奪持續感知權。",
+      "why_it_matters": "手機感知範圍有限，專屬穿戴裝置能獲取完整生活/工作上下文，誰掌握持續感知入口，誰拿到個人 AI 訂閱制定價權，利潤池從模型層轉移至硬體+服務整合層。",
+      "interpretation": "模型能力商品化後，差異化競爭點轉移至：能否設計讓使用者長期佩戴的形態、能否將持續上下文轉化為高留存的長期代管服務、能否建立低獲客成本的硬體分發管道。",
+      "unknowns": "使用者對 7×24 麥克風開啟的隱私心理門檻、無螢幕互動的習慣養成曲線、非手機廠商的硬體分發成本能否覆蓋訂閱收入。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "歷史情報 12/01 SIG-20261201-001 已記錄個人助理邊界由第三方授權決定、高下載不等於留存；本期材料進一步顯示硬體形態成為解決授權與留存的關鍵變數，屬既有訊號的新變革推進。",
+      "source_ids": [
+        "S01",
+        "S02",
+        "S06",
+        "S07"
+      ],
+      "evidence_keys": [
+        "d50185de19f47de63b03d78c907673c47731098fb03e3d2c20dc0fad1a7a0579",
+        "9fad13ee7bedac358b85da8a1c7561003df93b440243a59172d80c9ac37fe1b6",
+        "c26f5b39a1db71b93577d71d34853a18ca3af76e389aad7367464d86d0a206a2",
+        "4d8b1e019e6957213d152985fcbaf74ed268580cd9b54ae7eeb3948a078e64d4"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "d50185de19f47de63b03d78c907673c47731098fb03e3d2c20dc0fad1a7a0579",
+          "title": "姜昱辰：為什麼 OPPO 要跳出手機，做一款只有 9.8 克的 AI 硬體？",
+          "canonical_url": "http://www.geekpark.net/news/375094",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S02",
+          "article_key": "9fad13ee7bedac358b85da8a1c7561003df93b440243a59172d80c9ac37fe1b6",
+          "title": "Nothing釋出首款AI可穿戴裝置Ear (note) 押注會議記錄場景",
+          "canonical_url": "https://www.pingwest.com/w/320462",
+          "source_name": "品玩",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S06",
+          "article_key": "c26f5b39a1db71b93577d71d34853a18ca3af76e389aad7367464d86d0a206a2",
+          "title": "[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews",
+          "canonical_url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S07",
+          "article_key": "4d8b1e019e6957213d152985fcbaf74ed268580cd9b54ae7eeb3948a078e64d4",
+          "title": "一隻售價 1100 元的蝴蝶，讓我們重新看了看硬體產業",
+          "canonical_url": "http://www.geekpark.net/news/375230",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-10T19:27:12+08:00",
+      "asset_potential": "硬體形態設計能力、持續感知授權機制、長期上下文營運與訂閱轉化體系"
+    }
+  ]
+}
