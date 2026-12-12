@@ -1,42 +1,46 @@
-> 出刊時間：2026-12-11 20:14 ｜ 本期精選：2 則
+> 出刊時間：2026-12-12 20:29 ｜ 本期精選：5 則
 
 ---
 
-# 當影片模型學會導演、影像模型逼近 Photoshop，生成式媒體的商業化戰場已換陣地
+# 當推理成本按任務計價崩塌，AI 基礎設施的利潤重心正從訓練轉向長時程推理
 
-同一週內，國產影片模型出現「御三家」並開放企業級批次 API[¹](http://www.geekpark.net/news/375235)，谷歌最新影像模型被判定「無限逼近 Photoshop」[²](https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/)。單看任何一項，都是技術指標的又一次重新整理；放在一起，輪廓清楚了：生成式媒體已跨過「可用性」門檻進入「專業可用」區間，商業化的主戰場隨之從模型參數與基準分，轉向工作流整合與分發管道的掌控權。
+OpenAI 釋出 GPT-6.3 Astra，單位任務成本較競品低至十分之一並引入可持續執行數天的「持久模式」[¹](http://www.geekpark.net/news/375291)；同週，開源模型 Qwen4 35B 在雲端展示每秒 1,500 token 的推理吞吐[²](https://cloud.hemmingway.io/)，而多款 Electron 桌面應用已將雲端 AI 工作流完整搬回本機執行[³](https://juejin.cn/post/7717924574779736102)[⁴](https://github.com/riseandignite/minimail)。這幾則看似分散的訊息，共同指向同一結構性轉折：當模型智力達到可用門檻後，產業的成本中心與價值捕獲點，正從「訓練更大模型」決定性地遷移至「以更低邊際成本跑完更長、更複雜的推理任務」。
 
-### 三十秒的導演權，重寫影片生成的商業邏輯
+### 單位任務價格破底，持久模式把推理拉長成新的計費單元
 
-極客公園的報導顯示，位元組 Seedance、阿里 HappyWan、Sand.ai MAGI-2 三款模型近期包辦 Higgsfield Arena 盲測前三席[¹](http://www.geekpark.net/news/375235)。這不只是榜單排名的變動。過去兩年，評價影片模型的標準從「玻璃倒影是否真實」、「建築物隨鏡頭移動是否變形」這類物理真實度，轉向「人物會不會演戲」、「鏡頭有無敘事邏輯」、「多鏡頭視線動作是否一致」的導演級要求。Seedance 2.5 與 MAGI-2 能單次生成 30 秒片段，HappyWan 推至 45 秒，創作者可直接輸入分鏡指令碼嘗試一條過拍完一場戲。這意味著「導演權」從人工逐幀拼湊、反覆抽卡，轉移給模型內化的時空一致性機制。
+GPT-6.3 Astra 在終端程式設計基準 Terminal-Bench 4.1 中得分領先 Gemini 4 Neon 與 Claude Fable 5.2，而每項任務成本僅為後者的十分之一[¹](http://www.geekpark.net/news/375291)。API 單價與 GPT-6.2 Astra 持平：輸入每百萬 token 8 美元、輸出 40 美元[¹](http://www.geekpark.net/news/375291)，但在同等刊價下實際獲得的有效智力產出大幅上升。更關鍵的是，「持久模式」讓模型能夠獨立工作數小時甚至超過一天，不斷審視假設並最佳化結果[¹](http://www.geekpark.net/news/375291)，將推理從「即時問答」的短時互動，拉長為「長時程任務執行」的新計費單元。當模型能在一次會話中完成從需求理解、程式碼編寫、測試驗證到部署的完整工程工作流，定價邏輯自然從 token 計量轉向任務結果計量。
 
-商業化動作同步跟進。Sand.ai 於 12 月 7 日開放國內標準 API 與 Batch API，單批支援 5 萬條生成任務，直指大規模影片生產需求[¹](http://www.geekpark.net/news/375235)。位元組與阿里擁有抖音、快手、優酷等內容生態與分發管道，Sand.ai 作為成立不滿三年的獨立模型公司，只能在技術深度與 API 彈性上尋找生存空間。這場三方對峙，實質上是「擁有場域與流量的平臺巨頭」對決「專注模型極限的專業廠商」的縮影。
+### 開源高吞吐與本機部署，把推理邊界推向客戶端
 
-### 可編輯性成為新門檻，影像生成直指專業工具鏈
+另一側的證據來自開源陣營。Hemmingway Cloud 以 Qwen4 35B 實測每秒 1,500 token 的輸出速度，並開源 TTFT 基準測試工具[²](https://cloud.hemmingway.io/)，證明中等參數量開放模型在最佳化推理引擎後，已能提供接近即時的生成體驗。這與桌面端的遷徙同步發生：AI Mate 以 Electron 封裝將整套雲端 AI 辦公工作流——從檔案檢索、程式碼生成到多輪對話——完整搬回本機執行[³](https://juejin.cn/post/7717924574779736102)；Minimail 同樣在本地執行的郵件客戶端中接入 Claude Code，實現郵件摘要、草稿撰寫與垃圾郵件清理的全流程自動化[⁴](https://github.com/riseandignite/minimail)。這些應用不再將模型視為雲端黑盒，而是作為可本地排程的推理引擎。當推理成本足夠低、模型體積足夠小、吞吐足夠高，「雲端訓練、雲端推理」的集中式架構鬆動，算力邊界向使用者端延伸。
 
-同樣在 12 月初，Latent Space 指出谷歌 Nano Banana 3 年度更新將核心賣點鎖定在「可編輯性」，並判定其「無限逼近取代 Photoshop」[²](https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/)。過去影像模型拼的是單張生成質感，現在關鍵在於能否像專業軟體一樣支援圖層級修改、區域性重繪、風格一致性保持與多輪指令微調。這不只是功能疊加，而是將生成式影像從「靈感產生器」推向「生產力工具」的關鍵一步。當設計師能在熟悉的工作流裡直接呼叫模型完成摳圖、換光、改構圖，再輸出可編輯圖層檔，模型才真正嵌入商業價值鏈。
+### 代理式工作流將測試期運算常態化，價值集中於能跑完全程任務的服務層
 
-### 利潤池向工作流層收斂，巨頭與專業廠商的不同賭注
+更深層的變化發生在推理過程本身。arXiv 最新研究展示的代理式影片運動編輯框架，讓編碼代理先以視覺工具測量源影片的點軌跡，再編寫程式碼將其轉換為目標軌跡，最後由軌跡條件影片模型生成編輯結果[⁵](https://arxiv.org/abs/2612.17336v1)。這不再是單次前向傳播，而是「在測試期搜尋推理流程本身」——代理自主規劃、編寫、執行並驗證推理步驟，直到任務達標。這與 GPT-6.3 Astra 的持久模式在邏輯上同構：推理不再是確定性的單次呼叫，而是包含規劃、工具呼叫、錯誤修正與迭代最佳化的長鏈條過程。誰能以可控成本穩定跑完全程任務，誰就能捕獲從「賣模型能力」轉向「賣任務結果」的價值遷移紅利。
 
-影片與影像雙雙跨過專業門檻，揭示同一個結構性變化：模型能力本身正在商品化，定價權正流向掌握「工作流入口」與「分發終端」的一方。位元組與阿里不需單獨賣模型 API，將影片生成嵌入剪映、CapCut、優酷創作平臺，即可在內容生產-分發-變現工作流內收割價值；Sand.ai 必須在 API 價格、批次吞吐、企業級 SLA 上建立護城河。同理，谷歌若將 Nano Banana 整合進 Workspace、Android 相機應用、Chrome 瀏覽器，其價值捕獲效率將遠超單獨授權模型權重。專業廠商的機會視窗，縮減為「在巨頭尚未完善整合前，以更極致的模型能力與更開放的介面，搶佔垂直專業工作流的標準制定權」。
-
-生成式媒體的這輪商業化戰爭，不再關乎誰的參數更大、基準分更高，而是誰能把模型能力無縫植入創作者每天開啟的軟體裡。當「導演權」與「可編輯性」成為標配，贏家將是那個讓專業人士不需要換工具、不需要換習慣、就能用上最強模型的平臺。
+這輪基礎設施重組的核心邏輯，在於推理邊際成本的非線性下降改變了產業的單位經濟帳。訓練資本支出仍將維持高位，但增量利潤池已經轉移：它不在參數量的下一個數量級，而在於如何以最低的記憶體佔用、最高的吞吐比、最長的上下文視窗，支撐起千萬級並發的長時程代理任務。掌握推理引擎最佳化、KV 快取管理、本地部署工具鏈與代理編排層的玩家，正在成為新的基礎設施租金收取者。
 
 ---
 
 ## 今日其他值得一讀
 
-- [楊慧：AI 的下一次提速，可能來自量子計算](http://www.geekpark.net/news/375287) · 極客公園
-  量子經典混合計算在 10B 參數模型訓練中展現極致能效，或成下一代 AI 基礎設施關鍵變數。
-- [Show HN: Merrai – A General Interface for AI with Interoperable Context](https://merrai.co/) · Hacker News (Show HN)
-  Merrai 嘗試以桌面級統一介面管理多智慧體與互操作上下文，指向 AI 原生作業系統雛形。
-- [我電腦裡裝了十多個 Agent，終於有人能管管他們了](https://www.woshipm.com/ai/6509101.html) · 人人都是產品經理
-  Mira 實測串聯四款不同模型 Agent 協作完成影片復刻，展示多 Agent 編排在實際創作流中的可行性。
+- [爆款累積一年半後，小米眼鏡想幫 AI 看清你](http://www.geekpark.net/news/375290) · 極客公園
+  小米 AI 眼鏡 Pro 發布後市場首現負增長，顯示 AI 硬體在找到剛需場景前仍陷入「叫好不叫座」的驗證期。
+- [前飛書 CMO 離職創業，做了一顆定價365美元的 AI 占卜水晶球](https://www.woshipm.com/chuangye/6509460.html) · 人人都是產品經理
+  前飛書 CMO 創業轉向 AI 占卜水晶球，直言效率工具難成獨立公司護城河，折射出應用層創業的生存邏輯重構。
+- [黃仁勳AI有5層蛋糕，智慧移動也有。福特前高管點出臺灣從算力走向實體AI的突破口](https://www.bnext.com.tw/article/93449/smart-mobility-five-layer-cake-physical-ai) · 數位時代
+  福特前高管借黃仁勳五層蛋糕框架，指出臺灣可憑 ICT 整合優勢將雲端 AI 落地為實體 AI，提供基礎設施向下遊滲透的地緣視角。
 
 ---
 
-1. [位元組、阿里、Sand.ai，AI 影片打響新一輪商業化戰爭](http://www.geekpark.net/news/375235) · 極客公園
+1. [GPT-6.3 Astra釋出，解鎖音訊理解；央視曝光 AI 短劇課程騙局；《GTA 6》獲 TGA 2026 年度遊戲｜極客早知道](http://www.geekpark.net/news/375291) · 極客公園
 
-2. [[AINews] Nano Banana 3: Editability is All You Need](https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/) · Latent Space (AI產品落地)
+2. [Show HN: Hemmingway Cloud – 1,500 tok/s Qwen4 35B API and open-source TTFT bench](https://cloud.hemmingway.io/) · Hacker News (Show HN)
+
+3. [一個 Electron 桌面端，怎麼把「雲 AI 辦公」整套搬到本機跑？——AI Mate 架構拆解](https://juejin.cn/post/7717924574779736102) · 掘金熱門
+
+4. [Show HN: Minimail – A Gmail client for multiple accounts and AI agents](https://github.com/riseandignite/minimail) · Hacker News (Show HN)
+
+5. [✨ Agentic Video Motion Editing with Point Tracks](https://arxiv.org/abs/2612.17336v1) · arXiv (跨界前沿論文)
 
 ---

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T20:29:19+08:00",
+  "signal_count": 2,
+  "signals": [
+    {
+      "signal_id": "SIG-20261212-001",
+      "date": "2026-12-12",
+      "title": "推理單位經濟從 Token 轉向任務，長時程工作流成新計費基準",
+      "summary": "GPT-6.3 Astra 在 Terminal-Bench 4.1 以 1/10 競品成本獲勝，並引入可持續執行數天的持久模式；開源模型 Qwen4 35B 達到 1,500 tok/s 吞吐。推理邊際成本非線性下降，定價單位從 token 遷移至任務結果。",
+      "why_it_matters": "改變 AI 基礎設施層的收費邏輯與投資回報模型，利潤池從訓練端轉移至推理服務端。",
+      "interpretation": "模型智力達到可用門檻後，增量價值來自於能以可控成本跑完全程任務的系統能力，而非單純參數量提升。",
+      "unknowns": "持久模式在實際生產環境中的錯誤累積與可靠性邊界；極長上下文對記憶體頻寬的壓力測試尚不充分。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "延續 SIG-20261204-004（測試期運算搜尋流程、價值集中於跑完長任務的服務層）與 SIG-20261209-001（開源模型達到專有基準線、Harness 成關鍵）的演進。",
+      "source_ids": [
+        "S01",
+        "S10"
+      ],
+      "evidence_keys": [
+        "fbb31e1594131a845557c53fdba05660e38e111d4bbb86c5be77e0b27b84bbd2",
+        "b28f634fba7fb24ac09f79cb54732e6bf89c78a56718910ffaa96f100f8bcf56"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "fbb31e1594131a845557c53fdba05660e38e111d4bbb86c5be77e0b27b84bbd2",
+          "title": "GPT-6.3 Astra釋出，解鎖音訊理解；央視曝光 AI 短劇課程騙局；《GTA 6》獲 TGA 2026 年度遊戲｜極客早知道",
+          "canonical_url": "http://www.geekpark.net/news/375291",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S10",
+          "article_key": "b28f634fba7fb24ac09f79cb54732e6bf89c78a56718910ffaa96f100f8bcf56",
+          "title": "Show HN: Hemmingway Cloud – 1,500 tok/s Qwen4 35B API and open-source TTFT bench",
+          "canonical_url": "https://cloud.hemmingway.io/",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-12T20:29:19+08:00",
+      "asset_potential": "推理引擎最佳化、KV 快取管理、長上下文服務層"
+    },
+    {
+      "signal_id": "SIG-20261212-002",
+      "date": "2026-12-12",
+      "title": "桌面端原生 AI 應用興起，推理邊界向客戶端延伸",
+      "summary": "AI Mate 將雲端 AI 辦公工作流完整封裝於 Electron 本機執行；Minimail 本地郵件客戶端接入 Claude Code 實現全流程自動化。開源高吞吐模型與本地部署工具鏈成熟，使「雲端訓練、本地推理」成為可行架構。",
+      "why_it_matters": "重塑算力分配拓撲，降低對中心化雲端推理的依賴，催生新的邊緣推理基礎設施需求。",
+      "interpretation": "當模型體積與推理成本雙雙跌破門檻，將智力深入基層至使用者端裝置的邊際收益超過集中式雲端排程的規模經濟。",
+      "unknowns": "本地部署在異構硬體上的相容性維護成本；模型更新頻率與使用者端分發機制的匹配度。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "呼應 SIG-20261210-001（個人智慧體硬體化、專屬穿戴入口）的軟體對應面，將「入口前移」從硬體延伸至桌面作業系統層。",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S10"
+      ],
+      "evidence_keys": [
+        "d70493148a4e64426a387d485fb011b07a41207fd38f52f6cc2a5dfbc9ba2ae0",
+        "d41cf6f493c765af4cb0f5a9f3794a682a6d859e8cd17f2622830cf2855a8841",
+        "b28f634fba7fb24ac09f79cb54732e6bf89c78a56718910ffaa96f100f8bcf56"
+      ],
+      "sources": [
+        {
+          "source_id": "S03",
+          "article_key": "d70493148a4e64426a387d485fb011b07a41207fd38f52f6cc2a5dfbc9ba2ae0",
+          "title": "一個 Electron 桌面端，怎麼把「雲 AI 辦公」整套搬到本機跑？——AI Mate 架構拆解",
+          "canonical_url": "https://juejin.cn/post/7717924574779736102",
+          "source_name": "掘金熱門",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S04",
+          "article_key": "d41cf6f493c765af4cb0f5a9f3794a682a6d859e8cd17f2622830cf2855a8841",
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
+          "canonical_url": "https://github.com/riseandignite/minimail",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S10",
+          "article_key": "b28f634fba7fb24ac09f79cb54732e6bf89c78a56718910ffaa96f100f8bcf56",
+          "title": "Show HN: Hemmingway Cloud – 1,500 tok/s Qwen4 35B API and open-source TTFT bench",
+          "canonical_url": "https://cloud.hemmingway.io/",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-12T20:29:19+08:00",
+      "asset_potential": "本地推理引擎、模型量化壓縮工具、客戶端資料隱私合規方案"
+    }
+  ]
+}
