@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T18:11:42+08:00",
+  "signal_count": 2,
+  "signals": [
+    {
+      "signal_id": "SIG-20261213-001",
+      "date": "2026-12-13",
+      "title": "AI 代理人基礎設施化：從聊天介面轉向可呼叫原子能力",
+      "summary": "快遞100將物流能力拆解為 CLI、Skill、MCP 三層原子化封裝，Anthropic 開放 Claude Duet 為主動式代理人服務，開發者構建可遠端呼叫的代理團隊，顯示產業正從聊天機器人轉向可組合、可驗證的代理人基礎設施。",
+      "why_it_matters": "價值捕獲點從模型 API 轉移至編排層與決策驗證層，垂直領域者與模型廠商雙雙規劃。",
+      "interpretation": "當代理人需執行實際工具呼叫，單純的 LLM 推理不足，需有可靠的決策模型驗證工具呼叫，並將領域能力標準化為可呼叫介面。",
+      "unknowns": "決策模型成本與延遲能否滿足高頻呼叫；標準化協定能否跨平臺互通。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "歷史情報已追蹤代理人滲透真實業務流（SIG-20261208-003）與 AI 同事領工牌（SIG-20261207-001），本期顯示基礎設施層進一步深入基層至原子能力與驗證機制。",
+      "source_ids": [
+        "S12",
+        "S07",
+        "S04",
+        "S06"
+      ],
+      "evidence_keys": [
+        "93e17c54fe544272cfb6f95b2cf8d2dab952917d5b27041a4b7ae3fbe0bf2c88",
+        "d224cfe4749f864fae057a55757bfe7e27f81059ea02cabc7ed90c035fbf5adc",
+        "0a890246089976409c57203632eb5aa40733f6fed3f0686453c10679b9ad6361",
+        "f6d96338191ee885dc3ce0d6e0ac513ce6585fb3896c918f9ad782da58cef3af"
+      ],
+      "sources": [
+        {
+          "source_id": "S12",
+          "article_key": "93e17c54fe544272cfb6f95b2cf8d2dab952917d5b27041a4b7ae3fbe0bf2c88",
+          "title": "為什麼快遞100不再只做一個App，而是轉向 AI 可呼叫的快遞物流基礎設施？",
+          "canonical_url": "https://www.woshipm.com/pd/6509600.html",
+          "source_name": "人人都是產品經理",
+          "is_serendipity": true
+        },
+        {
+          "source_id": "S07",
+          "article_key": "d224cfe4749f864fae057a55757bfe7e27f81059ea02cabc7ed90c035fbf5adc",
+          "title": "AI工作智慧體Claude Duet正式開放 取消排隊限制",
+          "canonical_url": "https://www.pingwest.com/w/320539",
+          "source_name": "品玩",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S04",
+          "article_key": "0a890246089976409c57203632eb5aa40733f6fed3f0686453c10679b9ad6361",
+          "title": "Show HN: Hotline – Text or call local Claude Code and Codex from your phone",
+          "canonical_url": "https://github.com/1broseidon/hotline",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S06",
+          "article_key": "f6d96338191ee885dc3ce0d6e0ac513ce6585fb3896c918f9ad782da58cef3af",
+          "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+          "canonical_url": "https://latent.space/p/decision-models-security/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-13T18:11:42+08:00",
+      "asset_potential": "編排框架、決策模型、身份與許可權管理"
+    },
+    {
+      "signal_id": "SIG-20261213-002",
+      "date": "2026-12-13",
+      "title": "決策模型成為代理人執行層的安全閘道",
+      "summary": "測試顯示 Gemini 在阻擋被劫持工具呼叫表現最佳，Jev 易誤攔，Clef 成本翻倍，揭示決策模型作為代理人執行前驗證層的商業化機會與技術門檻。",
+      "why_it_matters": "代理人自主執行工具帶來安全風險，決策模型將成為必要基礎設施，形成新利潤池。",
+      "interpretation": "隨著代理人獲得瀏覽器、終端機等高許可權工具，提示詞注入與工具劫持風險升高，專門的決策模型比通用 LLM 更適合作為即時閘道。",
+      "unknowns": "開源決策模型是否會迅速追平；企業是否願為額外驗證層付費。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史情報未涵蓋決策模型專項測試與商業化訊號。",
+      "source_ids": [
+        "S06"
+      ],
+      "evidence_keys": [
+        "f6d96338191ee885dc3ce0d6e0ac513ce6585fb3896c918f9ad782da58cef3af"
+      ],
+      "sources": [
+        {
+          "source_id": "S06",
+          "article_key": "f6d96338191ee885dc3ce0d6e0ac513ce6585fb3896c918f9ad782da58cef3af",
+          "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+          "canonical_url": "https://latent.space/p/decision-models-security/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-13T18:11:42+08:00",
+      "asset_potential": "決策模型 API、安全審計服務"
+    }
+  ]
+}
