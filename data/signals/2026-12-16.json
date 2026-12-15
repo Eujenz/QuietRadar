@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T00:57:29+08:00",
+  "signal_count": 3,
+  "signals": [
+    {
+      "signal_id": "SIG-20261216-001",
+      "date": "2026-12-16",
+      "title": "AI 影像生產關係重組：從公司制轉向判斷力個體與 SOP 組織",
+      "summary": "《持械入宋》由 6 位素未謀面創作者自負算力成本完成，全網播放破 180 億；OST 傳媒全員轉型 AI，自製內容 80% 以上由 AI 完成，靠標準化 SOP 與平臺理解獲利。兩種組織形式同指向：模型解決「術」，人留「判斷、取捨、情感」。",
+      "why_it_matters": "內容產業基本單位從「公司」轉向「擁有審美判斷力的個體」與「能將判斷轉化為 SOP 的組織」，生產成本趨近邊際算力價格，利潤池位移。",
+      "interpretation": "模型將技術層標準化、平權化，迫使價值捕獲從模型擁有權轉向工作流擁有權與判斷力稀缺性。",
+      "unknowns": "平臺分發機制變化對 SOP 有效期的影響；創作者聯盟模式的規模化上限與協作成本。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "歷史情報 SIG-20261211-003 已記錄生成式媒體商業化主戰場轉向工作流入口與分發管道；本期補充生產端組織形態變革的具體案例與成本結構證據。",
+      "source_ids": [
+        "S01"
+      ],
+      "evidence_keys": [
+        "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad",
+          "title": "從《持械入宋》看 AI 影像這一年：AI 重構了生產，也在重構誰來生產",
+          "canonical_url": "http://www.geekpark.net/news/375370",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-16T00:57:29+08:00",
+      "asset_potential": "垂直工作流 SOP 與高品質領域資料（Traces）"
+    },
+    {
+      "signal_id": "SIG-20261216-002",
+      "date": "2026-12-16",
+      "title": "生產級痕跡後訓練讓專用小模型在窄域擊敗前沿大模型",
+      "summary": "Grad 團隊利用生產環境脫敏 LLM 痕跡做後訓練，訓練出的小型開源模型在絕大多數窄域任務上超越 Astra、Fable 等前沿模型，驗證「術」層能力可被專用模型低成本複現。",
+      "why_it_matters": "通用大模型定價權失效，模型層利潤池被抽乾，價值累積於擁有高品質生產痕跡的業務方與能構建 Harness 的工程團隊。",
+      "interpretation": "後訓練將通用智力切分為可驗證、可定價的原子技能，使「術」層商品化，推動價值鏈向垂直整合收斂。",
+      "unknowns": "痕跡資料獲取的合規邊界；小模型在長尾任務上的泛化上限；Harness 維護成本隨業務變動的擴張性。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "歷史情報 SIG-20261209-001 記錄開源模型達到專有基準線、Harness 成為效率關鍵；本期提供具體後訓練路徑與窄域超越前沿模型的實證。",
+      "source_ids": [
+        "S08"
+      ],
+      "evidence_keys": [
+        "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3"
+      ],
+      "sources": [
+        {
+          "source_id": "S08",
+          "article_key": "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3",
+          "title": "Show HN: Grad – open-source post-training stack for developers",
+          "canonical_url": "https://github.com/gradiated/grad",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-16T00:57:29+08:00",
+      "asset_potential": "專屬訓練資料（生產痕跡）與可複用的編排層"
+    },
+    {
+      "signal_id": "SIG-20261216-003",
+      "date": "2026-12-16",
+      "title": "內容生產價值鏈雙重位移：模型層商品化與工作流層資產化",
+      "summary": "跨來源綜合：AI 影像生產端組織重組（S01）與專用模型後訓練技術成熟（S08）共振，推動價值捕獲從模型提供方轉向擁有垂直工作流 SOP 與高品質領域資料的業務方。",
+      "why_it_matters": "預演所有知識密集型產業的結構性重組：法律、程式碼、財務、醫療等「專業判斷+標準化執行」場景將面臨相同價值鏈位移。",
+      "interpretation": "智力層批發化後，稀缺資源轉為「敢把業務拆解到原子技能、並持續餵回資料工作流」的組織能力。",
+      "unknowns": "跨產業 Harness 的可移植性；監管對 AI 生產內容版權與責任歸屬的界定。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史情報庫無直接記錄「後訓練專用模型驅動生產端組織重組」的雙重驅動機制，本期首次將兩側證據串聯為結構性論點。",
+      "source_ids": [
+        "S01",
+        "S08"
+      ],
+      "evidence_keys": [
+        "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad",
+        "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad",
+          "title": "從《持械入宋》看 AI 影像這一年：AI 重構了生產，也在重構誰來生產",
+          "canonical_url": "http://www.geekpark.net/news/375370",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S08",
+          "article_key": "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3",
+          "title": "Show HN: Grad – open-source post-training stack for developers",
+          "canonical_url": "https://github.com/gradiated/grad",
+          "source_name": "Hacker News (Show HN)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-16T00:57:29+08:00",
+      "asset_potential": "垂直工作流資產與專屬訓練資料正向循環"
+    }
+  ]
+}
