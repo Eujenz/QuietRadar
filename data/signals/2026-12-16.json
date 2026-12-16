@@ -1,104 +1,65 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T00:57:29+08:00",
-  "signal_count": 3,
+  "generated_at": "2026-12-16T18:20:02+08:00",
+  "signal_count": 2,
   "signals": [
     {
-      "signal_id": "SIG-20261216-001",
+      "signal_id": "SIG-20261216-004",
       "date": "2026-12-16",
-      "title": "AI 影像生產關係重組：從公司制轉向判斷力個體與 SOP 組織",
-      "summary": "《持械入宋》由 6 位素未謀面創作者自負算力成本完成，全網播放破 180 億；OST 傳媒全員轉型 AI，自製內容 80% 以上由 AI 完成，靠標準化 SOP 與平臺理解獲利。兩種組織形式同指向：模型解決「術」，人留「判斷、取捨、情感」。",
-      "why_it_matters": "內容產業基本單位從「公司」轉向「擁有審美判斷力的個體」與「能將判斷轉化為 SOP 的組織」，生產成本趨近邊際算力價格，利潤池位移。",
-      "interpretation": "模型將技術層標準化、平權化，迫使價值捕獲從模型擁有權轉向工作流擁有權與判斷力稀缺性。",
-      "unknowns": "平臺分發機制變化對 SOP 有效期的影響；創作者聯盟模式的規模化上限與協作成本。",
+      "title": "前沿模型獲得持續代理能力，重塑垂直軟體與工業流程成本結構",
+      "summary": "GPT-6.3 Astra 透過 Blender Python 指令碼與持續模式，以 1/10 成本完成專業 3D 資產生產，展示通用模型以「程式碼即資產」路徑滲透工業級工作流。",
+      "why_it_matters": "傳統垂直軟體與人工服務的定價錨點失效，價值捕獲轉向能將模型能力封裝為可驗證、可交付工作流單元的整合商。",
+      "interpretation": "模型原生工具鏈呼叫與長時程記憶的結合，將「智力」轉化為「可執行的工程過程」，使得邊際成本趨近零的程式碼生成取代高邊際成本的人工操作。",
+      "unknowns": "企業級合規與責任歸屬機制尚未成熟；長時程任務的錯誤累積與不可預測性風險。",
       "novelty": "EVOLVING",
-      "novelty_basis": "歷史情報 SIG-20261211-003 已記錄生成式媒體商業化主戰場轉向工作流入口與分發管道；本期補充生產端組織形態變革的具體案例與成本結構證據。",
+      "novelty_basis": "延續 SIG-20261212-001 推理單位經濟轉向任務計價、SIG-20261211-003 生成式媒體商業化戰場轉向工作流入口等既有訊號，具體落地於 3D 工業級生產案例。",
       "source_ids": [
-        "S01"
+        "S05"
       ],
       "evidence_keys": [
-        "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad"
+        "67f841f28c5c886b43e76f15d1d0abfc28a2e3ae358af2bb72764e4ca5a42e49"
       ],
       "sources": [
         {
-          "source_id": "S01",
-          "article_key": "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad",
-          "title": "從《持械入宋》看 AI 影像這一年：AI 重構了生產，也在重構誰來生產",
-          "canonical_url": "http://www.geekpark.net/news/375370",
+          "source_id": "S05",
+          "article_key": "67f841f28c5c886b43e76f15d1d0abfc28a2e3ae358af2bb72764e4ca5a42e49",
+          "title": "GPT-6.3 衝擊波，又讓這幾個產業開始震顫了",
+          "canonical_url": "http://www.geekpark.net/news/375371",
           "source_name": "極客公園",
           "is_serendipity": false
         }
       ],
-      "created_at": "2026-12-16T00:57:29+08:00",
-      "asset_potential": "垂直工作流 SOP 與高品質領域資料（Traces）"
+      "created_at": "2026-12-16T18:20:02+08:00",
+      "asset_potential": "垂直工作流編排層、領域專用資料資產、可審計交付標準"
     },
     {
-      "signal_id": "SIG-20261216-002",
+      "signal_id": "SIG-20261216-005",
       "date": "2026-12-16",
-      "title": "生產級痕跡後訓練讓專用小模型在窄域擊敗前沿大模型",
-      "summary": "Grad 團隊利用生產環境脫敏 LLM 痕跡做後訓練，訓練出的小型開源模型在絕大多數窄域任務上超越 Astra、Fable 等前沿模型，驗證「術」層能力可被專用模型低成本複現。",
-      "why_it_matters": "通用大模型定價權失效，模型層利潤池被抽乾，價值累積於擁有高品質生產痕跡的業務方與能構建 Harness 的工程團隊。",
-      "interpretation": "後訓練將通用智力切分為可驗證、可定價的原子技能，使「術」層商品化，推動價值鏈向垂直整合收斂。",
-      "unknowns": "痕跡資料獲取的合規邊界；小模型在長尾任務上的泛化上限；Harness 維護成本隨業務變動的擴張性。",
-      "novelty": "EVOLVING",
-      "novelty_basis": "歷史情報 SIG-20261209-001 記錄開源模型達到專有基準線、Harness 成為效率關鍵；本期提供具體後訓練路徑與窄域超越前沿模型的實證。",
-      "source_ids": [
-        "S08"
-      ],
-      "evidence_keys": [
-        "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3"
-      ],
-      "sources": [
-        {
-          "source_id": "S08",
-          "article_key": "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3",
-          "title": "Show HN: Grad – open-source post-training stack for developers",
-          "canonical_url": "https://github.com/gradiated/grad",
-          "source_name": "Hacker News (Show HN)",
-          "is_serendipity": false
-        }
-      ],
-      "created_at": "2026-12-16T00:57:29+08:00",
-      "asset_potential": "專屬訓練資料（生產痕跡）與可複用的編排層"
-    },
-    {
-      "signal_id": "SIG-20261216-003",
-      "date": "2026-12-16",
-      "title": "內容生產價值鏈雙重位移：模型層商品化與工作流層資產化",
-      "summary": "跨來源綜合：AI 影像生產端組織重組（S01）與專用模型後訓練技術成熟（S08）共振，推動價值捕獲從模型提供方轉向擁有垂直工作流 SOP 與高品質領域資料的業務方。",
-      "why_it_matters": "預演所有知識密集型產業的結構性重組：法律、程式碼、財務、醫療等「專業判斷+標準化執行」場景將面臨相同價值鏈位移。",
-      "interpretation": "智力層批發化後，稀缺資源轉為「敢把業務拆解到原子技能、並持續餵回資料工作流」的組織能力。",
-      "unknowns": "跨產業 Harness 的可移植性；監管對 AI 生產內容版權與責任歸屬的界定。",
+      "title": "代理人評測基礎設施標準化，成企業採購新品質閘門",
+      "summary": "Harbor 與 Terminal-Bench 確立跨廠商代理人能力基準，企業採購標準從靜態基準分轉向長時程、多工具鏈的標準化驗證。",
+      "why_it_matters": "評測層成為模型能力商業化的分配關卡，掌握標準制定權的一方將捕獲編排與驗證層的超額利潤。",
+      "interpretation": "隨著模型能力商品化，不確定性風險成為採購最大阻力。標準化評測將品質轉化為可量化指標，降低交易成本，並為定價權提供錨定。",
+      "unknowns": "基準測試與真實業務場景的相關性驗證；開源評測集面對專有模型與私有資料的覆蓋度。",
       "novelty": "NEW",
-      "novelty_basis": "歷史情報庫無直接記錄「後訓練專用模型驅動生產端組織重組」的雙重驅動機制，本期首次將兩側證據串聯為結構性論點。",
+      "novelty_basis": "歷史情報中 SIG-20261213-001 提及代理人基礎設施化、SIG-20261213-002 提及決策模型作為安全閘道，但 Harbor 成為產業共識標準為具體新進展。",
       "source_ids": [
-        "S01",
-        "S08"
+        "S10"
       ],
       "evidence_keys": [
-        "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad",
-        "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3"
+        "183c8ed2f26b6260e9a1d40263a48d2898efbde58d296a4c788805bef899d827"
       ],
       "sources": [
         {
-          "source_id": "S01",
-          "article_key": "5b70443a7c92ad9465f0e958571c43657a437aab965b92929a072a2b9b9303ad",
-          "title": "從《持械入宋》看 AI 影像這一年：AI 重構了生產，也在重構誰來生產",
-          "canonical_url": "http://www.geekpark.net/news/375370",
-          "source_name": "極客公園",
-          "is_serendipity": false
-        },
-        {
-          "source_id": "S08",
-          "article_key": "6c2e4ad3655e2c296a0a9f33ef74efb4b65eea210718a8bc96fa0ca7bef4b7d3",
-          "title": "Show HN: Grad – open-source post-training stack for developers",
-          "canonical_url": "https://github.com/gradiated/grad",
-          "source_name": "Hacker News (Show HN)",
+          "source_id": "S10",
+          "article_key": "183c8ed2f26b6260e9a1d40263a48d2898efbde58d296a4c788805bef899d827",
+          "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+          "canonical_url": "https://latent.space/p/harbor/",
+          "source_name": "Latent Space (AI產品落地)",
           "is_serendipity": false
         }
       ],
-      "created_at": "2026-12-16T00:57:29+08:00",
-      "asset_potential": "垂直工作流資產與專屬訓練資料正向循環"
+      "created_at": "2026-12-16T18:20:02+08:00",
+      "asset_potential": "評測基準 IP、認證服務、企業級代理人保險與 SLA 體系"
     }
   ]
 }
