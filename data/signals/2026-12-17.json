@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T11:26:15+08:00",
+  "signal_count": 2,
+  "signals": [
+    {
+      "signal_id": "SIG-20261217-001",
+      "date": "2026-12-17",
+      "title": "代理人原生搜尋基礎設施崛起",
+      "summary": "Exa 放棄消費端搜尋頁，專注提供結構化 API 給 AI 代理人，估值 70 億美元，顯示資本押注代理人成為檢索主體。",
+      "why_it_matters": "搜尋層商業模式從廣告轉向 API 呼叫計費，利潤池上移至機器可程式化檢索層。",
+      "interpretation": "代理人需要低延遲、高品質、結構化檢索，傳統搜尋引擎架構不適配。",
+      "unknowns": "代理人檢索量能否支撐龐大估值，競爭者如 Google 是否推出類似服務。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史情報中未見代理人專用搜尋基礎設施融資案例。",
+      "source_ids": [
+        "S05"
+      ],
+      "evidence_keys": [
+        "4886d649e6d2809313dada820ee2e298d9b905c104604502475d7e27200f809e"
+      ],
+      "sources": [
+        {
+          "source_id": "S05",
+          "article_key": "4886d649e6d2809313dada820ee2e298d9b905c104604502475d7e27200f809e",
+          "title": "70 億美元估值，一年半翻 10 倍，這家公司要做給 Agent 做「谷歌」",
+          "canonical_url": "http://www.geekpark.net/news/375233",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-17T11:26:15+08:00",
+      "asset_potential": "搜尋索引與 API 服務層"
+    },
+    {
+      "signal_id": "SIG-20261217-002",
+      "date": "2026-12-17",
+      "title": "嵌入式分析型資料庫轉型為代理人查詢引擎",
+      "summary": "AWS 收購 DuckLabs，將 DuckDB 定位為代理人統一查詢語言，月下載量破億，從筆記本工具升級為雲端代理人基礎設施。",
+      "why_it_matters": "分析層從人類 BI 轉向機器可程式化查詢，新利潤點在查詢引擎授權與雲端服務整合。",
+      "interpretation": "代理人頻繁發起小批次 OLAP 查詢，傳統資料倉儲延遲過高，DuckDB 向量化執行填補缺口。",
+      "unknowns": "開源承諾能否與商業化平衡，其他雲廠商是否跟進。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史情報中未見雲巨頭收購嵌入式資料庫專為代理人改造。",
+      "source_ids": [
+        "S10"
+      ],
+      "evidence_keys": [
+        "b54d002bc6b1f9f9d7d74381ecb8ad37bf64c2bb6eb9c7d8f39bb2fb56ecce48"
+      ],
+      "sources": [
+        {
+          "source_id": "S10",
+          "article_key": "b54d002bc6b1f9f9d7d74381ecb8ad37bf64c2bb6eb9c7d8f39bb2fb56ecce48",
+          "title": "當 Agent 開始自己查資料，亞馬遜押注了一隻「鴨子」",
+          "canonical_url": "http://www.geekpark.net/news/375231",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-17T11:26:15+08:00",
+      "asset_potential": "查詢引擎與雲端分析服務整合層"
+    }
+  ]
+}
