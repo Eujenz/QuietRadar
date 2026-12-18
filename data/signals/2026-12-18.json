@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T10:36:11+08:00",
+  "signal_count": 3,
+  "signals": [
+    {
+      "signal_id": "SIG-20261218-001",
+      "date": "2026-12-18",
+      "title": "代理人進入專業工程生產流程，持續長時程執行能力成熟",
+      "summary": "Rust 幾何核心 Manifold 八天獲 1.5 萬星，核心程式碼由 AI 生成；GPT-6.3 Astra 完成地理空間分析全流程並輸出影片；前沿模型展現「程式碼即資產」的持續工程能力。",
+      "why_it_matters": "標誌著代理人從聊天輔助跨越為可交付工程產物的自主執行主體，重塑垂直軟體與工業設計成本結構。",
+      "interpretation": "模型具備長時程狀態保持、工具鏈串接、領域知識內化能力，使得「目標導向的持續工作」成為可能，而非單次生成。",
+      "unknowns": "專業領域幻覺率在長鏈路中的累積效應；智慧財產權歸屬與責任劃分機制尚未建立。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "延續 SIG-20261216-004（前沿模型持續代理能力重塑垂直軟體）與 SIG-20261212-001（推理經濟從 Token 轉向任務、長時程工作流成計費基準），本期提供具體工程級交付案例。",
+      "source_ids": [
+        "S02",
+        "S04"
+      ],
+      "evidence_keys": [
+        "b3b8b1c7fb85be5c43b92bf5ab4e80faaf131a7db41bbfa059845bece2256fb6",
+        "73d42aebec9febe02738550cf4fdf2f2b1549a2f30f0e4632660869be147693d"
+      ],
+      "sources": [
+        {
+          "source_id": "S02",
+          "article_key": "b3b8b1c7fb85be5c43b92bf5ab4e80faaf131a7db41bbfa059845bece2256fb6",
+          "title": "AI 能寫程式碼了，造個零件行不行？實測上線八天漲 1.5 萬星的 Rust 幾何核心",
+          "canonical_url": "https://juejin.cn/post/7717954758020202536",
+          "source_name": "掘金熱門",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S04",
+          "article_key": "73d42aebec9febe02738550cf4fdf2f2b1549a2f30f0e4632660869be147693d",
+          "title": "UK mountains in the Grand Canyon",
+          "canonical_url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
+          "source_name": "Simon Willison (AI實戰筆記)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-18T10:36:11+08:00",
+      "asset_potential": "垂直領域代理人應用、專業工具鏈整合"
+    },
+    {
+      "signal_id": "SIG-20261218-002",
+      "date": "2026-12-18",
+      "title": "代理人可觀測性缺口擴大，觀測與驗證層成為企業採購新閘門",
+      "summary": "Loghub-3.0 基準顯示傳統可觀測體系對「結構合法但未授權」的代理人行為檢測率從 60.8% 降至 6.7%；Latent Space 列出「失控代理人」為 2026 關鍵趨勢。",
+      "why_it_matters": "代理人獲得執行許可權後，傳統崩潰/尖峰/丟包三大訊號失效，觀測必須前置為決策驗證、行為審計、因果追溯，形成新的基礎設施層與商業化機會。",
+      "interpretation": "代理人行為的非確定性、長時程、多工具鏈特性，要求觀測從事後日誌轉為執行前介入，這一層將捕獲從模型層流出的利潤。",
+      "unknowns": "開源基準與商業產品的差距；跨雲、跨廠商代理人行為的統一語義標準尚未形成。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "呼應 SIG-20261213-002（決策模型作為代理人執行層安全閘道）與 SIG-20261217-002（嵌入式資料庫轉型為代理人查詢引擎），本期提供量化基準資料與趨勢確認。",
+      "source_ids": [
+        "S15",
+        "S05"
+      ],
+      "evidence_keys": [
+        "9fe3940aac453c7f7e06b9353d57d4c44bc2814d490ab6a240d638213abdf7d3",
+        "ceb36cdd6742e1e7139678fe3e84f559b452b79e46d6d568f314e34c4ed78d24"
+      ],
+      "sources": [
+        {
+          "source_id": "S15",
+          "article_key": "9fe3940aac453c7f7e06b9353d57d4c44bc2814d490ab6a240d638213abdf7d3",
+          "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems",
+          "canonical_url": "https://arxiv.org/abs/2612.27806v1",
+          "source_name": "arXiv (跨界前沿論文)",
+          "is_serendipity": true
+        },
+        {
+          "source_id": "S05",
+          "article_key": "ceb36cdd6742e1e7139678fe3e84f559b452b79e46d6d568f314e34c4ed78d24",
+          "title": "Top 5 AI Software Development Trends of 2026",
+          "canonical_url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-18T10:36:11+08:00",
+      "asset_potential": "代理人觀測平臺、決策驗證模型、審計合規工具"
+    },
+    {
+      "signal_id": "SIG-20261218-003",
+      "date": "2026-12-18",
+      "title": "編排與介面標準化競爭加劇，LlamaIndex 等基礎設施成為代理人應用標配底座",
+      "summary": "LlamaIndex 從 RAG 工具演進為檔案處理平臺，提供統一檢索、評估、治理介面，成為 AI 應用標配底座；對應 AWS/DuckDB、Exa 等同向動作。",
+      "why_it_matters": "誰定義代理人與外部世界的介面契約、技能封裝、評測基準，誰掌握編排層定價權；利潤池從模型轉向可控性基礎設施。",
+      "interpretation": "代理人生態的標準化競爭本質是對「確定性」的封裝與交付，模型成為可替換零件，編排層成為不可替換的控制平面。",
+      "unknowns": "開源協議與專有平臺的博弈；企業級治理需求與開發者體驗的平衡點。",
+      "novelty": "KNOWN",
+      "novelty_basis": "延續 SIG-20261213-001（代理人基礎設施化：從聊天轉向可呼叫原子能力）與 SIG-20261208-001（巨頭聯盟定案智慧體互通協定），本期確認 LlamaIndex 在應用層的標配地位。",
+      "source_ids": [
+        "S07"
+      ],
+      "evidence_keys": [
+        "4fa52ec0b5940877019d13a2690c97ebee850765a73ef83688cbe79b1889ec40"
+      ],
+      "sources": [
+        {
+          "source_id": "S07",
+          "article_key": "4fa52ec0b5940877019d13a2690c97ebee850765a73ef83688cbe79b1889ec40",
+          "title": "從 RAG 工具到檔案處理平臺，聊聊 LlamaIndex 為什麼成了 AI 應用的標配底座",
+          "canonical_url": "https://juejin.cn/post/7713410350498250752",
+          "source_name": "掘金熱門",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-18T10:36:11+08:00",
+      "asset_potential": "代理人編排平臺、技能市場、跨廠商互通協定"
+    }
+  ]
+}
