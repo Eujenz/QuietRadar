@@ -1,0 +1,45 @@
+name: QuietRadar Collect
+
+# 安靜收集：一天數次抓熱榜與 RSS，累積排名歷史與在榜時間。
+# 不呼叫 LLM、不推播、不提交任何檔案；資料放在 Actions 快取，出刊時由 radar.yml 讀取。
+on:
+  schedule:
+    # 台灣時間 11:40、15:40、19:40、23:40、03:40（出刊在 07:25）
+    - cron: '40 3,7,11,15,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quietradar-store
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    env:
+      TZ: 'Asia/Taipei'
+    steps:
+      - name: 檢出專案代碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 環境 (3.12)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: 安裝相依套件
+        run: pip install -r requirements.txt
+
+      - name: 恢復收集資料庫快取
+        uses: actions/cache@v4
+        with:
+          path: output
+          key: radar-store-${{ github.run_id }}
+          restore-keys: |
+            radar-store-
+
+      - name: 安靜收集
+        run: python pipeline.py --collect

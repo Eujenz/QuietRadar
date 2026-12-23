@@ -13,6 +13,8 @@ on:
     branches: [main, 'claude/**']
     paths:
       - 'site_builder.py'
+      - 'quietradar/newsletter.py'
+      - 'quietradar/text.py'
       - 'topic_planner.py'
       - 'share_card.py'
       - 'sources.yaml'
@@ -21,6 +23,8 @@ on:
   pull_request:
     paths:
       - 'site_builder.py'
+      - 'quietradar/newsletter.py'
+      - 'quietradar/text.py'
       - 'topic_planner.py'
       - 'tests/test_site_builder.py'
       - 'tests/test_topic_planner.py'
@@ -62,10 +66,10 @@ jobs:
         with:
           ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref_name }}
 
-      - name: 設定 Python 環境 (3.11)
+      - name: 設定 Python 環境 (3.12)
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
           cache: 'pip'
 
       - name: 安裝相依套件
