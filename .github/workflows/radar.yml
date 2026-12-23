@@ -17,6 +17,11 @@ on:
 permissions:
   contents: write
 
+# 與 collect.yml 共用同一組，避免收集與出刊同時讀寫同一份收集資料庫
+concurrency:
+  group: quietradar-store
+  cancel-in-progress: false
+
 jobs:
   run-radar:
     runs-on: ubuntu-latest
@@ -30,10 +35,10 @@ jobs:
       - name: 設定伺服器為台灣時區 (Asia/Taipei)
         run: sudo timedatectl set-timezone Asia/Taipei
 
-      - name: 設定 Python 環境 (3.11)
+      - name: 設定 Python 環境 (3.12)
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
           cache: 'pip'
 
       - name: 安裝相依套件
@@ -48,6 +53,14 @@ jobs:
           key: radar-db-${{ github.run_id }}
           restore-keys: |
             radar-db-
+
+      - name: 恢復收集資料庫快取（熱榜與 RSS 的每日紀錄）
+        uses: actions/cache@v4
+        with:
+          path: output
+          key: radar-store-${{ github.run_id }}
+          restore-keys: |
+            radar-store-
 
       - name: 執行情報雷達管線
         env:

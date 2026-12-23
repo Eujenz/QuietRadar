@@ -1,34 +1,46 @@
 # ⚡ QuietRadar
 
 > **對抗演算法綁架 · 奪回資訊主控權**  
-> 專為一人公司（Solopreneur）與獨立開發者打造的「通俗科普 × 商業財經」個人情報雷達。  
+> 每天一份的科技商業情報：一篇深度專欄、幾則要聞、看得見佐證的趨勢。  
 > 告別資訊焦慮、拒絕無效刷題、無人值守自動運轉。
 
 ---
 
 ## 📖 核心哲學
 
-1. **來源優先序反轉**：以精選的優質獨立站點、科技專欄、前沿論文為核心主菜；論壇熱榜僅為可選之輔助。
-2. **槓鈴式情報策略（Barbell Strategy）**：70% 專注核心商業技術落地的利基情報，30% 注入生物、農業、經濟等跨界前沿靈感（Serendipity），撞擊反直覺商機。
-3. **老嫗能解的通俗科普化**：透過雙階段語言洗滌器，徹底洗去枯燥的學術統計術語與顧問黑話，轉譯為《商業周刊》、《連線 Wired》風格的生活化比喻特稿。
-4. **低頻批次、看完即走**：拒絕演算法推播與無限捲動，每日固定時段交付純文字長文特稿與超連結榜單，零心理負擔。
+1. **來源優先**：以精選的獨立站點、科技專欄與論文為主菜。熱榜只用來回答「大眾有沒有在看」，不能單獨讓一則事件入選，也不會成為事實依據。
+2. **槓鈴式選材**：約七成核心商業科技，三成跨領域材料（生物、農業、經濟）。
+3. **一件事寫深，其他事寫清楚**：專欄只談一個主事件，其餘重要事件放進今日要聞，不再把互不相關的新聞湊成一個趨勢。
+4. **可以查證**：佐證強度、趨勢升降、數字比對都由程式計算，查不到出處的數字會如實標示。
+5. **低頻批次、看完即走**：平時安靜收集，每天只出刊一次。
 
 ---
 
-## ✨ 關鍵核心特色
+## ✨ 2.0：以 TrendRadar 為收集底座
 
-### 1. 雙階段語言洗滌系統 (Two-Stage Humanizer)
-* **Stage 1 (跨國政經與科技專欄視角蒸餾)**：以具備 20 年資歷的跨國政經科技專欄總編輯視角（曾任職於《天下雜誌》、《彭博商業周刊》與《日經商業》），在喧囂資訊中冷靜定錨，剖析產業鏈利潤池位移與二階效應（Second-order effects），嚴格採用三段論（【定錨】、【拆解】、【折射】），嚴禁空泛讚嘆、情緒性形容詞與廉價八股。
-* **Stage 2 (`SpeakHumanCleaner` 確定性洗滌與冷冽語氣)**：落實在地台灣繁體中文（OpenCC s2twp + 科技用語在地化），確定性洗去大陸黑話與浮誇公關虛詞，平緩降級驚嘆號（`！` ➔ `。`）並徹底濾除情緒化亢奮 Emoji（如 🚀, 🔥, 🎉），杜絕公式化 Micro-TAM 與假大空驗證道具。
+2.0 把收集層換成 [TrendRadar](https://github.com/sansan0/TrendRadar)（固定版本的相依套件），編輯台與交付層保留 QuietRadar 原有設計。
 
-### 2. 動態論文式文內注釋對齊引擎 (Dynamic Citation Engine)
-* **經典上標角注**：正文論述中的關鍵引用自動轉為精緻角注（如 `[¹](url)` ~ `[⁹](url)`），手機端點擊直接跳轉查證原文。
-* **100% 嚴格順序對齊**：正文出現的注釋序號與文末精選來源清單嚴格一對一對應，杜絕幻覺與跳號。
+| 層 | 負責的事 | 由誰提供 |
+| :--- | :--- | :--- |
+| 收集 | 熱榜抓取、每日 SQLite、排名與在榜時間 | TrendRadar |
+| 收集 | RSS、Feedly 備援、標題漏斗、原文補全 | QuietRadar |
+| 事件 | 合併不同來源對同一件事的報導，計算佐證強度 | QuietRadar（熱度加權用 TrendRadar） |
+| 趨勢 | 主題升降溫、連續追蹤天數、熱榜溫差 | QuietRadar（主題規則語法用 TrendRadar） |
+| 編輯台 | 撰稿、審稿退回一次、來源契約、在地化洗滌 | QuietRadar |
+| 交付 | 電子報、Bark 倒序推播、網站、分享圖 | QuietRadar |
 
-### 3. 多元精選來源與前置標題漏斗
-* **核心商業與前沿科技**：Latent Space（AI產品落地）、Hacker News (Show HN)、Simon Willison AI 筆記、極客公園、數位時代、商業周刊、經理人月刊、人人都是產品經理等。
-* **跨界奇想靈感庫**：arXiv 跨界前沿論文 (`cs.AI`, `econ.TH`, `q-bio.NC`)、Hugging Face 社群精選論文（Daily Papers）、農業科技前瞻等。
-* **標題前置過濾漏斗**：命中排斥詞（農場標題、炒幣空投、求職八股等）即刻攔截，省下 90% 以上 LLM Token 與傳輸開銷。
+### 1. 每期內容
+1. **專欄**：深寫一個主事件，包含反面證據與限制，附論文式角注。
+2. **今日要聞**：3～5 則，各自說明發生什麼、為什麼重要、還不確定什麼，並附佐證強度，例如「2 個獨立來源 · 同時在知乎熱榜，最高第 3 名 · 第 2 天追蹤」。
+3. **趨勢雷達**：追蹤主題與過去 7 次紀錄相比的升降溫。累積滿 3 天才會開始判斷。
+4. **熱榜溫差**：大眾正在討論、但精選來源還沒報導的話題，只列標題。
+5. **資料透明度**：掃描量、連線失敗的來源、比對不到出處的數字。
+
+### 2. 審稿
+模型交稿後，程式會檢查來源代碼、數字是否出現在所引用的原文、標題是否又落入近期寫濫的句型。有問題就附上意見退回修改一次；引用違規的稿子絕不出刊。數字檢查只看「有沒有出現在原文」，不判斷語意是否正確，仍請以原文為準。
+
+### 3. 語言洗滌
+OpenCC 轉換加上台灣用語對照，去除公關詞與亢奮 Emoji，驚嘆號改為句號。
 
 ### 4. 極致手機閱讀體驗（多裝置 Bark 倒序推送）
 * **多裝置支援**：支援單一或多組 Bark Device Key 同步推播。
@@ -41,7 +53,7 @@
 ---
 
 ### 6. 自動維護的文章網站（自動選題 × 圖文文章 × GitHub Pages）
-* **自動選題**：`topic_planner.py` 會把近 7 期已寫過的主線與分類分布交給 LLM，要求換論點、優先補沒寫過的分類；LLM 同時回傳本期的分類、標籤與導讀，缺漏時由關鍵詞規則補齊。
+* **自動選題**：`topic_planner.py` 會把近期已寫過的主線與分類分布交給 LLM，要求換論點、優先補沒寫過的分類；LLM 同時回傳本期的分類、標籤與導讀，缺漏時由關鍵詞規則補齊。
 * **自動產生網站**：`site_builder.py` 把 `data/archive/` 的每日專欄轉成完整的靜態網站，包含首頁、文章頁、分類頁、標籤頁、文章搜尋、RSS 與 sitemap，支援深色模式與手機版。
 * **每篇都有圖**：封面預設由程式依文章主題繪製（SVG，不使用任何第三方圖片）；設定 `IMAGE_API_KEY` 後改用 AI 生成封面。文章頁另有「本文脈絡」圖，列出各節與其主要來源。
 * **社群分享圖**：`share_card.py` 為每篇文章輸出含標題的 1200×630 PNG，貼連結到社群平台時會顯示預覽。
@@ -54,7 +66,7 @@
 ## 🛠️ 快速開始
 
 ### 1. 安裝環境與依賴
-本專案基於 Python 3.10+，請先複製專案並安裝必要套件：
+需要 **Python 3.12 以上**與 git（TrendRadar 由 GitHub 安裝），請先複製專案並安裝必要套件：
 ```bash
 git clone https://github.com/Eujenz/QuietRadar.git
 cd QuietRadar
@@ -77,31 +89,12 @@ BARK_SERVER_URL=https://api.day.app
 BARK_DEVICE_KEY=your_device_key_1, your_device_key_2
 ```
 
-### 3. 配置訂閱來源與設定 (`sources.yaml`)
-您可以在 `sources.yaml` 中自訂關注主題、排斥詞、管線參數與情報來源：
-```yaml
-pipeline_settings:
-  title_filter_enabled: true
-  enable_two_stage_humanizer: true
-  active_prompt_template: editorial     # 對應 prompts/editorial.md（或可選歷史模板 solopreneur.md）
-  max_candidate_pool: 50
-  serendipity_ratio: 0.28               # 跨界靈感抽取比例 (28%)
-  max_output_items: 15
+### 3. 設定
+- `sources.yaml`：訂閱來源、關注與排斥主題、候選池大小、熱榜平台（`hotlist`）、版型與網站資訊。各欄位的說明寫在檔案裡。
+- `config/topics.txt`：趨勢雷達追蹤的主題，使用 TrendRadar 的規則語法。想追蹤什麼就在這裡增減。
+- `prompts/editorial.md`：專欄與要聞的寫作規範。
 
-profile:
-  interests:
-    - 產業鏈利潤池位移與護城河消長、定價權轉移與商業化阻力
-    - 基礎模型大宗商品化後，邊緣運算與自適應中介層架構演進
-    - 垂直領域跨界機制創新、二階效應與長期價值捕獲
-  negative_topics:
-    - 實體庫存、代購代銷、接案外包、炒幣空投、純新手語法教學、企業公關買榜
-
-sources:
-  - name: Latent Space (AI產品落地)
-    url: https://www.latent.space/feed
-    category: curated_rss
-    enabled: true
-```
+`interests` 建議只寫「想看什麼題材」。若寫成「利潤池轉移」這類結論，模型每天都會寫出同一個論點。
 
 ---
 
@@ -113,20 +106,31 @@ sources:
 python pipeline.py
 ```
 
-### 2. 測試模式 (免污染資料庫)
+### 2. 安靜收集
+只抓熱榜與 RSS 存進 `output/`，不呼叫 LLM、不推播。一天多跑幾次，在榜時間與趨勢才會準，也不會漏掉兩次出刊之間被擠下去的文章：
+```bash
+python pipeline.py --collect
+```
+
+### 3. 環境體檢
+```bash
+python pipeline.py --doctor
+```
+
+### 4. 測試模式 (免污染資料庫)
 忽略重複紀錄並跳過歷史防重寫入，方便快速測試 Prompt 效果與版型：
 ```bash
 python pipeline.py --test --force
 ```
 
-### 3. 產生文章網站並在本機預覽
+### 5. 產生文章網站並在本機預覽
 ```bash
 python site_builder.py                 # 產生到 _site/
 python -m http.server 8000 -d _site    # 瀏覽 http://localhost:8000
 ```
 網站標題、網址等設定在 `sources.yaml` 的 `site:` 區塊。
 
-### 4. 啟動 Web 視覺化管理後台
+### 6. 啟動 Web 視覺化管理後台
 ```bash
 python app.py
 ```
@@ -139,16 +143,31 @@ python app.py
 ```text
 QuietRadar/
 ├── .github/workflows/
-│   ├── radar.yml          # GitHub Actions 定時自動化排程 (Asia/Taipei 時區)
+│   ├── radar.yml          # 每日出刊
+│   ├── collect.yml        # 一天數次安靜收集
 │   └── site.yml           # 建置文章網站並發佈到 GitHub Pages
 ├── data/
 │   ├── archive/           # 歷史電子報與蒸餾結構化 JSON 自動存檔
-│   └── signals/           # 30 天歷史訊號記帳庫 (Signal Ledger)
+│   ├── signals/           # 30 天歷史訊號記帳庫 (Signal Ledger)
+│   └── trends/            # 每日趨勢快照（趨勢雷達的基準線）
 ├── prompts/
-│   ├── editorial.md       # 核心專欄 Prompt 模板（天下雜誌、彭博商業周刊資深總編輯風格）
-│   └── solopreneur.md     # 歷史相容 Prompt 模板
+│   ├── editorial.md       # 專欄與要聞的寫作規範
+│   └── archive/           # 舊版模板
+├── config/topics.txt      # 趨勢雷達追蹤的主題
+├── quietradar/
+│   ├── collector.py       # 收集：RSS、熱榜、TrendRadar 資料庫
+│   ├── stories.py         # 事件聚合、佐證強度、槓鈴候選池
+│   ├── trends.py          # 主題升降溫、追蹤天數、熱榜溫差
+│   ├── enrich.py          # 原文補全
+│   ├── editor.py          # LLM 撰稿、來源契約、角注
+│   ├── briefs.py          # 今日要聞
+│   ├── factcheck.py       # 審稿：數字查核、重複論點
+│   ├── newsletter.py      # 電子報渲染
+│   ├── bark.py            # Bark 分頁與推播
+│   ├── text.py            # 在地化與文字清洗
+│   └── doctor.py          # 環境體檢
 ├── app.py                 # 現代化視覺控制台伺服器 (原生標準函式庫高效實作)
-├── pipeline.py            # 核心管線：抓取、漏斗、LLM 蒸餾、雙階段洗滌、注釋對齊與 Bark 推播
+├── pipeline.py            # 出刊流程與命令列入口
 ├── signal_ledger.py       # 歷史訊號記帳引擎與語義去重
 ├── topic_planner.py       # 自動選題：分類法、近期主線備忘、分類與標籤正規化
 ├── site_builder.py        # 文章網站產生器（首頁、文章、分類、標籤、RSS、封面圖）
@@ -183,4 +202,6 @@ Pages 尚未開啟時，流程只會建置網站、不發佈，也不會報錯�
 
 ## 📜 授權協議
 
-本專案採用 [MIT License](LICENSE) 開源授權。
+QuietRadar 自己的程式碼採用 [MIT License](LICENSE)。
+
+收集層相依的 [TrendRadar](https://github.com/sansan0/TrendRadar) 採用 **GPL-3.0**，由 pip 另外安裝，原始碼不在本儲存庫。若要把兩者合在一起散布（例如打包成執行檔、Docker 映像或交付給客戶），整體須依 GPL-3.0 授權。
