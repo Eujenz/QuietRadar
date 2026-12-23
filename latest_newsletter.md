@@ -1,39 +1,33 @@
-> 出刊時間：2026-12-22 12:03 ｜ 本期精選：7 則
+> 出刊時間：2026-12-23 11:29 ｜ 本期精選：4 則
 
 ---
 
-# 當模型智力變成白菜價，模型商卻把梯子收走了
+# 當 AI 開始接廣告案與寫前端碼，專業服務的利潤池正流向「判斷力」那一邊
 
-Anthropic 同一天釋出兩個訊號：Opus 5.6 以不到前任狀態一半的單位任務成本，拿下智力指數榜首[¹](https://simonwillison.net/2026/Dec/21/artificial-analysis/)；Y Combinator 合夥人則揭露，AI 原生創業團隊在批次期間就能衝上 200 萬美元年化經常性收入[²](https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/)。但同樣一天，Anthropic 聯合創始人宣佈：下一代 Opus 將封鎖大語言模型預訓練研究，理由是模型愈來愈擅長發現「算力乘數」[³](https://simonwillison.net/2026/Dec/21/claude-5-6/)。三則新聞指向同一個結構性轉折——**模型層的智力正在商品化，但掌握模型的平臺正收緊對下游開發者的管制權，利潤池加速流向編排、驗證與應用層。**
+OpenAI 推出 ChatGPT for Marketing，幾分鐘產出完整行銷企劃[¹](https://www.woshipm.com/ai/6514995.html)；前端工程師卻能一眼辨識 AI 寫出的程式碼[²](https://juejin.cn/post/7721676198662340617)；Atlassian 創辦人直呼「全黑工廠是廢話」[³](https://latent.space/p/atlassian/)。三則看似無關的訊號，共同指向同一個結構性位移：當生成式 AI 把專業服務的「產出」成本壓近零，價值捕獲點不會消失，而是轉移到能夠定義標準、驗證品質、承擔後果的判斷層。
 
-### 智力曲線彎得比預期更陡
+### 「半升光」與一萬元預算：行銷公司的標準化作業被打包了
 
-Artificial Analysis 的基準測試把 Opus 5.6 的智力指數定在 65 分，比前冠軍 Fable 5.2 高 3 分、比 Opus 5.5 高 10 分；更關鍵的是，其「低強度」模式得分 59，已經超過上一代「最高強度」的 55[¹](https://simonwillison.net/2026/Dec/21/artificial-analysis/)。Latent Space 直指核心：這是「智力成本 10 倍下跌」的時刻[⁴](https://latent.space/p/ainews-claude-opus-sonnet-5-6/)。Sonnet 5.6 維持原價卻大幅升級[³](https://simonwillison.net/2026/Dec/21/claude-5-6/)，意味著開發者用同樣預算能買到顯著更強的推理能力。當單位智力價格跌破心理門檻，「模型夠不夠聰明」不再是瓶頸，瓶頸轉移到「模型願不願意讓你用」以及「你能不能把它串進生產流程」。
+作者把一款虛構的鈦杯交給 ChatGPT for Marketing，從市場調研、命名定位、完整 Campaign、物料製作到投放方案與 ROI 測算，AI 在對話中全盤產出[¹](https://www.woshipm.com/ai/6514995.html)。它甚至替杯子起名「半升光」，捕捉到銀色杯身紋理折射光線的細節，並寫出「開會剛喝一口茶，突然有人說接著你講兩句，你低著頭沒說話，因為嘴裡的兩片茶葉還沒找到地方吐」這樣的場景文案。這套流程若交給傳統廣告公司，需要開會、討論、提案、修改，動輒數週；AI 幾分鐘完成。但細看方案，它給出的是「標準化的專業產出」——符合教科書邏輯、覆蓋所有必要交付項、甚至連 14 天投放排程都排好了。缺的是對特定品牌資產的深度判斷、對風險的預判、以及當方案執行偏離預期時的應變責任。客戶買的不再是「做出這些東西」，而是「決定這些東西好不好、敢不敢上線」。
 
-### 平臺收梯子：把算力乘數關在自家後院
+### 一眼看穿的前端碼：產出不等於交付
 
-Anthropic 給出的理由直白：模型愈來愈擅長發現「算力乘數」——用同樣算力訓練出更強模型的演演演演算法捷徑[³](https://simonwillison.net/2026/Dec/21/claude-5-6/)。若這類捷徑變得觸手可及，強大 AI 的風險會擴散得更快。邏輯自洽，但商業意涵尖銳：剛把智力賣給開發者的平臺，轉身封鎖開發者通往下一代智力的探索路徑。這不是安全對齊的技術細節，而是平臺權力的經典劇本——**商品化互補層（智力推理），壟斷增值層（架構搜尋與算力最佳化）**。開發者在 API 端獲得廉價智力，卻在訓練端被切斷向上突圍的可能。
+同樣的邏輯在工程端重演。開發者指出 AI 寫的前端程式碼「一眼就能看出來」：過度抽象的元件結構、缺乏業務語境的命名、通用但不精準的狀態管理、以及對瀏覽器相容效能的盲區[²](https://juejin.cn/post/7721676198662340617)。這些程式碼能跑、能通過測試、甚至能部署，卻缺乏資深工程師基於經驗刻入的防禦性設計。有趣的是，同一週 Simon Willison 發現 Claude Opus 5.6 在整合外掛時，主動發現並回報了一個惡意檔名觸發程式碼執行的安全漏洞[⁴](https://simonwillison.net/2026/Dec/22/datasette-export-database/)——AI 這次扮演的不是生成者，而是驗證者。這揭示了專業服務的新分層：生成層已經商品化，任何人都能要到「能跑的程式碼」或「長得像企劃書的企劃書」；但「能上線的程式碼」與「敢負責的方案」，仍需要人類專家在生成之後、交付之前，把關邏輯、安全、語境與風險。
 
-### 價值外溢：YC 批次裡的 200 萬美元證據
+### Atlassian 的反直覺賭注：人類專家不會被自動化掉
 
-Jared Friedman 在播客中說，下一個大市場是「為代理人而非人類建產品」[²](https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/)。YC 批次內衝上 200 萬美元 ARR 的團隊，不是在比拼誰的基座模型更強，而是在比拼誰能把廉價智力封裝成可驗證、可編排、可計費的原子能力。掘金社群裡，開發者用 AI 寫微信小遊戲上線[⁵](https://juejin.cn/post/7641048219231010862)、抱怨 AI 生成頁面「一眼假」[⁶](https://juejin.cn/post/7717589133097435190)、質疑軟體還能不能賣錢[⁷](https://juejin.cn/post/7718388156839968819)——這些看似零碎的聲音，共同勾勒出應用層的真實邊界：**模型給你 90 分的程式碼，剩下 10 分的工程化、合規、審美與分發，才是有人願意付費的地方。**
+Atlassian CEO Mike Cannon-Brookes 在公開場合直言「Dark Factories Are Total Bullshit」[³](https://latent.space/p/atlassian/)。他的論點不是否認 AI 能力，而是指出專業工作的核心從來不是產出製品，而是協調決策、分配責任、處理例外。Jira 與 Confluence 之所以成為基礎設施，正是因為它們承載了「誰決定做什麼、誰審核、誰負責」這層人類判斷的協作流程。Atlassian 近期的 AI 策略（Rovo 等）也沒有試圖把專家換掉，而是把 AI 嵌入工作流的每個節點——生成草稿、摘要進度、提醒風險——最終決策權仍留給人。這與其說是軟體公司的防守，不如說是對利潤池結構的精準判斷：當生成成本趨近零，稀缺且高價的反而是「確認這東西對不對」的判斷力，以及「出事由我負責」的授權鏈。
 
-這輪平臺轉移剛剛完成。模型層把智力變成標準化輸入，卻把通往下一代智力的鑰匙握在手裡；應用層在廉價智力上疊加編排、驗證與場景知識，成為新的利潤池。贏家不再是擁有最強模型的人，而是控制「模型如何被允許進入生產流程」的編排層與分發管道。下一階段的競爭，將在許可權、審計軌跡與例外處理機制上展開——那才是平臺真正的護城河。
+這不是專業服務的終結，而是分層重組。生成層商品化，驗證層與判斷層升值。下一波利潤池在誰手裡？掌握評價標準、擁有客戶信任、能為結果負責的那一方。模型產出再完美，沒有人類專家在迴圈裡簽名，它永遠只是草稿。
 
 ---
 
-1. [Quoting Artificial Analysis](https://simonwillison.net/2026/Dec/21/artificial-analysis/) · Simon Willison (AI實戰筆記)
+1. [✨ OpenAI把廣告公司裝進了ChatGPT，乙方瑟瑟發抖](https://www.woshipm.com/ai/6514995.html) · 人人都是產品經理
 
-2. [How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator](https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/) · Latent Space (AI產品落地)
+2. [為什麼 AI 寫的前端程式碼，一眼就能看出來？](https://juejin.cn/post/7721676198662340617) · 掘金熱門
 
-3. [Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you](https://simonwillison.net/2026/Dec/21/claude-5-6/) · Simon Willison (AI實戰筆記)
+3. [Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes](https://latent.space/p/atlassian/) · Latent Space (AI產品落地)
 
-4. [[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy](https://latent.space/p/ainews-claude-opus-sonnet-5-6/) · Latent Space (AI產品落地)
-
-5. [我用AI做了個微信小遊戲-上線了](https://juejin.cn/post/7641048219231010862) · 掘金熱門
-
-6. [AI 做出來的頁面，為什麼一眼就能看出來](https://juejin.cn/post/7717589133097435190) · 掘金熱門
-
-7. [AI 都快把軟體做成白菜價了，為什麼還有人願意花錢買軟體？](https://juejin.cn/post/7718388156839968819) · 掘金熱門
+4. [datasette-export-database 0.3a3](https://simonwillison.net/2026/Dec/22/datasette-export-database/) · Simon Willison (AI實戰筆記)
 
 ---
