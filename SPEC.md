@@ -111,8 +111,8 @@ flowchart TD
 
 ### 4.3 認知引擎與免費高容錯備援鏈 (Cognitive Engine & Failover Chain)
 - **接口標準**：OpenAI-Compatible Chat Completions API（啟用 SSE 串流以避免連線掛起）。
-- **模型選擇**：主模型由 `LLM_MODEL` 指定（未設定時為 `baidu/ernie-5.5-flash-preview:free`），失敗時依序退回備援：
-  1. `baidu/ernie-5.5-flash-preview:free`（中文母語模型；固定由 baidu 提供推論、開啟 reasoning）
+- **模型選擇**：主模型由 `LLM_MODEL` 指定（未設定時為 `nvidia/nemotron-3.5-super-vl:free`），失敗時依序退回備援：
+  1. `nvidia/nemotron-3.5-super-vl:free`（主模型；開啟 reasoning）
   2. `nvidia/nemotron-3-ultra-550b-a55b:free`（備援）
   - 改用 `anthropic/` 模型（如 `anthropic/claude-sonnet-5.5`）時自動不送 `temperature`。
 - **閘道防禦標頭**：注入 `HTTP-Referer` 與 `X-Title`，確保 OpenRouter 閘道無延遲路由。

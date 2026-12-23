@@ -685,11 +685,11 @@ def strip_structure_labels(overview: str) -> str:
     return re.sub(r'\n{3,}', "\n\n", cleaned)
 
 
-DEFAULT_LLM_MODEL = "baidu/ernie-5.5-flash-preview:free"
+DEFAULT_LLM_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 
-# 主模型失敗時依序嘗試（皆為 OpenRouter 免費模型；nemotron-3-super:free 已於 2026-11 下架）
+# 主模型失敗時依序嘗試（皆為 OpenRouter 免費模型；ernie-5.5-flash-preview:free 自 2026-12-07 起回應 404，已移除）
 FALLBACK_LLM_MODELS = [
-    "baidu/ernie-5.5-flash-preview:free",
+    "nvidia/nemotron-3.5-super-vl:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
 ]
 
@@ -699,6 +699,10 @@ FALLBACK_LLM_MODELS = [
 MODEL_REQUEST_OVERRIDES: Dict[str, Dict[str, Any]] = {
     "baidu/": {
         "provider": {"only": ["baidu"], "allow_fallbacks": False},
+        "reasoning": {"enabled": True},
+    },
+    # 免費端點僅由 Nvidia 提供，不需鎖定供應商；推理預設關閉，需明確開啟
+    "nvidia/nemotron-3.5-super-vl": {
         "reasoning": {"enabled": True},
     },
 }
