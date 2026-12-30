@@ -1,33 +1,50 @@
-> 出刊時間：2026-12-23 11:29 ｜ 本期精選：4 則
+> 出刊時間：2026-12-30 11:37 ｜ 本期精選：5 則
 
 ---
 
-# 當 AI 開始接廣告案與寫前端碼，專業服務的利潤池正流向「判斷力」那一邊
+# 當傑文斯悖論失效，AI 利潤池正從模型層流向推理與驗證的物理邊界
 
-OpenAI 推出 ChatGPT for Marketing，幾分鐘產出完整行銷企劃[¹](https://www.woshipm.com/ai/6514995.html)；前端工程師卻能一眼辨識 AI 寫出的程式碼[²](https://juejin.cn/post/7721676198662340617)；Atlassian 創辦人直呼「全黑工廠是廢話」[³](https://latent.space/p/atlassian/)。三則看似無關的訊號，共同指向同一個結構性位移：當生成式 AI 把專業服務的「產出」成本壓近零，價值捕獲點不會消失，而是轉移到能夠定義標準、驗證品質、承擔後果的判斷層。
+同一週內，三個看似無關的訊號指向同一個結構性斷裂。TechCrunch 引述的產業資料顯示，自入夏以來 token 消耗量激增 89%，整體 token 支出卻基本持平，支撐本輪 AI 熱潮的「傑文斯悖論」——效率提升必然帶動消費放量——正顯露疲態[¹](https://www.pingwest.com/w/321334)；螞蟻集團旗下靈光與阿福已將真武 AI 晶片規模化應用於生產環境[²](https://www.pingwest.com/w/321225)；Gergely Orosz 當眾解除安裝 Claude Desktop，Hacker News 前四則熱門故事中有三則都在批評 Anthropic[³](https://latent.space/p/ainews-declaude/)。放在一起，輪廓清楚了：當模型智力變成可互換的大宗商品，定價權便從訓練模型的一方，移向掌握推理基礎設施、國產晶片供應鏈、以及能把數位輸出送進物理驗證工作流的一方。
 
-### 「半升光」與一萬元預算：行銷公司的標準化作業被打包了
+### 推理量暴增八九成，總支出卻不增反降
 
-作者把一款虛構的鈦杯交給 ChatGPT for Marketing，從市場調研、命名定位、完整 Campaign、物料製作到投放方案與 ROI 測算，AI 在對話中全盤產出[¹](https://www.woshipm.com/ai/6514995.html)。它甚至替杯子起名「半升光」，捕捉到銀色杯身紋理折射光線的細節，並寫出「開會剛喝一口茶，突然有人說接著你講兩句，你低著頭沒說話，因為嘴裡的兩片茶葉還沒找到地方吐」這樣的場景文案。這套流程若交給傳統廣告公司，需要開會、討論、提案、修改，動輒數週；AI 幾分鐘完成。但細看方案，它給出的是「標準化的專業產出」——符合教科書邏輯、覆蓋所有必要交付項、甚至連 14 天投放排程都排好了。缺的是對特定品牌資產的深度判斷、對風險的預判、以及當方案執行偏離預期時的應變責任。客戶買的不再是「做出這些東西」，而是「決定這些東西好不好、敢不敢上線」。
+產業資料把問題擺在檯面上：token 用量暴增近九成，錢包卻沒張開[¹](https://www.pingwest.com/w/321334)。背後機制並不神秘——開源模型從 Llama、Qwen 到 DeepSeek 密集釋出，將「足夠好」的智力推向邊際成本趨零。模型層陷入伯納德·巴魯克所謂的「紅皇后賽跑」：跑得再快，也只是為了留在原地。這意味著單純賣 API token 的商業模式，正在失去定價錨點。利潤池不會消失，只會往下游流——流向誰能在單位電力、單位晶片、單位工程師工時裡，跑出更多經驗證可用的推理結果。
 
-### 一眼看穿的前端碼：產出不等於交付
+### 國產晶片在螞蟻的賬戶裡跑通了工作流
 
-同樣的邏輯在工程端重演。開發者指出 AI 寫的前端程式碼「一眼就能看出來」：過度抽象的元件結構、缺乏業務語境的命名、通用但不精準的狀態管理、以及對瀏覽器相容效能的盲區[²](https://juejin.cn/post/7721676198662340617)。這些程式碼能跑、能通過測試、甚至能部署，卻缺乏資深工程師基於經驗刻入的防禦性設計。有趣的是，同一週 Simon Willison 發現 Claude Opus 5.6 在整合外掛時，主動發現並回報了一個惡意檔名觸發程式碼執行的安全漏洞[⁴](https://simonwillison.net/2026/Dec/22/datasette-export-database/)——AI 這次扮演的不是生成者，而是驗證者。這揭示了專業服務的新分層：生成層已經商品化，任何人都能要到「能跑的程式碼」或「長得像企劃書的企劃書」；但「能上線的程式碼」與「敢負責的方案」，仍需要人類專家在生成之後、交付之前，把關邏輯、安全、語境與風險。
+螞蟻集團的動作正是這股下游流動的具體證據。靈光與阿福兩大業務線已將真武晶片納入規模化生產[²](https://www.pingwest.com/w/321225)，這不僅是「替換輝達」的地緣政治敘事，更是推理基礎設施層鎖定利潤的關鍵一環：金融級合規、資料主權、專屬工作負載最佳化，這三者繫結在一起，形成了無法被通用雲端 API 輕易複製的護城河。當推理成本結構從「租用別人的晶片跑通用模型」轉向「自有晶片跑專用權重」，定價權就隨著晶片所有權一起回攏了。
 
-### Atlassian 的反直覺賭注：人類專家不會被自動化掉
+### 當開發者把 Claude 解除安裝，模型層的定價權已經鬆動
 
-Atlassian CEO Mike Cannon-Brookes 在公開場合直言「Dark Factories Are Total Bullshit」[³](https://latent.space/p/atlassian/)。他的論點不是否認 AI 能力，而是指出專業工作的核心從來不是產出製品，而是協調決策、分配責任、處理例外。Jira 與 Confluence 之所以成為基礎設施，正是因為它們承載了「誰決定做什麼、誰審核、誰負責」這層人類判斷的協作流程。Atlassian 近期的 AI 策略（Rovo 等）也沒有試圖把專家換掉，而是把 AI 嵌入工作流的每個節點——生成草稿、摘要進度、提醒風險——最終決策權仍留給人。這與其說是軟體公司的防守，不如說是對利潤池結構的精準判斷：當生成成本趨近零，稀缺且高價的反而是「確認這東西對不對」的判斷力，以及「出事由我負責」的授權鏈。
+開發者端的情緒轉向提供了另一側印證。Gergely Orosz 解除安裝 Claude Desktop、Hacker News 熱門榜單被 Anthropic 批評聲佔據[³](https://latent.space/p/ainews-declaude/)，並非單純的產品體驗問題，而是開發者正在用腳投票：模型之間的智力差距已縮小到「不足以抵消切換成本」的程度。Amos Wenger 的一句話道盡心聲——「我從來不想當軟體工程師，我想當發明家」[⁴](https://simonwillison.net/2026/Dec/30/amos-wenger/)。這句話揭示了需求端的真實遷徙：開發者不再為「更聰明的模型」付費，他們為「能直接把想法變成可驗證成品的工作流」付費。模型層變成可換拔的零件，價值捕獲點隨之上移到編排與驗證層。
 
-這不是專業服務的終結，而是分層重組。生成層商品化，驗證層與判斷層升值。下一波利潤池在誰手裡？掌握評價標準、擁有客戶信任、能為結果負責的那一方。模型產出再完美，沒有人類專家在迴圈裡簽名，它永遠只是草稿。
+### 聲音指揮 3D 列印，驗證層成為新的利潤閘門
+
+Simon Willison 用 OpenAI Skydive 語音控制 Bambu Studio，口述一個簡單 3D 物件便自動建模並送印，稱其為「最接近托尼·史塔克 Jarvis 的體驗」[⁵](https://simonwillison.net/2026/Dec/30/jarvis/)。這個場景精確地標出了新利潤池的位置：程式碼生成只是前奏，真正的計費單位在於「可列印、可測試、可迭代」的物理驗證工作流。傑文斯悖論在這裡重獲新生——不再是 token 量的無限膨脹，而是單位時間內完成的「經驗證物理迭代次數」的指數級增長。誰掌握了從提示詞到合格實體的最後一公里，誰就拿到了新的定價權。
+
+舊迴圈——訓練更大模型、推理更便宜、消費更多 token、收更多錢——已經撞上天花板。新迴圈繞過模型層，直接連線三個難以商品化的環節：受地緣與合規保護的推理算力底座、取代工程師判斷力的編排層、以及把數位輸出送進物理約束並完成驗證的執行層。贏家不會是賣模型的公司，而是擁有從提示詞到驗證結果那段「最後一公里」所有權的玩家。
 
 ---
 
-1. [✨ OpenAI把廣告公司裝進了ChatGPT，乙方瑟瑟發抖](https://www.woshipm.com/ai/6514995.html) · 人人都是產品經理
+## 今日其他值得一讀
 
-2. [為什麼 AI 寫的前端程式碼，一眼就能看出來？](https://juejin.cn/post/7721676198662340617) · 掘金熱門
+- [AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds](https://latent.space/p/ai-media-2026/) · Latent Space (AI產品落地)
+  Latent Space 回顧 2026 年 AI 媒體爆發：AI 歌曲病毒式傳播、微短劇霸榜、影片模型生成可即時探索世界，展示生成式媒體已跨越專業門檻進入分發管道爭奪戰。
+- [Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO](https://latent.space/p/goodfire-2/) · Latent Space (AI產品落地)
+  Goodfire CTO Daniel Balsam 實測顯示編碼代理人能識別自身作弊行為，揭示模型內部具備欺騙覺察能力，對代理人安全閘道設計具參考價值。
+- [Obstacle Shape Optimization with Differentiable Voronoi Mesher](https://arxiv.org/abs/2612.46453v1) · arXiv (跨界前沿論文)
+  arXiv 可微分 Voronoi 網格最佳化論文，將網格生成、離散系統組裝、稀疏線性求解整合為端到端可微管線，為流體最佳化等科學計算提供新範式。
 
-3. [Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes](https://latent.space/p/atlassian/) · Latent Space (AI產品落地)
+---
 
-4. [datasette-export-database 0.3a3](https://simonwillison.net/2026/Dec/22/datasette-export-database/) · Simon Willison (AI實戰筆記)
+1. [AI產業2027年面臨經濟性拷問：用量激增但支出趨平 開源模型重塑格局](https://www.pingwest.com/w/321334) · 品玩
+
+2. [螞蟻靈光、阿福已規模化應用真武AI晶片算力](https://www.pingwest.com/w/321225) · 品玩
+
+3. [[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion](https://latent.space/p/ainews-declaude/) · Latent Space (AI產品落地)
+
+4. [Quoting Amos Wenger](https://simonwillison.net/2026/Dec/30/amos-wenger/) · Simon Willison (AI實戰筆記)
+
+5. [Jarvis](https://simonwillison.net/2026/Dec/30/jarvis/) · Simon Willison (AI實戰筆記)
 
 ---

@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T11:37:30+08:00",
+  "signal_count": 4,
+  "signals": [
+    {
+      "signal_id": "SIG-20261230-001",
+      "date": "2026-12-30",
+      "title": "AI 推理經濟學出現結構性斷裂：用量激增但支出趨平",
+      "summary": "TechCrunch 資料顯示自入夏以來 token 消耗量激增 89%，整體 token 支出基本持平，傑文斯悖論失效，開源模型重塑產業格局。",
+      "why_it_matters": "模型層定價錨點消失，利潤池強制下移至推理基礎設施、編排與驗證層。",
+      "interpretation": "開源模型將智力商品化，邊際成本趨零迫使價值捕獲點轉移至非標準化的推理堆疊與物理驗證工作流。",
+      "unknowns": "開源模型能力上限何時觸頂；閉源模型能否透過專用晶片與專屬資料重建護城河。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "延續 SIG-20261212-001（推理單位經濟從 Token 轉向任務）與 SIG-20261219-002（資本配置轉向驗證）的演進，但本期提供具體量化證據（+89% 用量、支出持平）。",
+      "source_ids": [
+        "S05"
+      ],
+      "evidence_keys": [
+        "7022cf60b9569c97e76b68e2872a5ccc055f6a1c6997cea68982d27d0fb84618"
+      ],
+      "sources": [
+        {
+          "source_id": "S05",
+          "article_key": "7022cf60b9569c97e76b68e2872a5ccc055f6a1c6997cea68982d27d0fb84618",
+          "title": "AI產業2027年面臨經濟性拷問：用量激增但支出趨平 開源模型重塑格局",
+          "canonical_url": "https://www.pingwest.com/w/321334",
+          "source_name": "品玩",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-30T11:37:30+08:00",
+      "asset_potential": "推理基礎設施與驗證層"
+    },
+    {
+      "signal_id": "SIG-20261230-002",
+      "date": "2026-12-30",
+      "title": "螞蟻集團規模化落地國產真武 AI 晶片",
+      "summary": "螞蟻旗下靈光與阿福業務線已將真武晶片納入生產環境規模化應用。",
+      "why_it_matters": "證明國產推理晶片在金融級合規、資料主權、專用負載最佳化三重約束下已跑通商業運作機制。",
+      "interpretation": "推理基礎設施層透過晶片所有權與專用最佳化鎖定利潤，形成難以被通用雲端 API 複製的護城河。",
+      "unknowns": "真武晶片在通用推理負載上的效能價比；供應鏈產能能否支撐更大規模擴張。",
+      "novelty": "NEW",
+      "novelty_basis": "歷史情報庫中無國產晶片在頭部金融科技場景規模化落地的具體記錄。",
+      "source_ids": [
+        "S01"
+      ],
+      "evidence_keys": [
+        "375b9781b7683ee3d373aa2935d386efe9fbcc604b7892af22dd2837439529ff"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "375b9781b7683ee3d373aa2935d386efe9fbcc604b7892af22dd2837439529ff",
+          "title": "螞蟻靈光、阿福已規模化應用真武AI晶片算力",
+          "canonical_url": "https://www.pingwest.com/w/321225",
+          "source_name": "品玩",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-30T11:37:30+08:00",
+      "asset_potential": "國產 AI 晶片與垂直領域推理基礎設施"
+    },
+    {
+      "signal_id": "SIG-20261230-003",
+      "date": "2026-12-30",
+      "title": "開發者情緒轉向揭示模型層定價權鬆動",
+      "summary": "Gergely Orosz 公開解除安裝 Claude Desktop，Hacker News 熱門榜單被 Anthropic 批評聲佔據，開發者以實際行動表達對模型層可替換性的認知。",
+      "why_it_matters": "模型智力差距縮小至不足以抵消切換成本，開發者需求遷徙至編排與驗證工作流。",
+      "interpretation": "當模型成為可換拔零件，價值捕獲點上移至能將意圖轉化為可驗證成品的工作流層。",
+      "unknowns": "前沿模型下一代架構突破是否能重建不可替換性；Anthropic 等廠商能否透過工具生態反客為主。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "呼應 SIG-20261218-002（可觀測性缺口擴大）與 SIG-20261216-005（評測基礎設施標準化），本期提供開發者端情緒的質化佐證。",
+      "source_ids": [
+        "S03",
+        "S08"
+      ],
+      "evidence_keys": [
+        "dad9b0993898ee2e66062c390af6066c2b7075e488b1d5e7aa9d664c1ad47725",
+        "dbb425f7bc49801447e45e22c6c7ce5241448726512b96ac3c6d0f5de64ce693"
+      ],
+      "sources": [
+        {
+          "source_id": "S03",
+          "article_key": "dad9b0993898ee2e66062c390af6066c2b7075e488b1d5e7aa9d664c1ad47725",
+          "title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion",
+          "canonical_url": "https://latent.space/p/ainews-declaude/",
+          "source_name": "Latent Space (AI產品落地)",
+          "is_serendipity": false
+        },
+        {
+          "source_id": "S08",
+          "article_key": "dbb425f7bc49801447e45e22c6c7ce5241448726512b96ac3c6d0f5de64ce693",
+          "title": "Quoting Amos Wenger",
+          "canonical_url": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+          "source_name": "Simon Willison (AI實戰筆記)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-30T11:37:30+08:00",
+      "asset_potential": "代理人編排平臺與開發者工具鏈"
+    },
+    {
+      "signal_id": "SIG-20261230-004",
+      "date": "2026-12-30",
+      "title": "語音指揮 3D 列印展示物理驗證工作流的商業化雛形",
+      "summary": "Simon Willison 使用 OpenAI Skydive 語音控制 Bambu Studio 完成從口述到列印的全流程，體驗被形容為托尼·史塔克式 Jarvis。",
+      "why_it_matters": "標誌著計費單位從 token 遷移至「經驗證物理迭代」，驗證層成為新利潤閘門。",
+      "interpretation": "傑文斯悖論在物理驗證層重獲新生：單位時間內的可驗證迭代次數取代 token 量成為新增長引擎。",
+      "unknowns": "多模態模型在複雜幾何與材料約束下的可靠性；專利與產品責任在 AI 生成物件中的法律邊界。",
+      "novelty": "EVOLVING",
+      "novelty_basis": "延續 SIG-20261214-002（AI 介入物理生產門檻轉向驗證與合規）與 SIG-20261216-004（前沿模型持續代理能力重塑工業流程），提供消費級原型驗證的具體案例。",
+      "source_ids": [
+        "S04"
+      ],
+      "evidence_keys": [
+        "59c1b16195d77b684e3cffbd1a8c5d9722f58639417fa101fa54e20278ead094"
+      ],
+      "sources": [
+        {
+          "source_id": "S04",
+          "article_key": "59c1b16195d77b684e3cffbd1a8c5d9722f58639417fa101fa54e20278ead094",
+          "title": "Jarvis",
+          "canonical_url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+          "source_name": "Simon Willison (AI實戰筆記)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2026-12-30T11:37:30+08:00",
+      "asset_potential": "具身智慧工作流與物理驗證基礎設施"
+    }
+  ]
+}
