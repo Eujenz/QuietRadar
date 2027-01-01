@@ -236,22 +236,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <label class="block text-[11px] font-mono text-slate-300 mb-1">
                   每篇內文研讀字數 (字元)
                 </label>
-                <input type="number" id="cfg-snippet-len" min="0" max="10000" step="100" class="w-full bg-dark-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-slate-200 focus:border-amber-500 focus:outline-none" placeholder="預設 900 (填 0 代表完整不截斷)">
+                <input type="number" id="cfg-snippet-len" min="0" max="10000" step="100" class="w-full bg-dark-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-slate-200 focus:border-amber-500 focus:outline-none" placeholder="預設 1400 (填 0 代表完整不截斷)">
                 <p class="text-[10px] text-slate-500 mt-1">一般 800~1500 字可涵蓋完整核心論點。填 0 代表全送。</p>
               </div>
               <div>
                 <label class="block text-[11px] font-mono text-slate-300 mb-1">
                   送入研讀候選池上限 (篇數)
                 </label>
-                <input type="number" id="cfg-max-pool" min="5" max="100" step="1" class="w-full bg-dark-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-slate-200 focus:border-amber-500 focus:outline-none" placeholder="建議 30~50 篇">
+                <input type="number" id="cfg-max-pool" min="5" max="100" step="1" class="w-full bg-dark-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-slate-200 focus:border-amber-500 focus:outline-none" placeholder="建議 15~25 篇">
                 <p class="text-[10px] text-slate-500 mt-1">單次送進大模型大腦的候選總數（自動配置約 28% 跨界漫遊素材）。</p>
               </div>
               <div>
                 <label class="block text-[11px] font-mono text-slate-300 mb-1">
-                  最終精選篇數上限 (篇數)
+                  今日要聞上限 (則數)
                 </label>
-                <input type="number" id="cfg-max-output" min="3" max="30" step="1" class="w-full bg-dark-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-slate-200 focus:border-amber-500 focus:outline-none" placeholder="預設 15 篇 (AI 品質自適應)">
-                <p class="text-[10px] text-slate-500 mt-1">大模型依素材質量自由精選，寧缺毋濫；維持 7~8成核心 : 2~3成跨界。</p>
+                <input type="number" id="cfg-max-output" min="1" max="10" step="1" class="w-full bg-dark-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-slate-200 focus:border-amber-500 focus:outline-none" placeholder="預設 5 則">
+                <p class="text-[10px] text-slate-500 mt-1">專欄只深寫一件事，其他重要事件放進今日要聞。</p>
               </div>
             </div>
             <button onclick="savePipelineSettings()" class="w-full bg-amber-500 hover:bg-amber-600 text-dark-950 font-bold py-2 rounded-lg text-sm transition shadow-lg shadow-amber-500/20">
@@ -485,9 +485,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (document.getElementById('cfg-title-filter-mode')) {
         document.getElementById('cfg-title-filter-mode').value = ps.title_filter_mode || 'smart';
       }
-      document.getElementById('cfg-snippet-len').value = ps.content_snippet_length !== undefined ? ps.content_snippet_length : 900;
-      document.getElementById('cfg-max-pool').value = ps.max_candidate_pool !== undefined ? ps.max_candidate_pool : 50;
-      document.getElementById('cfg-max-output').value = ps.max_output_items !== undefined ? ps.max_output_items : 15;
+      document.getElementById('cfg-snippet-len').value = ps.content_snippet_length !== undefined ? ps.content_snippet_length : 1400;
+      document.getElementById('cfg-max-pool').value = ps.max_candidate_pool !== undefined ? ps.max_candidate_pool : 20;
+      document.getElementById('cfg-max-output').value = ps.max_briefs !== undefined ? ps.max_briefs : 5;
 
       // 渲染 Output Template
       const tpl = data.output_template || {};
@@ -641,9 +641,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           title_filter_enabled,
           enable_two_stage_humanizer,
           title_filter_mode,
-          content_snippet_length: isNaN(snippet_len) ? 900 : snippet_len,
-          max_candidate_pool: isNaN(max_pool) ? 50 : max_pool,
-          max_output_items: isNaN(max_output) ? 15 : max_output
+          content_snippet_length: isNaN(snippet_len) ? 1400 : snippet_len,
+          max_candidate_pool: isNaN(max_pool) ? 20 : max_pool,
+          max_briefs: isNaN(max_output) ? 5 : max_output
         })
       });
       alert('已成功儲存標題前置漏斗、語言洗滌與研讀深度設定！');
@@ -975,13 +975,9 @@ class QuietRadarHandler(BaseHTTPRequestHandler):
                 try:
                     with open("latest_distilled.json", "r", encoding="utf-8") as df:
                         d_data = json.load(df)
-                    from pipeline import generate_newsletter_file
-                    generate_newsletter_file(
-                        d_data.get("items", []),
-                        filepath="latest_newsletter.md",
-                        template=payload,
-                        overview=d_data.get("overview", "")
-                    )
+                    from quietradar.newsletter import render_issue
+                    with open("latest_newsletter.md", "w", encoding="utf-8") as nf:
+                        nf.write(render_issue(d_data, payload))
                 except Exception as e:
                     print(f"Error re-rendering newsletter with new template: {e}")
 
@@ -1045,7 +1041,8 @@ class QuietRadarHandler(BaseHTTPRequestHandler):
 
         elif path == "/api/test_bark":
             try:
-                from pipeline import SimpleBarkNotifier, format_newsletter_markdown
+                from pipeline import SimpleBarkNotifier
+                from quietradar.newsletter import render_issue
                 notifier = SimpleBarkNotifier()
                 if not notifier.device_keys:
                     self._send_json({"status": "warning", "message": "⚠️ 尚未在 .env 中設定有效的 BARK_DEVICE_KEY！"})
@@ -1060,7 +1057,7 @@ class QuietRadarHandler(BaseHTTPRequestHandler):
                         items = d_data.get("items", [])
                         overview = d_data.get("overview", "")
                         # 依據當前最新 sources.yaml 中的 output_template 即時重新格式化！
-                        fresh_content = format_newsletter_markdown(items, template=cur_tpl, overview=overview)
+                        fresh_content = render_issue(d_data, cur_tpl)
                         with open("latest_newsletter.md", "w", encoding="utf-8") as f:
                             f.write(fresh_content)
                         success = notifier.send_digest(items, template=cur_tpl, overview=overview, full_markdown=fresh_content)

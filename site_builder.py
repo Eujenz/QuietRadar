@@ -75,6 +75,10 @@ class Post:
     sources: List[Dict[str, Any]]
     further_reading: List[Dict[str, Any]]
     generated_at: str
+    briefs: List[Dict[str, Any]] = field(default_factory=list)   # 以下四項自 2.0 起才有，舊存檔為空
+    radar: Dict[str, Any] = field(default_factory=dict)
+    gap: List[Dict[str, Any]] = field(default_factory=list)
+    coverage: Dict[str, Any] = field(default_factory=dict)
     body_html: str = ""
     sections: List[Dict[str, Any]] = field(default_factory=list)
     cite_counts: Dict[int, int] = field(default_factory=dict)
@@ -184,6 +188,8 @@ def load_posts(archive_dir: str = ARCHIVE_DIR, include_legacy: bool = False) -> 
             date=date, title=title, dek=topic["dek"], category=topic["category"], tags=topic["tags"],
             body_md=body, sources=sources, further_reading=further,
             generated_at=str(data.get("generated_at") or f"{date}T08:00:00+08:00"),
+            briefs=[b for b in data.get("briefs") or [] if isinstance(b, dict) and b.get("headline") and b.get("what")],
+            radar=data.get("radar") or {}, gap=data.get("attention_gap") or [], coverage=data.get("coverage") or {},
         )
         post.body_html, post.sections, post.cite_counts = render_markdown(body, sources)
         posts.append(post)
@@ -505,13 +511,16 @@ article.post{max-width:720px;margin:0 auto}
 .outline a{font-weight:700;line-height:1.5}
 .outline a:hover{color:var(--accent-ink)}
 .outline small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.sources,.further{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px}
-.sources h2,.further h2{font-size:18px;margin:0 0 12px}
-.sources ol,.further ul{margin:0;padding:0;list-style:none}
+.sources,.further,.briefs,.radar{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px}
+.sources h2,.further h2,.briefs h2,.radar h2{font-size:18px;margin:0 0 12px}
+.sources ol,.further ul,.briefs ol,.radar ul{margin:0;padding:0;list-style:none}
 .sources li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;scroll-margin-top:80px}
+.briefs li{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.briefs h3{font-size:19px;line-height:1.5;margin:0 0 8px}.briefs p{margin:0 0 8px;line-height:1.8}.briefs .meta a{text-decoration:underline;text-underline-offset:3px}
+.radar li{padding:10px 0;border-bottom:1px solid var(--line)}.radar li .meta{display:block}.radar p{margin:2px 0 0}
 .sources li:target{background:var(--mark)}
 .sources .n{font-weight:800;color:var(--accent-ink)}
-.sources a:hover,.further a:hover{text-decoration:underline}
+.briefs a:hover,.radar a:hover,.sources a:hover,.further a:hover{text-decoration:underline}
 .further li{padding:12px 0;border-bottom:1px solid var(--line)}
 .further p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0}
@@ -553,6 +562,13 @@ def tag_slug(tag: str) -> str:
     if ascii_slug and re.fullmatch(r"[\x00-\x7f]+", tag):
         return ascii_slug
     return "t-" + hashlib.sha1(tag.encode("utf-8")).hexdigest()[:8]
+
+
+def ext_link(url: Any, label: Any) -> str:
+    """外部連結；網址來自外部資料，只接受 http(s)。"""
+    if not str(url or "").startswith(("http://", "https://")):
+        return e(label)
+    return f'<a href="{e(url)}" rel="noopener nofollow" target="_blank">{e(label)}</a>'
 
 
 class SiteBuilder:
@@ -685,6 +701,51 @@ class SiteBuilder:
         self.write("picks/index.html", self.layout(
             root="../", path="picks/", title="編輯選讀", description=sub, body=body, current="picks"))
 
+    def briefs_html(self, post: Post) -> str:
+        if not post.briefs:
+            return ""
+        rows = []
+        for n, b in enumerate(post.briefs, 1):
+            links = "、".join(ext_link(s.get("url"), s.get("source_name")) for s in b.get("sources") or [])
+            why = f'<p><strong>為什麼重要</strong>　{e(b["why"])}</p>' if b.get("why") else ""
+            unknown = f'<p><strong>還不確定</strong>　{e(b["unknown"])}</p>' if b.get("unknown") else ""
+            nums = b.get("unverified_numbers")
+            check = f'<p class="meta">查核提示：{e("、".join(nums))} 未能在來源中比對到，請以原文為準。</p>' if nums else ""
+            rows.append(f'<li id="brief-{n}"><h3>{e(b["headline"])}</h3><p>{e(b["what"])}</p>{why}{unknown}{check}'
+                        f'<p class="meta">{e(b.get("evidence_text"))}｜來源：{links}</p></li>')
+        return f'<section class="briefs"><h2>今日要聞</h2><ol>{"".join(rows)}</ol></section>'
+
+    def radar_html(self, post: Post) -> str:
+        from quietradar.newsletter import radar_change
+        out = ""
+        rows = post.radar.get("topics") or []
+        if rows:
+            ready = post.radar.get("ready")
+            note = (f'與過去 {post.radar.get("baseline_days")} 次紀錄相比，依總量校正。' if ready
+                    else "基準資料累積中，先列出今日聲量，還不判斷升降。")
+            items = "".join(
+                f'<li><b>{e(r["topic"])}</b>' + (f' <span class="chip">{e(r["state"])}</span>' if ready else "")
+                + f'<span class="meta">{e(radar_change(r))}</span>'
+                + (f'<p>{e(r["top"])}</p>' if r.get("top") and r.get("state") != "降溫" else "") + "</li>" for r in rows)
+            out += f'<section class="radar"><h2>趨勢雷達</h2><p class="meta">{note}</p><ul>{items}</ul></section>'
+        if post.gap:
+            items = "".join(f'<li>{ext_link(g.get("url"), g.get("title"))}'
+                            f'<span class="meta">{e("、".join(g.get("platforms") or []))}</span></li>' for g in post.gap)
+            out += ('<section class="radar"><h2>熱榜溫差</h2><p class="meta">大眾正在討論、但精選來源還沒報導的話題。'
+                    f'只列標題，未經查證。</p><ul>{items}</ul></section>')
+        return out
+
+    @staticmethod
+    def coverage_text(post: Post) -> str:
+        c = post.coverage
+        if not c:
+            return ""
+        text = (f'本期掃描 {c.get("articles_scanned", 0)} 篇文章與 {c.get("hot_items_scanned", 0)} 則熱榜條目，'
+                f'來源連線 {c.get("sources_ok", 0)}/{c.get("sources_tried", 0)}。')
+        if c.get("unverified_numbers"):
+            text += f'專欄中的 {"、".join(c["unverified_numbers"])} 未能在引用來源中比對到，請以原文為準。'
+        return text
+
     # -- 各頁面 --
     def build_home(self) -> None:
         if not self.posts:
@@ -705,7 +766,14 @@ class SiteBuilder:
         if picks:
             picks_block = (f'<div class="section-title"><h2>編輯選讀</h2><a href="picks/">全部 {len(picks)} 則 →</a></div>'
                            f'{self.picks_html(picks[:6], "")}')
+        today = ""
+        if lead.briefs:
+            rows = "".join(f'<li><a href="{lead.path}#brief-{n}"><b>{e(b["headline"])}</b></a>'
+                           f'<span class="meta">{e(b.get("evidence_text"))}</span></li>' for n, b in enumerate(lead.briefs, 1))
+            today = (f'<div class="section-title"><h2>今日要聞</h2><span class="meta">{lead.display_date}</span></div>'
+                     f'<ul class="picks" style="margin-bottom:44px">{rows}</ul>')
         body = f"""{hero}
+{today}
 <div class="section-title"><h2>最新文章</h2><a href="archive/">全部 {len(self.posts)} 篇 →</a></div>
 <div class="grid">{grid}</div>
 <nav class="cats" aria-label="分類">{cats}</nav>
@@ -785,8 +853,10 @@ class SiteBuilder:
 </div>
 <div class="tags">{tags}</div>
 {sources}
+{self.briefs_html(post)}
+{self.radar_html(post)}
 {further}
-<p class="notice">本文由 {e(self.cfg['title'])} 自動選題、由 AI 依上列來源撰寫，未經人工逐句查證。引用的事實與數字請以原始來源為準。</p>
+<p class="notice">{e(self.coverage_text(post))}本文由 {e(self.cfg['title'])} 自動選題、由 AI 依上列來源撰寫，未經人工逐句查證。引用的事實與數字請以原始來源為準。</p>
 </article>
 {pager}
 {related_html}"""
@@ -824,7 +894,8 @@ class SiteBuilder:
 <h1>關於 {e(self.cfg['title'])}</h1>
 <p>{e(self.cfg['description'])}</p>
 <h2>這個網站怎麼運作</h2>
-<p>每天早上，排程會自動完成四件事：從精選的 RSS 與論文來源抓取新文章；依讀者關注主題過濾並去除重複；由語言模型對照近期已寫過的主線，選出當天的一個論點並寫成一篇專欄；最後驗證每一個引用都對得上真實來源，再產生這個網站並發佈。整個流程沒有人工介入。</p>
+<p>系統一天數次安靜收集精選的 RSS、論文來源與公開熱榜，每天早上出刊一次。出刊時，程式先把不同來源對同一件事的報導合併成事件，計算有幾個獨立來源、是否也在熱榜上；再由語言模型寫出要聞與一篇專欄；最後逐一核對引用是否對得上真實來源、數字是否出現在原文中。整個流程沒有人工介入。</p>
+<p>熱榜只用來了解大眾正在看什麼，不會作為專欄的事實依據。「幾個獨立來源」與升降溫都由程式計算，不是模型的判斷。熱榜收集與事件資料庫使用開源專案 <a href="https://github.com/sansan0/TrendRadar" rel="noopener" target="_blank">TrendRadar</a>。</p>
 <h2>閱讀時請留意</h2>
 <p>文章由 AI 撰寫，可能有理解錯誤或過度推論。每個事實後面都附有來源編號，點擊即可跳到文末的原始連結查證。封面圖為示意用途，並非新聞照片。</p>
 <h2>分類</h2>
@@ -846,7 +917,7 @@ class SiteBuilder:
                 f"<item><title>{e(p.title)}</title><link>{e(link)}</link><guid isPermaLink=\"true\">{e(link)}</guid>"
                 f"<pubDate>{format_datetime(pub)}</pubDate><category>{e(CATEGORIES[p.category]['name'])}</category>"
                 f"<description>{e(p.dek)}</description>"
-                f"<content:encoded><![CDATA[{p.body_html.replace(']]>', ']]]]><![CDATA[>')}]]></content:encoded></item>")
+                f"<content:encoded><![CDATA[{(p.body_html + self.briefs_html(p)).replace(']]>', ']]]]><![CDATA[>')}]]></content:encoded></item>")
         self.write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel><title>{e(self.cfg['title'])}</title><link>{e(self.cfg['base_url'])}/</link>

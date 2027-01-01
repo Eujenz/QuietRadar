@@ -3,9 +3,10 @@ import sys
 import re
 import json
 import logging
-import hashlib
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional, Tuple, Set
+
+from quietradar.text import sanitize_taiwan_terms
 
 # 確保 Windows 控制台輸出支援 UTF-8 (Emoji 與繁體中文)
 if sys.platform == "win32":
@@ -134,11 +135,7 @@ def validate_signals_output(
     3. novelty 必須為 NEW, KNOWN, EVOLVING 之一（大小寫不拘，後續統一規格化）。
     4. 每條 Signal 的 source_ids 不可為空，且每一項均必須在 candidate_map 中。
     """
-    if "__main__" in sys.modules and hasattr(sys.modules["__main__"], "CitationProvenanceError"):
-        CitationProvenanceError = sys.modules["__main__"].CitationProvenanceError
-    else:
-        from pipeline import CitationProvenanceError
-    from pipeline import iter_strings
+    from quietradar.editor import CitationProvenanceError
 
     if signals_data is None:
         return
@@ -184,8 +181,6 @@ def derive_signal_evidence(
     從 run-local 的 source_ids 導出跨次穩定的 evidence_keys (article_key)，
     並關聯來源 metadata。
     """
-    from pipeline import sanitize_taiwan_terms
-
     s_ids = raw_signal.get("source_ids", [])
     evidence_keys: List[str] = []
     sources: List[Dict[str, Any]] = []
@@ -220,8 +215,6 @@ def reconcile_and_build_signals(
        若命中則沿用原本已分配之 signal_id。
     3. 全新訊號依序分配新的 SIG-YYYYMMDD-NNN。
     """
-    from pipeline import sanitize_taiwan_terms
-
     if not raw_signals:
         return []
 

@@ -1,20 +1,30 @@
 pipeline_settings:
   title_filter_enabled: true
-  enable_two_stage_humanizer: false
   title_filter_mode: smart
-  content_snippet_length: 900
-  max_candidate_pool: 15
+  enable_two_stage_humanizer: false
+  # 候選池：先把同一件事的報導聚合成事件，再依佐證強度挑選
+  max_candidate_pool: 20
+  max_articles_per_source: 3
   serendipity_ratio: 0.28
-  max_output_items: 10
+  content_snippet_length: 1400
+  # 摘要過短時補抓原文（只抓入選候選池的文章）
+  fetch_full_text: true
+  # 今日要聞最多幾則
+  max_briefs: 5
+  # 出刊時往回看幾小時的已收集資料；收集資料庫保留幾天
+  collect_window_hours: 48
+  store_retention_days: 14
+  max_article_age_days: 7
   active_prompt_template: editorial
 profile:
   # 讀者關注：同時供 LLM 選定主線，也會被拆成關鍵詞做標題相關性排序
+  # 只寫「想看什麼題材」，不寫「想得到什麼結論」，否則每天都會寫出同一個論點
   interests:
-  - 產業利潤池轉移、商業模式重組、定價權
-  - AI 商業化、落地成本、合規、資料主權
-  - 基礎設施商品化、雲端、晶片、算力、開源模型
-  - 平台權力、生態系競爭、標準之爭、監管
-  - 跨領域科學與技術突破對產業的影響
+  - AI 模型與產品、實際落地成效、成本
+  - 晶片、雲端、資料中心、算力、開源模型
+  - 平台競爭、監管、資料主權、資安
+  - 企業營運、商業模式、勞動市場
+  - 跨領域科學與技術突破
   # 不感興趣：會被拆成關鍵詞，標題命中即在讀取正文前淘汰
   negative_topics:
   - 公關通稿、買榜、例行融資新聞稿
@@ -94,11 +104,27 @@ sources:
   category: cross_domain_ideas
   enabled: true
   serendipity: true
+# 熱榜：由 TrendRadar 抓取。只用來佐證「大眾有沒有在看」與計算趨勢，不會成為專欄的事實來源。
+# 其他平台代號見 https://github.com/ourongxing/newsnow
+hotlist:
+  enabled: true
+  api_url: ""            # 留空使用 TrendRadar 預設的 newsnow 公開服務；自架時填自己的網址
+  request_interval_ms: 1500
+  platforms:
+  - {id: wallstreetcn-hot, name: 華爾街見聞, expected_domain: wallstreetcn.com}
+  - {id: cls-hot, name: 財聯社, expected_domain: cls.cn}
+  - {id: thepaper, name: 澎湃新聞, expected_domain: thepaper.cn}
+  - {id: zhihu, name: 知乎, expected_domain: zhihu.com}
+  - {id: ithome, name: IT之家, expected_domain: ithome.com}
+  - {id: 36kr-quick, name: 36氪快訊, expected_domain: 36kr.com}
+  - {id: hackernews, name: Hacker News}
+  - {id: github-trending-today, name: GitHub Trending, expected_domain: github.com}
+  - {id: producthunt, name: Product Hunt}
 # 文章網站設定（site_builder.py 使用；由 GitHub Actions 自動建置並發佈到 GitHub Pages）
 site:
   title: QuietRadar
-  tagline: 每天一篇，看懂科技產業正在發生的結構變化
-  description: QuietRadar 每天自動從精選來源中選題，寫成一篇有來源可查的科技商業專欄。
+  tagline: 每天一份，看清科技產業今天發生了什麼、該怎麼理解
+  description: QuietRadar 每天自動從精選來源中選題，整理成有來源可查的要聞與一篇深度專欄。
   # 網站的公開網址（RSS、sitemap、社群分享圖會用到）。使用自訂網域時請改這裡。
   base_url: https://eujenz.github.io/QuietRadar
   author: QuietRadar 編輯台

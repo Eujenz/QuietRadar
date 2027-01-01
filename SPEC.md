@@ -1,8 +1,8 @@
 # QuietRadar 專案規格說明書 (System Engineering Specification & Business Charter)
 
-> **版本**：v1.0.0-PROD  
+> **版本**：v2.0.0  
 > **專案代號**：`QuietRadar`  
-> **開源授權**：MIT License（100% Clean-Room 無版權污染，原創著作權歸屬 `Eujenz`）  
+> **開源授權**：QuietRadar 自有程式碼為 MIT License（著作權歸屬 `Eujenz`）；收集層相依套件 TrendRadar 為 GPL-3.0，合併散布時整體須依 GPL-3.0  
 > **評估定位**：供資深系統架構師、創投技術合夥人（Venture Architect）與高階審查 AI 評估之正式規範文件。
 
 ---
@@ -17,7 +17,7 @@
 
 ### 1.2 專案使命 (The Solution)
 `QuietRadar` 是一個**以「一人公司（Solopreneur）」為核心架構的無人值守情報過濾與降噪微型引擎（Micro-Engine）**。  
-系統透過**「標題前置漏斗過濾 ➔ 深度正文清洗 ➔ SHA-256 狀態機防重 ➔ 多層級高容錯 LLM 專欄綜述 ➔ 零接觸多端推播」**的自動化管線，每天僅需運算 1~2 次，即能將百條雜訊濃縮成一篇具備雜誌專欄深度（500~600 字）、直指底層架構的技術決策簡報。
+系統透過**「標題前置漏斗過濾 ➔ 深度正文清洗 ➔ SHA-256 狀態機防重 ➔ 多層級高容錯 LLM 專欄綜述 ➔ 零接觸多端推播」**的自動化管線，每天僅需運算 1~2 次，即能將百條雜訊濃縮成一篇具備雜誌專欄深度、直指底層架構的技術決策簡報。
 
 ---
 
@@ -36,7 +36,7 @@
 - ❌ **無實體庫存與物流**：純代碼與雲端資訊流，資產負債表零實體庫存。
 - ❌ **拒絕 C2C 撮合市集**：不碰雙邊市場爭議、假貨客訴與買賣調解。
 - ❌ **拒絕高級自僱陷阱**：拒絕出賣工時提供手動顧問、外包代工；代碼上線即自動運轉。
-- ❌ **拒絕脆弱非授權爬蟲**：嚴格走標準公開 RSS/Atom 規範與官方合法 API，維護成本近乎為零。
+- ❌ **拒絕脆弱非授權爬蟲**：以公開 RSS/Atom 與 API 為主；熱榜經由 newsnow 公開服務取得，屬第三方服務，中斷時不影響專欄出刊。
 
 ---
 
@@ -44,41 +44,40 @@
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["1. 數據攝取與前置漏斗層 (Ingestion & Funnel)"]
-        S[sources.yaml 配置來源] --> F[RSS / Atom 抓取模組]
-        F --> TF{標題前置漏斗<br>Title-First Funnel}
-        TF -- 命中排斥黑名單 --> D1[🚫 立即跳過！不讀正文]
-        TF -- 未命中關注主題<br>(Strict 模式) --> D2[⏭️ 跳過不讀取正文]
-        TF -- 通過審查<br>(Smart / 命中評分) --> CP[📥 抓取完整正文並清洗 HTML]
+    subgraph Collect ["1. 安靜收集（一天數次，不呼叫 LLM、不推播）"]
+        S[sources.yaml] --> R[RSS / Atom / Feedly 備援]
+        S --> H[熱榜 TrendRadar DataFetcher]
+        R --> DB[(output/ 每日 SQLite<br>TrendRadar LocalStorageBackend)]
+        H --> DB
     end
-
-    subgraph State ["2. 狀態與持久化防重層 (State Management)"]
-        CP --> H[計算 SHA-256 唯一指紋<br>URL + Title]
-        H --> DB[(SQLite quietradar.db)]
-        DB --> CHK{是否已處理過?}
-        CHK -- 已存在 --> D3[已讀略過]
-        CHK -- 全新文章 --> POOL[候選文章研讀池<br>按相關度排序 & 截取上限]
+    subgraph Analyze ["2. 事件與趨勢（純計算）"]
+        DB --> F[標題漏斗]
+        F --> ST[事件聚合與佐證強度]
+        ST --> TR[主題升降溫、熱榜溫差]
+        ST --> P[槓鈴候選池]
+        P --> EN[原文補全]
     end
-
-    subgraph LLM ["3. 認知蒸餾與專欄提煉層 (LLM Cognitive Engine)"]
-        POOL --> DIS[SimpleLLMDistiller 模組]
-        DIS --> FC[高容錯模型故障轉移鏈<br>OpenRouter Free Fallback Chain]
-        FC --> PR[自訂 Prompt 注入<br>speak-human-tw 在地化降噪規範]
-        PR --> RES[JSON Schema 結構化輸出<br>500~600字 Overview + 精選清單]
+    subgraph Desk ["3. 編輯台（每天一次）"]
+        EN --> L[LLM 撰寫專欄與要聞]
+        L --> RV{審稿：來源、數字、重複標題}
+        RV -- 有問題，退回一次 --> L
+        RV --> C[來源契約驗證]
+        C -- 違規 --> X[不出刊]
     end
-
-    subgraph Output ["4. 格式渲染與交付層 (Formatting & Delivery)"]
-        RES --> MD[Markdown 電子報生成器<br>latest_newsletter.md]
-        RES --> BK[Bark iPhone / Mac 雲端推播通知]
-        MD --> DB_REC[標記文章為已處理寫入 DB]
-    end
-
-    subgraph GUI ["5. 輕量無編譯管理控制台 (Web Console)"]
-        UI[app.py (Port 8765)<br>原生 HTML5 + Tailwind + Marked.js]
-        UI <--> |REST API| S
-        UI <--> |REST API| MD
+    subgraph Deliver ["4. 交付"]
+        C --> N[電子報與存檔]
+        TR --> N
+        N --> B[Bark 推播]
+        N --> W[文章網站]
     end
 ```
+
+### 3.1 設計約束
+- 熱榜只加分，不能單獨讓事件入選，也不進入候選文章的事實來源。
+- 佐證強度、升降溫與數字比對由程式計算，模型不得更動。
+- 趨勢以占總量比例計算，基準少於 3 天時不宣稱升降。
+- 每日快照存於 `data/trends/` 並進版控；`output/` 為可重建的暫存資料。
+- 熱榜或收集資料庫故障時，退回即時 RSS 出刊；模型全數失敗或引用違規時不出刊。
 
 ---
 
@@ -88,9 +87,9 @@ flowchart TD
 - **設計哲學**：在建立 HTTP 正文連線前，直接於記憶體中審核 RSS 標題元數據，以 O(1) 的計算成本阻斷 80% 無關文章的正文傳輸。
 - **過濾規則**：
   1. **第一關（排斥黑名單硬攔截）**：比對 `profile.negative_topics`。一旦命中（如明星八卦、物流出貨、現場硬體客製、新手教學），立刻跳過，不解析、不讀取。
-  2. **第二關（主題相關度評分）**：比對 `profile.interests` 關鍵字（一人公司、Solopreneur、SaaS、收費站、B2B、風控、套利、AI Agent 等），動態計算 `relevance_score`。
+  2. **第二關（主題相關度評分）**：比對 `profile.interests` 關鍵字，動態計算 `relevance_score`。
   3. **過濾模式**：
-     - `smart`（預設）：全面攔截黑名單，並依相關度由高至低將最具收費站價值的情報排在候選池最前端。
+     - `smart`（預設）：全面攔截黑名單，相關度作為事件排序的加分項之一。
      - `strict`：標題必須明確包含關注關鍵字才准予進入正文抓取。
 
 ### 4.2 狀態機與防重資料庫 (Stateful De-duplication)
@@ -133,10 +132,10 @@ flowchart TD
 | 指標類別 | 規格標準 | 實測表現 |
 | :--- | :--- | :--- |
 | **啟動時間** | 0 冷啟動編譯負擔，直接透過 Python 解譯器運行 | `< 1.2 秒` |
-| **記憶體佔用** | 適合運行於超輕量 1-Core 512MB VPS 或本機環境 | 峰值運行 `< 65MB RAM` |
-| **管線耗時** | 單次抓取 25 篇並經 LLM 提煉 600 字專欄 | 全程 `< 18 秒`（含模型串流輸出） |
+| **記憶體佔用** | 適合運行於超輕量 1-Core 512MB VPS 或本機環境 | 1.x 量測值 `< 65MB RAM`；2.0 尚未重測 |
+| **管線耗時** | 單次抓取 25 篇並經 LLM 提煉 600 字專欄 | 1.x 量測值 `< 18 秒`；2.0 增加原文補全與審稿退回，會較久，尚未量測 |
 | **營運成本** | 每日批次執行 1~2 次 | **\$0.00 USD / 月**（利用官方免費配額） |
-| **版權安全性** | 100% 原創代碼，無 GPL / AGPL 傳染性授權協議 | MIT License，原作者 `Eujenz` |
+| **授權** | 自有程式碼 MIT；TrendRadar（GPL-3.0）以相依套件安裝，不收錄原始碼 | 合併散布（執行檔、映像、交付客戶）須依 GPL-3.0 |
 | **作業系統相容** | Windows 10/11 (PowerShell/CP950)、Linux (Ubuntu/Debian/Alpine)、macOS | 標準 UTF-8 stdout，無跨平台亂碼 |
 
 ---

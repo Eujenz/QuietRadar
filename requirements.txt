@@ -6,3 +6,5 @@ pydantic>=2.0.0
 python-dotenv>=1.0.0
 opencc>=1.4.2
 pillow>=10.0.0
+# 收集層核心：熱榜抓取、每日 SQLite、熱度加權與主題規則。需要 Python 3.12 以上；授權為 GPL-3.0。
+trendradar @ git+https://github.com/sansan0/TrendRadar.git@93c400e791d70cade2d1be46f4f9aace9e6efac2

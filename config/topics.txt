@@ -1,0 +1,74 @@
+# QuietRadar 追蹤主題（TrendRadar frequency_words 語法）
+#
+# 用途：計算「趨勢雷達」的升溫／降溫，並決定哪些熱榜話題與你有關。不影響 RSS 文章能否入選。
+# 比對前標題已轉成台灣繁體，請用繁體書寫。
+#
+# 語法：空行分隔一組；[名稱] 是顯示名稱；一行一詞，任一命中即可；
+#       /正則/ 為正則表達式；+詞 為必須同時出現；!詞 為排除（對所有主題生效）。
+
+[GLOBAL_FILTER]
+/明星|演唱會|綜藝|戀情|離婚|緋聞|票房|電視劇|追劇/
+/足球|籃球|NBA|世界盃|電競|晉級賽/
+/抽獎|優惠券|空投/
+
+[WORD_GROUPS]
+
+[OpenAI]
+/openai|chatgpt|sora|altman|奧特曼/
+
+[Anthropic]
+/anthropic|claude/
+
+[Google AI]
+/gemini|deepmind|notebooklm/
+
+[中國模型廠商]
+/deepseek|千問|qwen|豆包|kimi|月之暗面|智譜|minimax|文心|混元/
+
+[AI 代理人]
+/\bagents?\b|agentic|代理人|智慧體|智能體|\bmcp\b/
+
+[AI 開發工具]
+/claude code|codex|cursor|copilot|vibe coding|程式設計助手|ai 程式設計/
+
+[開源模型]
+/開源模型|開放權重|open[- ]?weights?|hugging ?face|本地模型/
+
+[晶片與半導體]
+/晶片|半導體|台積電|臺積電|tsmc|輝達|英偉達|nvidia|\bamd\b|\basml\b|奈米|記憶體|\bhbm\b|\bgpu\b|\btpu\b/
+
+[算力與資料中心]
+/算力|資料中心|data ?cent(er|re)|推理成本|inference/
+
+[機器人與自動駕駛]
+/機器人|人形|具身|robot|自動駕駛|無人駕駛|智駕|waymo|robotaxi/
+
+[電動車與電池]
+/電動車|新能源車|特斯拉|tesla|比亞迪|鋰電|電池|固態/
+
+[能源與氣候]
+/電網|核能|核電|太陽能|光伏|風電|儲能|碳排|碳權|氣候/
+
+[生技醫療]
+/新藥|藥物|臨床|基因|蛋白質|醫療|疫苗|\bfda\b|生技/
+
+[農業與食品]
+/農業|農業科技|作物|糧食|種子|畜牧|養殖|食品/
+
+[監管與反壟斷]
+/監管|反壟斷|合規|法案|禁令|制裁|出口管制|關稅|ai act|個資|隱私/
+
+[資安]
+/資安|漏洞|駭客|外洩|勒索|後門|zero[- ]?day|vulnerab|breach/
+
+[資本市場]
+/\bipo\b|上市|掛牌|估值|融資|收購|併購|財報|股價|市值/
+
+[就業與組織]
+/裁員|招聘|失業|薪資|遠端工作|layoffs?/
+
+[消費與零售]
+/零售|電商|折扣店|會員店|餐飲|外送|消費降級|品牌出海/
+
+[行動裝置與作業系統]
+/iphone|蘋果|ios|android|鴻蒙|智慧手機|智慧眼鏡|穿戴/
