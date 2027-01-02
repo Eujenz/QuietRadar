@@ -1,35 +1,44 @@
-> 出刊時間：2027-01-01 11:55 ｜ 本期精選：5 則
+> 出刊時間：2027-01-02 11:38 ｜ 本期精選：5 則
 
 ---
 
-# 當前沿模型關上開源的門，利潤池流向把模型焊進物理系統的人
+# 當驗證成本超過推理成本，利潤池流向把「正確性」做成標準的人
 
-SpaceX 旗下 Grok 5 在 Artificial Analysis 智慧指數上拿下 60 分，超越 Google Gemini 4 Neon、逼近 OpenAI GPT-6.3 Astra 與 Anthropic Claude Opus 5.6，躍居全球第三、知識工作與 AI 研究類別第一[¹](https://latent.space/p/ainews-grok-5/)。但 SpaceX 並未把這份成績單當作招牌，真正的測試場在火箭導引系統、晶片設計與車輛模擬——Grok 5 是用 SpaceX 工程師在可重複使用火箭制導上遇到的真實問題訓練出來的[²](http://www.geekpark.net/news/376244)。同週，Alibaba 發布 Qwen Image 3.5（影像生成全球第三）與 Qwen Audio 4（語音合成全球第一），卻在標題裡寫明「不再開源」[³](https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/)；Google 則承認 Gemini 4 Hydrogen 與 Carbon 兩款頂級模型的專有程式碼在測試環境被竊，雖未確認權重外洩，但 Alphabet 已向 SEC 申報重大事件[⁴](http://www.geekpark.net/news/376122)。另一邊，OpenAI 讓 Codex 直接在 iPhone 上寫出可預覽、可下載 Xcode 專案的 App，五分鐘繞過 App Store 與 Mac 建置鏈[⁵](http://www.geekpark.net/news/376182)。這幾則看似獨立的新聞，共同指向同一個結構性轉向：**前沿模型的競爭邊界，已從「誰的開放權重跑得快」移向「誰能把模型焊進專屬的物理資料與執行環境裡」**。
+同一週內，法律 AI 融資額連續兩季停滯卻更向頭部集中[¹](http://www.geekpark.net/news/376116)，Simon Willison 宣告 2026 年為「工具迴圈元年」並指出代理人已成可用軟體類別[²](https://simonwillison.net/2027/Jan/1/2026-in-llms/)，京東 AI 硬體榜單則拋棄裝置分類改以任務場景與真實銷售資料交叉驗證[³](http://www.geekpark.net/news/376025)。三則看似無關的訊號指向同一個結構性轉移：當模型能力商品化，**「過程正確」的判定權，正取代「模型智力」成為新的定價錨點。**
 
-### 火箭導引系統裡的基準測試
+### 法律 AI 的融資拐點：檢索正確只是入場券
 
-Grok 5 的亮眼分數固然重要，但 SpaceX 選擇公開的基準測試細節更耐人尋味。公司表示測試集包含晶片設計、車輛模擬與開放性研究問題，並特別點出「SpaceX 與特斯拉的真實工程基準測試中超越所有其他前沿模型」[²](http://www.geekpark.net/news/376244)。這意味著模型的優勢不再來自通用語料的堆疊，而是來自擁有火箭發射遙測、晶片規劃驗證、製造良率資料等專屬物理世界反饋迴路的垂直整合能力。當模型能力在通用基準上趨近收斂——Grok 5、GPT-6.3 Astra、Claude Opus 5.6 在智慧指數上僅相差幾分——**定價權與護城河便轉移到擁有不可複製的物理資料與驗證環節的一方**。這與近期前沿實驗室將資本支出大幅轉向驗證管線（Anthropic 投入 1 億美元驗證 230 萬科學假說）的動作遙相呼應：模型層的單位經濟正在失效，驗證層的單位經濟正在成形。
+Bot Memo 資料顯示，全球法律 AI 領域 2025 年融資達 43 億美元創歷史新高，但 2026 年前三季度規模縮減至 29 億美元且輪次下滑，四筆大額融資拿走過半資金，Harvey 與 Legora 兩家佔據近半份額[¹](http://www.geekpark.net/news/376116)。資本用腳投票的背後，是技術路線的集體覺醒：過去兩年，只要把法條判例塞進向量資料庫接上通用模型，就能跑出 RAG demo 拿錢；但在 2026 法律 AI 洞見大會上，清華大學陳天昊教授直指痛點——面對高淨值客戶與普通大眾，即便法律結論一致，他們對服務內容、表達方式與風險提示的期待截然不同，「檢索結果正確，只是基礎能力；如何保證服務過程正確，才是真正價值所在」[¹](http://www.geekpark.net/news/376116)。問題在於，產業至今沒有一套判定「過程正確」的標準口徑。這不只是法律垂類的困境，而是所有高風險、長流程、強合規場景的共同門檻。
 
-### 關上門的頂級模型，與被盜的模型程式碼
+### 代理人迴圈裡的驗證缺口
 
-Alibaba 將 Qwen Image 3.5 與 Audio 4 定位為頂級商用模型並明確收回開放權重[³](https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/)，Google 則因測試環境被滲透導致兩款 Gemini 4 系列模型程式碼外洩[⁴](http://www.geekpark.net/news/376122)。一開一合，實則同樣說明：**頂級模型的智慧財產權價值已高到值得國家級攻擊者與商業巨頭以「閉源」或「盜竊」為代價去爭奪**。程式碼本身難以直接複刻模型（Google 強調僅程式碼副本難以重現），但程式碼揭示了架構細節、訓練技巧與安全護欄實作——這些正是開源社群最難反向工程出來的「隱性知識」。當開源模型在通用任務上逼近閉源旗艦（Qwen 4 35B 在 Terminal-Bench 已以 1/10 成本擊敗閉源競品），閉源廠商的回應不是開放更多，而是把最有價值的能力——多模態生成、長時程推理、物理世界一致性——鎖進需要專屬算力、專屬資料、專屬驗證流程的商用服務裡。
+Simon Willison 在年度總結中將 2026 定性為「工具迴圈元年」：代理人不再是聊天介面的花俏延伸，而是能在迴圈中持續呼叫工具、修正錯誤、完成長時程任務的可用軟體類別[²](https://simonwillison.net/2027/Jan/1/2026-in-llms/)。軟體開發已被改寫——「95% 程式碼由 AI 撰寫」不再驚人，Anthropic 以萬億美元估值上市印證了實驗室找到商業模式[²](https://simonwillison.net/2027/Jan/1/2026-in-llms/)。但每一個迴圈的穩定運轉，都預設了上一步輸出的可信度。當代理人開始寫幾何核心、刪除程式碼庫、操控電腦桌面[⁴](https://www.pingwest.com/w/321409)，單輪對話的「回答正確」不再足夠，必須在每個工具呼叫前後植入驗證閘口。這正是驗證層從輔助工具升級為基礎設施的時刻：沒有標準化的可觀測與驗證管線，企業不敢把核心流程交給代理人跑通宵。
 
-### 開發環境深入基層到手機，應用商店失去閘門權
+### 當評測本身成為需要被評測的基礎設施
 
-OpenAI 在 iPhone 上讓 Codex 直接產出可互動預覽與完整 Xcode 專案[⁵](http://www.geekpark.net/news/376182)，配合 unkernel 將 Linux 核心編譯為 WebAssembly 在瀏覽器與伺服器端原生執行的進展，標誌著**推理與構建的邊界正從雲端向客戶端、從集中式應用商店向原子化、可遠端呼叫的能力封裝延伸**。這不只是開發體驗的改善，而是分配權力的轉移：當模型能在手機上直接生成、編譯、部署原生 App，App Store 的審核與抽成邏輯、雲端 IDE 的訂閱模式、甚至「預訓練大模型＋微調」的範式，都面臨被繞過的風險。結合近期桌面端原生 AI 應用（AI Mate、Minimail）將雲端工作流完整封裝於本機執行的趨勢，推理成本的邊際遞減正把「誰控制執行環境」變成比「誰擁有最強模型」更關鍵的問題。
+京東 Aidol 101 榜單的編排邏輯暴露了產業的新共識：不再按手機、電腦、眼鏡分類，而是以六大任務領域為軸，把銷售表現、增長速度、使用者口碑、專家觀察、消費者投票五個維度交叉驗證[³](http://www.geekpark.net/news/376025)。AI 手機功能雖全，卻在 11 項換機動因中墊底，僅 8% 消費者為此買單[³](http://www.geekpark.net/news/376025)——模型能力與購買決策脫鉤，倒逼評價體系向「能不能完成具體工作」回歸。更深一層的證據來自跨領域研究：arXiv 最新實驗發現，僅在提示詞中植入一句「先前獲得低分」的資訊，四個不同參數量的評分模型就在 94% 的匹配任務上給出更低分數[⁵](https://arxiv.org/abs/2612.51184v1)。評分者連自身都會被極微上下文誘導，說明評測基礎設施若缺乏抗幹擾設計，本身就會成為系統性風險來源。誰能把「正確性」封裝成可審計、可複現、可跨域比較的標準服務，誰就拿到了新利潤池的入場券。
 
-這輪前沿競爭的重寫，並非模型層歸零，而是**利潤池正從「賣模型能力」流向「賣模型與物理系統的整合確定性」**。SpaceX 用火箭導引資料鎖定 Grok 5 的工程優勢，Alibaba 用閉源守住多模態商用押金，Google 在程式碼失竊後被迫重新評估測試環境的信任邊界，OpenAI 則嘗試把構建環境深入基層到使用者口袋裡。誰掌握專屬的物理反饋迴路、誰控制可驗證的執行沙箱、誰能在合規框架內把模型焊進高風險流程，誰就拿走下一階段的超額利潤。開源社群仍會追趕通用基準，但前沿的定義權，已經握在願意為驗證付費、為整合負責的系統整合者手中。
+從法律服務到代理人迴圈、從 AI 硬體選品到評分模型抗幹擾，產業正在經歷同一輪去魅與重構。模型層的軍備競賽仍在燃燒，但資本的耐心已轉向下一層：把模糊的「聰明」拆解為可驗證的「正確」，並在每一個高價值場景裡把驗證流程焊死。這不是技術細節的補丁，而是利潤池結構性遷移的標誌——未來的定價權，屬於那些能替客戶擔保「過程正確」的人。
 
 ---
 
-1. [[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research](https://latent.space/p/ainews-grok-5/) · Latent Space (AI產品落地)
+## 今日其他值得一讀
 
-2. [SpaceX 推出 Grok 5，媲美友商旗艦模型；騰訊發全員信：所有業務站上 AI 前線，重啟創業；全球 3.5 億部 iPhone 面臨安全威脅](http://www.geekpark.net/news/376244) · 極客公園
+- [Grok 5 and River-1-Base](https://simonwillison.net/2026/Dec/31/grok-5-river-1/) · Simon Willison (AI實戰筆記)
+  Grok 5 以 1.8 兆參數、22 萬張 GPU 11 天完成訓練，並在 SpaceX/Tesla 工程基準超越公開模型，印證模型層軍備競賽仍在加速。
+- [鑽石也能替AI晶片散熱。導熱能力是銅的5倍，為何輝達、奇鋐、雙鴻都相中「鑽石銅」？](https://www.bnext.com.tw/article/93743/diamond-copper-ai-chip-cooling-nvidia) · 數位時代
+  輝達、奇鋐、雙鴻搶研鑽石銅散熱，導熱係數是銅 5 倍，顯示算力基礎設施在物理層面的新瓶頸與資本規劃。
 
-3. [[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open](https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/) · Latent Space (AI產品落地)
+---
 
-4. [Google 遭攻擊，Carbon 等模型資料被盜；傳 SpaceX 要規劃「月鏈」衛星；騰訊推個人 AI 助手「小元」](http://www.geekpark.net/news/376122) · 極客公園
+1. [法律 AI：面壁智法為自己挑選的一場極限考試](http://www.geekpark.net/news/376116) · 極客公園
 
-5. [iPhone 上五分鐘自制 App，OpenAI 想讓你告別應用商店](http://www.geekpark.net/news/376182) · 極客公園
+2. [2026 in LLMs: The year of tools in a loop](https://simonwillison.net/2027/Jan/1/2026-in-llms/) · Simon Willison (AI實戰筆記)
+
+3. [這 101 款 AI 硬體，為什麼能成為年度風向標](http://www.geekpark.net/news/376025) · 極客公園
+
+4. [模思智慧釋出可即時操控電腦的AI助手Mossdive](https://www.pingwest.com/w/321409) · 品玩
+
+5. [✨ Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior](https://arxiv.org/abs/2612.51184v1) · arXiv (跨界前沿論文)
 
 ---

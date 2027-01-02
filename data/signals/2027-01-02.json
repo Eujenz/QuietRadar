@@ -1,0 +1,94 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T11:38:25+08:00",
+  "signal_count": 3,
+  "signals": [
+    {
+      "signal_id": "SIG-20270102-001",
+      "date": "2027-01-02",
+      "title": "法律 AI 融資遇冷與流程驗證缺口",
+      "summary": "2026 年前三季度法律 AI 融資額 29 億美元持平不增、輪次下滑，頭部兩家拿走近半資金。清華陳天昊指出：同樣法律結論，不同客群對服務過程、表達、風險提示期待截異，產業缺乏判定「過程正確」的標準口徑。",
+      "why_it_matters": "資本從賭模型能力轉向賭驗證能力，標誌著高風險垂類進入「驗證定價」階段。",
+      "interpretation": "RAG 解決檢索正確，但專業服務的價值在流程正確。無標準即無定價權，資本集中於能建立驗證標準的頭部。",
+      "unknowns": "誰將主導跨司法管轄區的流程驗證標準？開源驗證工具能否打破頭部壟斷？",
+      "novelty": "EVOLVING",
+      "novelty_basis": "延續 SIG-20261219-001 驗證層碎片化為領域專用閘口、SIG-20261219-002 資本大規模配置驗證而非單純訓練。",
+      "source_ids": [
+        "S01"
+      ],
+      "evidence_keys": [
+        "c694f198ee27d9f11ff38791816ad505a95c77e1368752ea8fc514dafb932ea9"
+      ],
+      "sources": [
+        {
+          "source_id": "S01",
+          "article_key": "c694f198ee27d9f11ff38791816ad505a95c77e1368752ea8fc514dafb932ea9",
+          "title": "法律 AI：面壁智法為自己挑選的一場極限考試",
+          "canonical_url": "http://www.geekpark.net/news/376116",
+          "source_name": "極客公園",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2027-01-02T11:38:25+08:00",
+      "asset_potential": "領域專用驗證基礎設施與標準制定權"
+    },
+    {
+      "signal_id": "SIG-20270102-002",
+      "date": "2027-01-02",
+      "title": "代理人迴圈普及倒逼驗證基礎設施標準化",
+      "summary": "Simon Willison 定性 2026 為工具迴圈元年：代理人成可用軟體類別，軟體開發被改寫，Anthropic 萬億美元上市驗證商業模式。長時程任務要求每個工具呼叫前後都有驗證閘口。",
+      "why_it_matters": "驗證層從輔助工具升級為企業採購代理人系統的必要基礎設施。",
+      "interpretation": "模型能力商品化後，迴圈穩定性成為新瓶頸。誰提供標準化驗證管線，誰就是代理人經濟的收費站。",
+      "unknowns": "開源驗證基準（如 Harbor、Terminal-Bench）能否形成事實標準？閉源廠商會否建立圍牆？",
+      "novelty": "EVOLVING",
+      "novelty_basis": "呼應 SIG-20261218-002 可觀測性缺口擴大、SIG-20261216-005 代理人評測基礎設施成企業採購品質閘門。",
+      "source_ids": [
+        "S05"
+      ],
+      "evidence_keys": [
+        "48c651256a39aa02332e5237d0a08811b36aa224275eba8668e59ab8ff99efb2"
+      ],
+      "sources": [
+        {
+          "source_id": "S05",
+          "article_key": "48c651256a39aa02332e5237d0a08811b36aa224275eba8668e59ab8ff99efb2",
+          "title": "2026 in LLMs: The year of tools in a loop",
+          "canonical_url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+          "source_name": "Simon Willison (AI實戰筆記)",
+          "is_serendipity": false
+        }
+      ],
+      "created_at": "2027-01-02T11:38:25+08:00",
+      "asset_potential": "跨廠商代理人可觀測與驗證管線"
+    },
+    {
+      "signal_id": "SIG-20270102-003",
+      "date": "2027-01-02",
+      "title": "評測模型自身極易受微弱上下文誘導",
+      "summary": "arXiv 實驗：僅在提示詞植入一句「先前獲得低分」，四個 8B-32B 參數評分模型在 94% 匹配任務上給出更低分。評測基礎設施缺乏抗幹擾設計即成系統性風險。",
+      "why_it_matters": "評測本身需要被評測，驗證鏈條的可信度成為新的基礎設施投資方向。",
+      "interpretation": "當評分者都不可靠，任何建立在其上的自動化決策鏈條都有根基不穩風險。這將催生「評測評測者」的遞迴需求。",
+      "unknowns": "是否存在理論上的免疫誘導評測架構？成本是否可被下游應用承擔？",
+      "novelty": "NEW",
+      "novelty_basis": "跨領域材料（is_serendipity=true），歷史情報庫無對應訊號，屬新發現的基礎性風險。",
+      "source_ids": [
+        "S15"
+      ],
+      "evidence_keys": [
+        "e4d03e45ef5b007f108d546c0e5badcee7f6ab1c2d76f28cb75bcfb6a68dcbe2"
+      ],
+      "sources": [
+        {
+          "source_id": "S15",
+          "article_key": "e4d03e45ef5b007f108d546c0e5badcee7f6ab1c2d76f28cb75bcfb6a68dcbe2",
+          "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+          "canonical_url": "https://arxiv.org/abs/2612.51184v1",
+          "source_name": "arXiv (跨界前沿論文)",
+          "is_serendipity": true
+        }
+      ],
+      "created_at": "2027-01-02T11:38:25+08:00",
+      "asset_potential": "抗幹擾、可審計的評測基礎設施"
+    }
+  ]
+}
